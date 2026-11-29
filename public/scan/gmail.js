@@ -61,7 +61,21 @@
         return call(path, attempt + 1);
       }
       if (res.status === 401) throw GmailError('Your Google sign-in has expired. Please reconnect.', 401);
-      throw GmailError('Gmail returned an error (' + res.status + ').', res.status);
+      /* Google's own reason (for example "accessNotConfigured" when the Gmail API is off in the
+         Google Cloud project, or "insufficientPermissions"), so a tester can tell us what happened. */
+      var reason = '';
+      try {
+        var body = await res.json();
+        var err = (body && body.error) || {};
+        reason = ((err.errors && err.errors[0] && err.errors[0].reason) || err.status || '') + (err.message ? ': ' + String(err.message).slice(0, 200) : '');
+      } catch (e) { /* no JSON body */ }
+      if (res.status === 403 && /accessNotConfigured|SERVICE_DISABLED|has not been used|is disabled/i.test(reason)) {
+        throw GmailError('Gmail access isn\'t switched on for this app yet (the Gmail API is off in our Google Cloud project). Details: ' + reason, 403);
+      }
+      if (res.status === 403 && /insufficient/i.test(reason)) {
+        throw GmailError('Google didn\'t give permission to read your Gmail. Please connect again and tick the box that lets the app read your email. Details: ' + reason, 403);
+      }
+      throw GmailError('Gmail returned an error (' + res.status + ')' + (reason ? ': ' + reason : '.'), res.status);
     }
 
     function profile() { return call('/profile'); }
