@@ -660,3 +660,12 @@ header.site-centered .main-nav { font-size: 18px; }
 /* Labels in Playfair Display (Nov 2026 Subframe design): slightly larger and wider spaced than the old mono labels */
 .eyebrow, .path-tag, .inst-h, .foot-h { font-size: 14px; letter-spacing: .12em; }
 .story .eyebrow { font-size: 18px; }
+
+/* Organisations found by the inbox scanner, shown inside the checklist */
+.inbox-found { margin-top: 10px; padding: 10px 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; }
+.inbox-label { margin: 0 0 4px !important; font-size: 13px !important; font-weight: 600; color: var(--ink) !important; }
+.inbox-orgs { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.8; }
+.inbox-st { font-size: 12px; margin-left: 6px; white-space: nowrap; }
+.inbox-st.old { color: var(--wax); }
+.inbox-st.ok { color: var(--muted); }
+.inbox-rest .inbox-orgs { padding: 0 4px; }

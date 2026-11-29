@@ -18,11 +18,12 @@ interface Props {
   navCurrent?: string;      // header link to mark as the current page
   footerSeals?: boolean;
   footerGoingBack?: boolean;
+  analytics?: boolean;       // false on pages with a strict CSP (the inbox scanner)
 }
 const {
   title, description, path, ogTitle, ogType = 'website',
   ogImageAlt = 'Change My Name UK: a free checklist of every place to update when you change your name',
-  noindex = false, bodyClass, navCurrent, footerSeals = false, footerGoingBack = false,
+  noindex = false, bodyClass, navCurrent, footerSeals = false, footerGoingBack = false, analytics = true,
 } = Astro.props;
 ---
 <!doctype html>
@@ -35,7 +36,7 @@ const {
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
 <slot name="head" />
-<script is:inline defer src="/js/analytics.js"></script>
+{analytics && <script is:inline defer src="/js/analytics.js"></script>}
 </head>
 <body class={bodyClass}>
 

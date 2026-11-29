@@ -1,0 +1,8707 @@
+{
+ "version": 1,
+ "generated_on": "2026-11-29",
+ "sample": false,
+ "phases": {
+  "1": "Identity documents",
+  "2": "Government, legal and civic",
+  "3": "Money, health and work",
+  "4": "Home and utilities",
+  "5": "Online, shopping and travel"
+ },
+ "categories": {
+  "banking": "Banks and building societies",
+  "civic": "Civic and voting",
+  "credit": "Credit cards and loans",
+  "credit-identity": "Credit files and digital identity",
+  "energy": "Energy",
+  "government": "Government and benefits",
+  "health": "Health",
+  "home-family": "Home, family and education",
+  "identity": "Identity documents",
+  "insurance": "Insurance",
+  "investments": "Savings and investments",
+  "legal-property": "Legal, property and licences",
+  "memberships": "Memberships and charities",
+  "pensions": "Pensions",
+  "retail": "Shopping and loyalty",
+  "subscriptions": "Online accounts and subscriptions",
+  "telecoms": "Mobile, broadband and TV",
+  "travel": "Travel",
+  "water": "Water",
+  "work": "Work, regulators and professional bodies"
+ },
+ "groups": {
+  "dvla.gov.uk": "DVLA",
+  "hmrc.gov.uk": "HMRC",
+  "dwp.gov.uk": "DWP (benefits and State Pension)",
+  "nhsbsa.nhs.uk": "NHS Business Services Authority",
+  "nhsbt.nhs.uk": "NHS Blood and Transplant",
+  "veterans-uk.mod.gov.uk": "Veterans UK",
+  "companieshouse.gov.uk": "Companies House",
+  "caa.co.uk": "Civil Aviation Authority",
+  "aviva.co.uk": "Aviva",
+  "boots.com": "Boots",
+  "marksandspencer.com": "M&S",
+  "virginmoney.com": "Virgin Money",
+  "paypal.com": "PayPal",
+  "landg.com": "Legal & General",
+  "royallondon.com": "Royal London"
+ },
+ "organisations": [
+  {
+   "id": "citizencard",
+   "name": "CitizenCard / PASS proof of age card",
+   "category": "identity",
+   "phase": 1,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "inventory"
+   ],
+   "domains": [
+    "citizencard.com"
+   ]
+  },
+  {
+   "id": "dva-licence",
+   "name": "DVA driving licence (Northern Ireland)",
+   "category": "identity",
+   "phase": 1,
+   "priority": "legal",
+   "nations": [
+    "NI"
+   ],
+   "item": [
+    "dva"
+   ],
+   "domains": [
+    "infrastructure-ni.gov.uk",
+    "nidirect.gov.uk"
+   ]
+  },
+  {
+   "id": "dvla-licence",
+   "name": "DVLA driving licence",
+   "category": "identity",
+   "phase": 1,
+   "priority": "legal",
+   "nations": [
+    "E",
+    "W",
+    "S"
+   ],
+   "item": [
+    "dvla"
+   ],
+   "domains": [
+    "dvla.gov.uk"
+   ]
+  },
+  {
+   "id": "dva-vehicle",
+   "name": "DVLA log book for Northern Ireland vehicles",
+   "category": "identity",
+   "phase": 1,
+   "priority": "legal",
+   "nations": [
+    "NI"
+   ],
+   "item": [
+    "v5c"
+   ],
+   "domains": [
+    "dvla.gov.uk"
+   ]
+  },
+  {
+   "id": "dvla-v5c",
+   "name": "DVLA vehicle log book (V5C)",
+   "category": "identity",
+   "phase": 1,
+   "priority": "legal",
+   "nations": [
+    "E",
+    "W",
+    "S"
+   ],
+   "item": [
+    "v5c"
+   ],
+   "domains": [
+    "dvla.gov.uk"
+   ]
+  },
+  {
+   "id": "ghic",
+   "name": "Global Health Insurance Card (GHIC/EHIC)",
+   "category": "identity",
+   "phase": 1,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "inventory"
+   ],
+   "domains": [
+    "nhsbsa.nhs.uk"
+   ]
+  },
+  {
+   "id": "hm-passport-office",
+   "name": "HM Passport Office",
+   "category": "identity",
+   "phase": 1,
+   "priority": "essential",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "passport"
+   ],
+   "domains": [
+    "hmpo.gov.uk",
+    "passport.service.gov.uk"
+   ]
+  },
+  {
+   "id": "ukvi-evisa",
+   "name": "UK Visas and Immigration (eVisa / UKVI account)",
+   "category": "identity",
+   "phase": 1,
+   "priority": "essential",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "ukvi"
+   ],
+   "domains": [
+    "homeoffice.gov.uk",
+    "ukvi.homeoffice.gov.uk"
+   ]
+  },
+  {
+   "id": "us-esta",
+   "name": "US ESTA (travel authorisation)",
+   "category": "identity",
+   "phase": 1,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "inventory"
+   ],
+   "domains": [
+    "cbp.dhs.gov"
+   ]
+  },
+  {
+   "id": "access-ni",
+   "name": "AccessNI",
+   "category": "legal-property",
+   "phase": 2,
+   "priority": "optional",
+   "nations": [
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "selfemp"
+   ],
+   "domains": [
+    "accessni.gov.uk"
+   ]
+  },
+  {
+   "id": "dwp-attendance",
+   "name": "Attendance Allowance",
+   "category": "government",
+   "phase": 2,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "benefits",
+    "hmrc"
+   ],
+   "domains": [
+    "dwp.gov.uk"
+   ]
+  },
+  {
+   "id": "caa-drone",
+   "name": "CAA drone and model aircraft registration",
+   "category": "legal-property",
+   "phase": 2,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "selfemp"
+   ],
+   "domains": [
+    "caa.co.uk"
+   ]
+  },
+  {
+   "id": "caa-pilot",
+   "name": "CAA pilot or aviation licence",
+   "category": "legal-property",
+   "phase": 2,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "selfemp"
+   ],
+   "domains": [
+    "caa.co.uk"
+   ]
+  },
+  {
+   "id": "canal-river-trust",
+   "name": "Canal & River Trust boat licence",
+   "category": "legal-property",
+   "phase": 2,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W"
+   ],
+   "item": [
+    "regulator",
+    "selfemp"
+   ],
+   "domains": [
+    "canalrivertrust.org.uk"
+   ]
+  },
+  {
+   "id": "dwp-carers",
+   "name": "Carer's Allowance",
+   "category": "government",
+   "phase": 2,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "benefits",
+    "hmrc"
+   ],
+   "domains": [
+    "dwp.gov.uk"
+   ]
+  },
+  {
+   "id": "charity-commission",
+   "name": "Charity Commission (trustees)",
+   "category": "legal-property",
+   "phase": 2,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W"
+   ],
+   "item": [
+    "regulator",
+    "selfemp"
+   ],
+   "domains": [
+    "charitycommission.gov.uk"
+   ]
+  },
+  {
+   "id": "hmrc-child-benefit",
+   "name": "Child Benefit (HMRC)",
+   "category": "government",
+   "phase": 2,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "benefits"
+   ],
+   "domains": [
+    "hmrc.gov.uk"
+   ]
+  },
+  {
+   "id": "child-maintenance",
+   "name": "Child Maintenance Service",
+   "category": "government",
+   "phase": 2,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "benefits",
+    "hmrc"
+   ],
+   "domains": [
+    "dwp.gov.uk"
+   ]
+  },
+  {
+   "id": "companies-house",
+   "name": "Companies House (company directors)",
+   "category": "legal-property",
+   "phase": 2,
+   "priority": "legal",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "companies-house"
+   ],
+   "domains": [
+    "companieshouse.gov.uk"
+   ]
+  },
+  {
+   "id": "companies-house-psc",
+   "name": "Companies House (persons with significant control)",
+   "category": "legal-property",
+   "phase": 2,
+   "priority": "legal",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "companies-house"
+   ],
+   "domains": [
+    "companieshouse.gov.uk"
+   ]
+  },
+  {
+   "id": "dbs",
+   "name": "DBS certificate (Disclosure and Barring Service)",
+   "category": "legal-property",
+   "phase": 2,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "selfemp"
+   ],
+   "domains": [
+    "dbs.gov.uk"
+   ]
+  },
+  {
+   "id": "ni-dfc-benefits",
+   "name": "Department for Communities benefits (Northern Ireland)",
+   "category": "government",
+   "phase": 2,
+   "priority": "optional",
+   "nations": [
+    "NI"
+   ],
+   "item": [
+    "benefits",
+    "hmrc"
+   ],
+   "domains": [
+    "communities-ni.gov.uk"
+   ]
+  },
+  {
+   "id": "disclosure-scotland",
+   "name": "Disclosure Scotland (PVG scheme)",
+   "category": "legal-property",
+   "phase": 2,
+   "priority": "optional",
+   "nations": [
+    "S"
+   ],
+   "item": [
+    "regulator",
+    "selfemp"
+   ],
+   "domains": [
+    "disclosurescotland.gov.scot"
+   ]
+  },
+  {
+   "id": "eoni",
+   "name": "Electoral Office for Northern Ireland",
+   "category": "civic",
+   "phase": 2,
+   "priority": "essential",
+   "nations": [
+    "NI"
+   ],
+   "item": [
+    "vote"
+   ],
+   "domains": [
+    "eoni.org.uk"
+   ]
+  },
+  {
+   "id": "dwp-esa",
+   "name": "Employment and Support Allowance",
+   "category": "government",
+   "phase": 2,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "benefits",
+    "hmrc"
+   ],
+   "domains": [
+    "dwp.gov.uk"
+   ]
+  },
+  {
+   "id": "rod-licence",
+   "name": "Fishing rod licence (Environment Agency)",
+   "category": "legal-property",
+   "phase": 2,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "selfemp"
+   ],
+   "domains": [
+    "environment-agency.gov.uk"
+   ]
+  },
+  {
+   "id": "freedom-pass",
+   "name": "Freedom Pass (London)",
+   "category": "civic",
+   "phase": 2,
+   "priority": "optional",
+   "nations": [
+    "E"
+   ],
+   "item": [
+    "council"
+   ],
+   "domains": [
+    "freedompass.org",
+    "londoncouncils.gov.uk"
+   ]
+  },
+  {
+   "id": "gambling-commission",
+   "name": "Gambling Commission personal licence",
+   "category": "legal-property",
+   "phase": 2,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "selfemp"
+   ],
+   "domains": [
+    "gamblingcommission.gov.uk"
+   ]
+  },
+  {
+   "id": "gov-one-login",
+   "name": "GOV.UK One Login",
+   "category": "government",
+   "phase": 2,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "benefits",
+    "hmrc"
+   ],
+   "domains": [
+    "account.gov.uk"
+   ]
+  },
+  {
+   "id": "healthy-start",
+   "name": "Healthy Start (NHS food vouchers card)",
+   "category": "government",
+   "phase": 2,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "NI"
+   ],
+   "item": [
+    "benefits",
+    "hmrc"
+   ],
+   "domains": [
+    "healthystart.nhs.uk",
+    "nhsbsa.nhs.uk"
+   ]
+  },
+  {
+   "id": "help-to-save",
+   "name": "Help to Save (HMRC)",
+   "category": "government",
+   "phase": 2,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "hmrc",
+    "invest"
+   ],
+   "domains": [
+    "hmrc.gov.uk"
+   ]
+  },
+  {
+   "id": "hm-land-registry",
+   "name": "HM Land Registry (England and Wales)",
+   "category": "legal-property",
+   "phase": 2,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W"
+   ],
+   "item": [
+    "land"
+   ],
+   "domains": [
+    "landregistry.gov.uk"
+   ]
+  },
+  {
+   "id": "hmrc",
+   "name": "HMRC (tax and National Insurance)",
+   "category": "government",
+   "phase": 2,
+   "priority": "essential",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "hmrc"
+   ],
+   "domains": [
+    "hmrc.gov.uk",
+    "tax.service.gov.uk"
+   ]
+  },
+  {
+   "id": "ico-fee",
+   "name": "ICO data protection fee (sole traders)",
+   "category": "legal-property",
+   "phase": 2,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "selfemp"
+   ],
+   "domains": [
+    "ico.org.uk"
+   ]
+  },
+  {
+   "id": "dwp-jsa",
+   "name": "Jobseeker's Allowance",
+   "category": "government",
+   "phase": 2,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "benefits",
+    "hmrc"
+   ],
+   "domains": [
+    "dwp.gov.uk"
+   ]
+  },
+  {
+   "id": "lps-ni-land",
+   "name": "Land Registry (LPS, Northern Ireland)",
+   "category": "legal-property",
+   "phase": 2,
+   "priority": "optional",
+   "nations": [
+    "NI"
+   ],
+   "item": [
+    "land"
+   ],
+   "domains": [
+    "finance-ni.gov.uk"
+   ]
+  },
+  {
+   "id": "motability",
+   "name": "Motability Scheme",
+   "category": "government",
+   "phase": 2,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "benefits",
+    "carins"
+   ],
+   "domains": [
+    "motability.co.uk"
+   ]
+  },
+  {
+   "id": "opg-lpa",
+   "name": "Office of the Public Guardian (lasting power of attorney)",
+   "category": "legal-property",
+   "phase": 2,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "will"
+   ],
+   "domains": [
+    "publicguardian.gov.uk"
+   ]
+  },
+  {
+   "id": "oscr",
+   "name": "OSCR (Scottish charity trustees)",
+   "category": "legal-property",
+   "phase": 2,
+   "priority": "optional",
+   "nations": [
+    "S"
+   ],
+   "item": [
+    "regulator",
+    "selfemp"
+   ],
+   "domains": [
+    "oscr.org.uk"
+   ]
+  },
+  {
+   "id": "dwp-pension-credit",
+   "name": "Pension Credit",
+   "category": "government",
+   "phase": 2,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "benefits",
+    "hmrc"
+   ],
+   "domains": [
+    "dwp.gov.uk"
+   ]
+  },
+  {
+   "id": "dwp-pip",
+   "name": "Personal Independence Payment (DWP)",
+   "category": "government",
+   "phase": 2,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "benefits",
+    "hmrc"
+   ],
+   "domains": [
+    "dwp.gov.uk"
+   ]
+  },
+  {
+   "id": "ni-rates",
+   "name": "Rates (Land & Property Services, Northern Ireland)",
+   "category": "civic",
+   "phase": 2,
+   "priority": "optional",
+   "nations": [
+    "NI"
+   ],
+   "item": [
+    "council"
+   ],
+   "domains": [
+    "lpsni.gov.uk"
+   ]
+  },
+  {
+   "id": "registers-scotland",
+   "name": "Registers of Scotland",
+   "category": "legal-property",
+   "phase": 2,
+   "priority": "optional",
+   "nations": [
+    "S"
+   ],
+   "item": [
+    "land"
+   ],
+   "domains": [
+    "ros.gov.uk"
+   ]
+  },
+  {
+   "id": "sia-licence",
+   "name": "SIA licence (security industry)",
+   "category": "legal-property",
+   "phase": 2,
+   "priority": "legal",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "selfemp"
+   ],
+   "domains": [
+    "sia.gov.uk"
+   ]
+  },
+  {
+   "id": "social-security-scotland",
+   "name": "Social Security Scotland",
+   "category": "government",
+   "phase": 2,
+   "priority": "optional",
+   "nations": [
+    "S"
+   ],
+   "item": [
+    "benefits",
+    "hmrc"
+   ],
+   "domains": [
+    "socialsecurity.gov.scot"
+   ]
+  },
+  {
+   "id": "dwp-state-pension",
+   "name": "State Pension (The Pension Service)",
+   "category": "government",
+   "phase": 2,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "benefits"
+   ],
+   "domains": [
+    "dwp.gov.uk"
+   ]
+  },
+  {
+   "id": "saas",
+   "name": "Student Awards Agency Scotland (SAAS)",
+   "category": "government",
+   "phase": 2,
+   "priority": "optional",
+   "nations": [
+    "S"
+   ],
+   "item": [
+    "slc"
+   ],
+   "domains": [
+    "saas.gov.uk"
+   ]
+  },
+  {
+   "id": "student-finance-england",
+   "name": "Student Finance England (current students)",
+   "category": "government",
+   "phase": 2,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "slc"
+   ],
+   "domains": [
+    "studentfinance.service.gov.uk"
+   ]
+  },
+  {
+   "id": "slc",
+   "name": "Student Loans Company (repayment)",
+   "category": "government",
+   "phase": 2,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "slc"
+   ],
+   "domains": [
+    "slc.co.uk",
+    "studentloanrepayment.co.uk"
+   ]
+  },
+  {
+   "id": "hmrc-childcare",
+   "name": "Tax-Free Childcare / childcare account",
+   "category": "government",
+   "phase": 2,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "benefits"
+   ],
+   "domains": [
+    "childcare-support.tax.service.gov.uk"
+   ]
+  },
+  {
+   "id": "tv-licensing",
+   "name": "TV Licensing",
+   "category": "civic",
+   "phase": 2,
+   "priority": "essential",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "tv"
+   ],
+   "domains": [
+    "tvlicensing.co.uk"
+   ]
+  },
+  {
+   "id": "ipo-trade-marks",
+   "name": "UK IPO (trade mark and patent owners)",
+   "category": "legal-property",
+   "phase": 2,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "selfemp"
+   ],
+   "domains": [
+    "ipo.gov.uk"
+   ]
+  },
+  {
+   "id": "dwp-universal-credit",
+   "name": "Universal Credit (DWP)",
+   "category": "government",
+   "phase": 2,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "benefits",
+    "hmrc"
+   ],
+   "domains": [
+    "dwp.gov.uk",
+    "universal-credit.service.gov.uk"
+   ]
+  },
+  {
+   "id": "veterans-uk",
+   "name": "Veterans UK (armed forces pensions and compensation)",
+   "category": "government",
+   "phase": 2,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "benefits"
+   ],
+   "domains": [
+    "veterans-uk.mod.gov.uk"
+   ]
+  },
+  {
+   "id": "aat",
+   "name": "AAT (accounting technicians)",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
+   "domains": [
+    "aat.org.uk"
+   ]
+  },
+  {
+   "id": "ahcs",
+   "name": "Academy for Healthcare Science",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "ahcs.ac.uk"
+   ]
+  },
+  {
+   "id": "acca",
+   "name": "ACCA",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "accaglobal.com"
+   ]
+  },
+  {
+   "id": "admiral",
+   "name": "Admiral",
+   "category": "insurance",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "carins",
+    "homeins"
+   ],
+   "domains": [
+    "admiral.com"
+   ]
+  },
+  {
+   "id": "aegon",
+   "name": "Aegon UK",
+   "category": "pensions",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "ppension",
+    "wpension"
+   ],
+   "domains": [
+    "aegon.co.uk"
+   ]
+  },
+  {
+   "id": "ageas",
+   "name": "Ageas",
+   "category": "insurance",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "carins",
+    "homeins"
+   ],
+   "domains": [
+    "ageas.co.uk"
+   ]
+  },
+  {
+   "id": "aib-ni",
+   "name": "AIB (NI)",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "aibni.co.uk"
+   ]
+  },
+  {
+   "id": "aj-bell",
+   "name": "AJ Bell",
+   "category": "investments",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "invest"
+   ],
+   "domains": [
+    "ajbell.co.uk"
+   ]
+  },
+  {
+   "id": "al-rayan",
+   "name": "Al Rayan Bank",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "alrayanbank.co.uk"
+   ]
+  },
+  {
+   "id": "aldermore",
+   "name": "Aldermore (savings and mortgages)",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "aldermore.co.uk"
+   ]
+  },
+  {
+   "id": "amex",
+   "name": "American Express",
+   "category": "credit",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "cards"
+   ],
+   "domains": [
+    "aexp.com",
+    "americanexpress.com"
+   ]
+  },
+  {
+   "id": "arb",
+   "name": "Architects Registration Board",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "arb.org.uk"
+   ]
+  },
+  {
+   "id": "armed-forces-pension",
+   "name": "Armed Forces Pension Scheme",
+   "category": "pensions",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "wpension"
+   ],
+   "domains": [
+    "veterans-uk.mod.gov.uk"
+   ]
+  },
+  {
+   "id": "atom-bank",
+   "name": "Atom bank",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "atombank.co.uk"
+   ]
+  },
+  {
+   "id": "aviva-insurance",
+   "name": "Aviva (car and home insurance)",
+   "category": "insurance",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "homeins"
+   ],
+   "domains": [
+    "aviva.co.uk"
+   ]
+  },
+  {
+   "id": "aviva-pensions",
+   "name": "Aviva (pensions)",
+   "category": "pensions",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "ppension",
+    "wpension"
+   ],
+   "domains": [
+    "aviva.co.uk",
+    "aviva.com"
+   ]
+  },
+  {
+   "id": "aviva-health",
+   "name": "Aviva health insurance",
+   "category": "health",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "healthins",
+    "gp"
+   ],
+   "domains": [
+    "aviva.co.uk"
+   ]
+  },
+  {
+   "id": "axa-health",
+   "name": "AXA Health",
+   "category": "health",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "healthins",
+    "gp"
+   ],
+   "domains": [
+    "axahealth.co.uk"
+   ]
+  },
+  {
+   "id": "axa-insurance",
+   "name": "AXA Insurance UK",
+   "category": "insurance",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "carins",
+    "homeins"
+   ],
+   "domains": [
+    "axa.co.uk"
+   ]
+  },
+  {
+   "id": "babcp",
+   "name": "BABCP (cognitive behavioural therapists)",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
+   "domains": [
+    "babcp.com"
+   ]
+  },
+  {
+   "id": "bacp",
+   "name": "BACP (counsellors and psychotherapists)",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
+   "domains": [
+    "bacp.co.uk"
+   ]
+  },
+  {
+   "id": "bank-of-ireland-uk",
+   "name": "Bank of Ireland UK",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "bankofireland.com",
+    "boi.com"
+   ]
+  },
+  {
+   "id": "bank-of-scotland",
+   "name": "Bank of Scotland",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-lloyds"
+   ],
+   "domains": [
+    "bankofscotland.co.uk"
+   ]
+  },
+  {
+   "id": "bar-ni",
+   "name": "Bar of Northern Ireland (Bar Council NI)",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "barofni.com"
+   ]
+  },
+  {
+   "id": "bsb",
+   "name": "Bar Standards Board",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "barstandardsboard.org.uk"
+   ]
+  },
+  {
+   "id": "barclaycard",
+   "name": "Barclaycard",
+   "category": "credit",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "cards",
+    "bank-barclays"
+   ],
+   "domains": [
+    "barclaycard.co.uk"
+   ]
+  },
+  {
+   "id": "barclays",
+   "name": "Barclays",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-barclays"
+   ],
+   "domains": [
+    "barclays.co.uk",
+    "barclays.com"
+   ]
+  },
+  {
+   "id": "benenden",
+   "name": "Benenden Health",
+   "category": "health",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "healthins",
+    "gp"
+   ],
+   "domains": [
+    "benenden.co.uk"
+   ]
+  },
+  {
+   "id": "bestinvest",
+   "name": "Bestinvest",
+   "category": "investments",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "invest"
+   ],
+   "domains": [
+    "bestinvest.co.uk"
+   ]
+  },
+  {
+   "id": "black-horse",
+   "name": "Black Horse (car finance)",
+   "category": "credit",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "cards"
+   ],
+   "domains": [
+    "blackhorse.co.uk"
+   ]
+  },
+  {
+   "id": "boots-pharmacy",
+   "name": "Boots pharmacy and Online Doctor",
+   "category": "health",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "gp"
+   ],
+   "domains": [
+    "boots.com"
+   ]
+  },
+  {
+   "id": "bacc",
+   "name": "British Acupuncture Council",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
+   "domains": [
+    "acupuncture.org.uk"
+   ]
+  },
+  {
+   "id": "bma",
+   "name": "British Medical Association",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
+   "domains": [
+    "bma.org.uk"
+   ]
+  },
+  {
+   "id": "bpc",
+   "name": "British Psychoanalytic Council",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
+   "domains": [
+    "bpc.org.uk"
+   ]
+  },
+  {
+   "id": "bsr-building-inspectors",
+   "name": "Building Safety Regulator (registered building inspectors)",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "hse.gov.uk"
+   ]
+  },
+  {
+   "id": "bupa",
+   "name": "Bupa (health insurance)",
+   "category": "health",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "healthins",
+    "gp"
+   ],
+   "domains": [
+    "bupa.co.uk",
+    "bupa.com"
+   ]
+  },
+  {
+   "id": "capital-one",
+   "name": "Capital One UK",
+   "category": "credit",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "cards"
+   ],
+   "domains": [
+    "capitalone.co.uk"
+   ]
+  },
+  {
+   "id": "care-inspectorate",
+   "name": "Care Inspectorate (childminders in Scotland)",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "S"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "careinspectorate.com",
+    "careinspectorate.gov.scot"
+   ]
+  },
+  {
+   "id": "charles-stanley",
+   "name": "Charles Stanley Direct",
+   "category": "investments",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "invest"
+   ],
+   "domains": [
+    "charles-stanley-direct.co.uk",
+    "charles-stanley.co.uk"
+   ]
+  },
+  {
+   "id": "chartered-accountants-ireland",
+   "name": "Chartered Accountants Ireland (NI members)",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "charteredaccountants.ie"
+   ]
+  },
+  {
+   "id": "chartered-banker",
+   "name": "Chartered Banker Institute",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
+   "domains": [
+    "charteredbanker.com"
+   ]
+  },
+  {
+   "id": "cisi",
+   "name": "Chartered Institute for Securities and Investment",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
+   "domains": [
+    "cisi.org"
+   ]
+  },
+  {
+   "id": "ciob",
+   "name": "Chartered Institute of Building",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
+   "domains": [
+    "ciob.org"
+   ]
+  },
+  {
+   "id": "cieh",
+   "name": "Chartered Institute of Environmental Health",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
+   "domains": [
+    "cieh.org"
+   ]
+  },
+  {
+   "id": "cipa",
+   "name": "Chartered Institute of Patent Attorneys",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
+   "domains": [
+    "cipa.org.uk"
+   ]
+  },
+  {
+   "id": "ciot",
+   "name": "Chartered Institute of Taxation and ATT",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "att.org.uk",
+    "tax.org.uk"
+   ]
+  },
+  {
+   "id": "cii",
+   "name": "Chartered Insurance Institute",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
+   "domains": [
+    "cii.co.uk"
+   ]
+  },
+  {
+   "id": "csp",
+   "name": "Chartered Society of Physiotherapy",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
+   "domains": [
+    "csp.org.uk"
+   ]
+  },
+  {
+   "id": "chase-uk",
+   "name": "Chase UK",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-appbank"
+   ],
+   "domains": [
+    "chase.co.uk"
+   ]
+  },
+  {
+   "id": "chip",
+   "name": "Chip",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "getchip.uk"
+   ]
+  },
+  {
+   "id": "cilex",
+   "name": "CILEx Regulation",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "cilexregulation.org.uk"
+   ]
+  },
+  {
+   "id": "cima",
+   "name": "CIMA (AICPA & CIMA)",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "aicpa-cima.com",
+    "cimaglobal.com"
+   ]
+  },
+  {
+   "id": "cipd",
+   "name": "CIPD",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
+   "domains": [
+    "cipd.org"
+   ]
+  },
+  {
+   "id": "cipfa",
+   "name": "CIPFA",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
+   "domains": [
+    "cipfa.org"
+   ]
+  },
+  {
+   "id": "citma",
+   "name": "CITMA (trade mark attorneys)",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
+   "domains": [
+    "citma.org.uk"
+   ]
+  },
+  {
+   "id": "mycsp",
+   "name": "Civil Service Pension Scheme",
+   "category": "pensions",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "wpension"
+   ],
+   "domains": [
+    "civilservicepensionscheme.org.uk",
+    "mycsp.co.uk"
+   ]
+  },
+  {
+   "id": "clearpay",
+   "name": "Clearpay",
+   "category": "credit",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "cards"
+   ],
+   "domains": [
+    "clearpay.co.uk"
+   ]
+  },
+  {
+   "id": "close-brothers",
+   "name": "Close Brothers Motor Finance",
+   "category": "credit",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "cards"
+   ],
+   "domains": [
+    "closebrothers.com"
+   ]
+  },
+  {
+   "id": "co-op-insurance",
+   "name": "Co-op Insurance",
+   "category": "insurance",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "carins",
+    "homeins"
+   ],
+   "domains": [
+    "co-opinsurance.co.uk"
+   ]
+  },
+  {
+   "id": "coinbase",
+   "name": "Coinbase",
+   "category": "investments",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "invest"
+   ],
+   "domains": [
+    "coinbase.com"
+   ]
+  },
+  {
+   "id": "cnhc",
+   "name": "Complementary and Natural Healthcare Council",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "cnhc.org.uk"
+   ]
+  },
+  {
+   "id": "computershare",
+   "name": "Computershare (shareholdings)",
+   "category": "investments",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "invest"
+   ],
+   "domains": [
+    "computershare.co.uk",
+    "computershare.com"
+   ]
+  },
+  {
+   "id": "clsb",
+   "name": "Costs Lawyer Standards Board",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "clsb.info"
+   ]
+  },
+  {
+   "id": "clc",
+   "name": "Council for Licensed Conveyancers",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "clc-uk.org"
+   ]
+  },
+  {
+   "id": "coventry-bs",
+   "name": "Coventry Building Society",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "coventrybuildingsociety.co.uk"
+   ]
+  },
+  {
+   "id": "cscs-card",
+   "name": "CSCS card (construction)",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "employer",
+    "regulator"
+   ],
+   "domains": [
+    "cscs.uk.com"
+   ]
+  },
+  {
+   "id": "cumberland-bs",
+   "name": "Cumberland Building Society",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "cumberland.co.uk"
+   ]
+  },
+  {
+   "id": "curve",
+   "name": "Curve",
+   "category": "investments",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "paypal"
+   ],
+   "domains": [
+    "curve.com"
+   ]
+  },
+  {
+   "id": "danske-bank",
+   "name": "Danske Bank (Northern Ireland)",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "danskebank.co.uk"
+   ]
+  },
+  {
+   "id": "denplan",
+   "name": "Denplan (dental payment plans)",
+   "category": "health",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "dentist"
+   ],
+   "domains": [
+    "denplan.co.uk"
+   ]
+  },
+  {
+   "id": "direct-line",
+   "name": "Direct Line",
+   "category": "insurance",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "carins",
+    "homeins"
+   ],
+   "domains": [
+    "directline.com"
+   ]
+  },
+  {
+   "id": "dvsa-adi",
+   "name": "DVSA approved driving instructor register",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "dvsa.gov.uk"
+   ]
+  },
+  {
+   "id": "ewc",
+   "name": "Education Workforce Council (Wales)",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "W"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "ewc.wales"
+   ]
+  },
+  {
+   "id": "engineering-council",
+   "name": "Engineering Council (via your institution)",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "engc.org.uk"
+   ]
+  },
+  {
+   "id": "equiniti",
+   "name": "Equiniti (shareholdings, Shareview)",
+   "category": "investments",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "invest"
+   ],
+   "domains": [
+    "equiniti.com",
+    "shareview.co.uk"
+   ]
+  },
+  {
+   "id": "esure",
+   "name": "esure and Sheilas' Wheels",
+   "category": "insurance",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "carins",
+    "homeins"
+   ],
+   "domains": [
+    "esure.com"
+   ]
+  },
+  {
+   "id": "etoro",
+   "name": "eToro UK",
+   "category": "investments",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "invest"
+   ],
+   "domains": [
+    "etoro.com"
+   ]
+  },
+  {
+   "id": "faculty-of-advocates",
+   "name": "Faculty of Advocates",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "S"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "advocates.org.uk"
+   ]
+  },
+  {
+   "id": "faculty-office-notaries",
+   "name": "Faculty Office (notaries public)",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "facultyoffice.org.uk"
+   ]
+  },
+  {
+   "id": "fca-register",
+   "name": "FCA register (approved persons, via your firm)",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "fca.org.uk"
+   ]
+  },
+  {
+   "id": "fidelity-uk",
+   "name": "Fidelity International (UK)",
+   "category": "investments",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "invest"
+   ],
+   "domains": [
+    "fidelity.co.uk"
+   ]
+  },
+  {
+   "id": "first-direct",
+   "name": "first direct",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-hsbc"
+   ],
+   "domains": [
+    "firstdirect.com"
+   ]
+  },
+  {
+   "id": "ford-money",
+   "name": "Ford Money (savings)",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "fordmoney.co.uk"
+   ]
+  },
+  {
+   "id": "freetrade",
+   "name": "Freetrade",
+   "category": "investments",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "invest"
+   ],
+   "domains": [
+    "freetrade.io"
+   ]
+  },
+  {
+   "id": "gas-safe",
+   "name": "Gas Safe Register (engineers)",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "gassaferegister.co.uk"
+   ]
+  },
+  {
+   "id": "gcc",
+   "name": "General Chiropractic Council",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "gcc-uk.org"
+   ]
+  },
+  {
+   "id": "gdc",
+   "name": "General Dental Council",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "gdc-uk.org"
+   ]
+  },
+  {
+   "id": "gmc",
+   "name": "General Medical Council (doctors)",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "gmc-uk.org"
+   ]
+  },
+  {
+   "id": "goc",
+   "name": "General Optical Council",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "optical.org"
+   ]
+  },
+  {
+   "id": "gosc",
+   "name": "General Osteopathic Council",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "osteopathy.org.uk"
+   ]
+  },
+  {
+   "id": "gphc",
+   "name": "General Pharmaceutical Council",
+   "category": "work",
+   "phase": 3,
+   "priority": "legal",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "pharmacyregulation.org"
+   ]
+  },
+  {
+   "id": "gtcni",
+   "name": "General Teaching Council for Northern Ireland",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "gtcni.org.uk"
+   ]
+  },
+  {
+   "id": "gtcs",
+   "name": "General Teaching Council for Scotland",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "S"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "gtcs.org.uk"
+   ]
+  },
+  {
+   "id": "gmb",
+   "name": "GMB",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
+   "domains": [
+    "gmb.org.uk"
+   ]
+  },
+  {
+   "id": "green-flag",
+   "name": "Green Flag",
+   "category": "insurance",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "carins",
+    "homeins"
+   ],
+   "domains": [
+    "greenflag.com"
+   ]
+  },
+  {
+   "id": "guardian-protection",
+   "name": "Guardian (life and protection)",
+   "category": "insurance",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "lifeins"
+   ],
+   "domains": [
+    "guardian1821.co.uk"
+   ]
+  },
+  {
+   "id": "halifax",
+   "name": "Halifax",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-lloyds"
+   ],
+   "domains": [
+    "halifax.co.uk"
+   ]
+  },
+  {
+   "id": "hargreaves-lansdown",
+   "name": "Hargreaves Lansdown",
+   "category": "investments",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "invest"
+   ],
+   "domains": [
+    "hl.co.uk"
+   ]
+  },
+  {
+   "id": "hastings",
+   "name": "Hastings Direct",
+   "category": "insurance",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "carins",
+    "homeins"
+   ],
+   "domains": [
+    "hastingsdirect.com"
+   ]
+  },
+  {
+   "id": "hcpc",
+   "name": "Health and Care Professions Council",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "hcpc-uk.org"
+   ]
+  },
+  {
+   "id": "hsbc",
+   "name": "HSBC UK",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-hsbc"
+   ],
+   "domains": [
+    "hsbc.co.uk"
+   ]
+  },
+  {
+   "id": "icaew",
+   "name": "ICAEW",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "icaew.com"
+   ]
+  },
+  {
+   "id": "icas",
+   "name": "ICAS",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "icas.com"
+   ]
+  },
+  {
+   "id": "ice",
+   "name": "ICE (Institution of Civil Engineers)",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
+   "domains": [
+    "ice.org.uk"
+   ]
+  },
+  {
+   "id": "iet",
+   "name": "IET (Institution of Engineering and Technology)",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
+   "domains": [
+    "theiet.org"
+   ]
+  },
+  {
+   "id": "imeche",
+   "name": "IMechE (Institution of Mechanical Engineers)",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
+   "domains": [
+    "imeche.org"
+   ]
+  },
+  {
+   "id": "iaa",
+   "name": "Immigration Advice Authority (formerly OISC)",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "immigrationadviceauthority.gov.uk",
+    "oisc.gov.uk"
+   ]
+  },
+  {
+   "id": "ipa-insolvency",
+   "name": "Insolvency Practitioners Association",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "insolvency-practitioners.org.uk"
+   ]
+  },
+  {
+   "id": "ifoa",
+   "name": "Institute and Faculty of Actuaries",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "actuaries.org.uk"
+   ]
+  },
+  {
+   "id": "ifa-accountants",
+   "name": "Institute of Financial Accountants",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
+   "domains": [
+    "ifa.org.uk"
+   ]
+  },
+  {
+   "id": "interactive-brokers",
+   "name": "Interactive Brokers UK",
+   "category": "investments",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "invest"
+   ],
+   "domains": [
+    "interactivebrokers.co.uk",
+    "interactivebrokers.com"
+   ]
+  },
+  {
+   "id": "interactive-investor",
+   "name": "interactive investor",
+   "category": "investments",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "invest"
+   ],
+   "domains": [
+    "ii.co.uk"
+   ]
+  },
+  {
+   "id": "ipreg",
+   "name": "IPReg (patent and trade mark attorneys)",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "ipreg.org.uk"
+   ]
+  },
+  {
+   "id": "istructe",
+   "name": "IStructE (Institution of Structural Engineers)",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
+   "domains": [
+    "istructe.org"
+   ]
+  },
+  {
+   "id": "jaja",
+   "name": "Jaja",
+   "category": "credit",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "cards"
+   ],
+   "domains": [
+    "jajafinance.co.uk"
+   ]
+  },
+  {
+   "id": "jib-ecs",
+   "name": "JIB ECS card (electricians)",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "employer",
+    "regulator"
+   ],
+   "domains": [
+    "ecscard.org.uk",
+    "jib.org.uk"
+   ]
+  },
+  {
+   "id": "klarna",
+   "name": "Klarna",
+   "category": "credit",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "cards"
+   ],
+   "domains": [
+    "klarna.com"
+   ]
+  },
+  {
+   "id": "kroo",
+   "name": "Kroo",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-appbank"
+   ],
+   "domains": [
+    "kroo.com"
+   ]
+  },
+  {
+   "id": "law-society-ni",
+   "name": "Law Society of Northern Ireland",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "lawsoc-ni.org"
+   ]
+  },
+  {
+   "id": "law-society-scotland",
+   "name": "Law Society of Scotland",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "S"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "lawscot.org.uk"
+   ]
+  },
+  {
+   "id": "leeds-bs",
+   "name": "Leeds Building Society",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "leedsbuildingsociety.co.uk"
+   ]
+  },
+  {
+   "id": "legal-general-life",
+   "name": "Legal & General (life insurance)",
+   "category": "insurance",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "lifeins"
+   ],
+   "domains": [
+    "landg.com"
+   ]
+  },
+  {
+   "id": "legal-general-pensions",
+   "name": "Legal & General (pensions)",
+   "category": "pensions",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "ppension",
+    "wpension"
+   ],
+   "domains": [
+    "landg.com",
+    "legalandgeneral.com"
+   ]
+  },
+  {
+   "id": "lightyear",
+   "name": "Lightyear",
+   "category": "investments",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "invest"
+   ],
+   "domains": [
+    "lightyear.com"
+   ]
+  },
+  {
+   "id": "lloyds",
+   "name": "Lloyds Bank",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-lloyds"
+   ],
+   "domains": [
+    "lloydsbank.co.uk",
+    "lloydsbank.com"
+   ]
+  },
+  {
+   "id": "libf",
+   "name": "London Institute of Banking and Finance",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
+   "domains": [
+    "libf.ac.uk"
+   ]
+  },
+  {
+   "id": "lv",
+   "name": "LV= (Liverpool Victoria)",
+   "category": "insurance",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "carins",
+    "homeins"
+   ],
+   "domains": [
+    "lv.com"
+   ]
+  },
+  {
+   "id": "mg-prudential",
+   "name": "M&G (Prudential pensions)",
+   "category": "pensions",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "ppension",
+    "wpension"
+   ],
+   "domains": [
+    "mandg.com",
+    "pru.co.uk"
+   ]
+  },
+  {
+   "id": "ms-bank",
+   "name": "M&S Bank",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "marksandspencer.com"
+   ]
+  },
+  {
+   "id": "manypets",
+   "name": "ManyPets",
+   "category": "insurance",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs"
+   ],
+   "domains": [
+    "manypets.com"
+   ]
+  },
+  {
+   "id": "marcus",
+   "name": "Marcus by Goldman Sachs",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "marcus.co.uk"
+   ]
+  },
+  {
+   "id": "mca-seafarers",
+   "name": "Maritime and Coastguard Agency (seafarer certificates)",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "mcga.gov.uk"
+   ]
+  },
+  {
+   "id": "mbna",
+   "name": "MBNA",
+   "category": "credit",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-lloyds",
+    "cards"
+   ],
+   "domains": [
+    "mbna.co.uk"
+   ]
+  },
+  {
+   "id": "metro-bank",
+   "name": "Metro Bank",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "metrobankonline.co.uk"
+   ]
+  },
+  {
+   "id": "mettle",
+   "name": "Mettle (business account)",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-appbank",
+    "selfemp"
+   ],
+   "domains": [
+    "mettle.co.uk"
+   ]
+  },
+  {
+   "id": "moneybox",
+   "name": "Moneybox",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "moneyboxapp.com"
+   ]
+  },
+  {
+   "id": "monzo",
+   "name": "Monzo",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-appbank"
+   ],
+   "domains": [
+    "monzo.com"
+   ]
+  },
+  {
+   "id": "more-than",
+   "name": "MORE TH>N",
+   "category": "insurance",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "carins",
+    "homeins"
+   ],
+   "domains": [
+    "morethan.com"
+   ]
+  },
+  {
+   "id": "motonovo",
+   "name": "MotoNovo Finance",
+   "category": "credit",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "cards"
+   ],
+   "domains": [
+    "motonovofinance.com"
+   ]
+  },
+  {
+   "id": "mufg-link",
+   "name": "MUFG Corporate Markets (formerly Link, shareholdings)",
+   "category": "investments",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "invest"
+   ],
+   "domains": [
+    "linkgroup.co.uk",
+    "mpms.mufg.com"
+   ]
+  },
+  {
+   "id": "jd-williams",
+   "name": "N Brown (JD Williams, Simply Be, Jacamo)",
+   "category": "credit",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "cards"
+   ],
+   "domains": [
+    "jdwilliams.co.uk"
+   ]
+  },
+  {
+   "id": "nasuwt",
+   "name": "NASUWT",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
+   "domains": [
+    "nasuwt.org.uk"
+   ]
+  },
+  {
+   "id": "ncps",
+   "name": "National Counselling and Psychotherapy Society",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
+   "domains": [
+    "nationalcounsellingsociety.org"
+   ]
+  },
+  {
+   "id": "neu",
+   "name": "National Education Union",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
+   "domains": [
+    "neu.org.uk"
+   ]
+  },
+  {
+   "id": "nationwide",
+   "name": "Nationwide Building Society",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-nationwide"
+   ],
+   "domains": [
+    "nationwide.co.uk"
+   ]
+  },
+  {
+   "id": "natwest",
+   "name": "NatWest",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-natwest"
+   ],
+   "domains": [
+    "natwest.com"
+   ]
+  },
+  {
+   "id": "nest",
+   "name": "Nest Pensions",
+   "category": "pensions",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "wpension",
+    "ppension"
+   ],
+   "domains": [
+    "nestpensions.org.uk"
+   ]
+  },
+  {
+   "id": "newday",
+   "name": "NewDay cards (Aqua, Marbles, Fluid, Amazon card, Debenhams)",
+   "category": "credit",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "cards"
+   ],
+   "domains": [
+    "aquacard.co.uk",
+    "newday.co.uk"
+   ]
+  },
+  {
+   "id": "nfu-mutual",
+   "name": "NFU Mutual",
+   "category": "insurance",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "carins",
+    "homeins"
+   ],
+   "domains": [
+    "nfumutual.co.uk"
+   ]
+  },
+  {
+   "id": "nhs-app",
+   "name": "NHS App and NHS login",
+   "category": "health",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "gp"
+   ],
+   "domains": [
+    "login.nhs.uk"
+   ]
+  },
+  {
+   "id": "nhsbt-blood",
+   "name": "NHS Blood and Transplant (blood donor)",
+   "category": "health",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "healthins",
+    "gp"
+   ],
+   "domains": [
+    "blood.co.uk",
+    "nhsbt.nhs.uk"
+   ]
+  },
+  {
+   "id": "nhsbsa-exemption",
+   "name": "NHS medical or maternity exemption certificate",
+   "category": "health",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "healthins",
+    "gp"
+   ],
+   "domains": [
+    "nhsbsa.nhs.uk"
+   ]
+  },
+  {
+   "id": "organ-donor",
+   "name": "NHS Organ Donor Register",
+   "category": "health",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "healthins",
+    "gp"
+   ],
+   "domains": [
+    "nhsbt.nhs.uk"
+   ]
+  },
+  {
+   "id": "nhs-pensions",
+   "name": "NHS Pension Scheme",
+   "category": "pensions",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "wpension"
+   ],
+   "domains": [
+    "nhsbsa.nhs.uk"
+   ]
+  },
+  {
+   "id": "nhs-performers-list",
+   "name": "NHS performers list (GPs, dentists, optometrists in England, via PCSE)",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "pcse.england.nhs.uk"
+   ]
+  },
+  {
+   "id": "nhsbsa-ppc",
+   "name": "NHS prescription prepayment certificate (PPC/HRT PPC)",
+   "category": "health",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "healthins",
+    "gp"
+   ],
+   "domains": [
+    "nhsbsa.nhs.uk"
+   ]
+  },
+  {
+   "id": "niscc",
+   "name": "Northern Ireland Social Care Council",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "niscc.info"
+   ]
+  },
+  {
+   "id": "nottingham-bs",
+   "name": "Nottingham Building Society",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "thenottingham.com"
+   ]
+  },
+  {
+   "id": "now-pensions",
+   "name": "NOW: Pensions",
+   "category": "pensions",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "wpension",
+    "ppension"
+   ],
+   "domains": [
+    "nowpensions.com"
+   ]
+  },
+  {
+   "id": "nrpsi",
+   "name": "NRPSI (public service interpreters)",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "nrpsi.org.uk"
+   ]
+  },
+  {
+   "id": "nsi",
+   "name": "NS&I (Premium Bonds and savings)",
+   "category": "investments",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bonds",
+    "invest"
+   ],
+   "domains": [
+    "nsandi.com"
+   ]
+  },
+  {
+   "id": "nmc",
+   "name": "Nursing and Midwifery Council",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "nmc-uk.org",
+    "nmc.org.uk"
+   ]
+  },
+  {
+   "id": "nutmeg",
+   "name": "Nutmeg",
+   "category": "investments",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "invest"
+   ],
+   "domains": [
+    "nutmeg.com"
+   ]
+  },
+  {
+   "id": "ofsted-childminder",
+   "name": "Ofsted (registered childminders and childcare)",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "ofsted.gov.uk"
+   ]
+  },
+  {
+   "id": "paragon-bank",
+   "name": "Paragon Bank (savings)",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "paragonbank.co.uk"
+   ]
+  },
+  {
+   "id": "paypal",
+   "name": "PayPal",
+   "category": "investments",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "paypal"
+   ],
+   "domains": [
+    "paypal.com"
+   ]
+  },
+  {
+   "id": "paypal-credit",
+   "name": "PayPal Credit and Pay in 3",
+   "category": "credit",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "cards",
+    "paypal"
+   ],
+   "domains": [
+    "paypal.com"
+   ]
+  },
+  {
+   "id": "pensionbee",
+   "name": "PensionBee",
+   "category": "pensions",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "ppension",
+    "wpension"
+   ],
+   "domains": [
+    "pensionbee.com"
+   ]
+  },
+  {
+   "id": "pmi-pensions",
+   "name": "Pensions Management Institute",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
+   "domains": [
+    "pensions-pmi.org.uk"
+   ]
+  },
+  {
+   "id": "petplan",
+   "name": "Petplan",
+   "category": "insurance",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs"
+   ],
+   "domains": [
+    "petplan.co.uk"
+   ]
+  },
+  {
+   "id": "psni-pharmacy",
+   "name": "Pharmaceutical Society of Northern Ireland",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "psni.org.uk"
+   ]
+  },
+  {
+   "id": "phoenix-life",
+   "name": "Phoenix Life",
+   "category": "pensions",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "ppension",
+    "wpension"
+   ],
+   "domains": [
+    "phoenixlife.co.uk"
+   ]
+  },
+  {
+   "id": "plum",
+   "name": "Plum",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "withplum.com"
+   ]
+  },
+  {
+   "id": "post-office-money",
+   "name": "Post Office Money and card account",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "postoffice.co.uk"
+   ]
+  },
+  {
+   "id": "principality",
+   "name": "Principality Building Society",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "W"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "principality.co.uk"
+   ]
+  },
+  {
+   "id": "propertymark",
+   "name": "Propertymark (estate and letting agents)",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
+   "domains": [
+    "propertymark.co.uk"
+   ]
+  },
+  {
+   "id": "rac",
+   "name": "RAC (breakdown and insurance)",
+   "category": "insurance",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "carins",
+    "homeins"
+   ],
+   "domains": [
+    "rac.co.uk"
+   ]
+  },
+  {
+   "id": "raisin-uk",
+   "name": "Raisin UK (savings platform)",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "raisin.co.uk"
+   ]
+  },
+  {
+   "id": "revolut",
+   "name": "Revolut",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-appbank"
+   ],
+   "domains": [
+    "revolut.com"
+   ]
+  },
+  {
+   "id": "riba",
+   "name": "RIBA (Royal Institute of British Architects)",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
+   "domains": [
+    "architecture.com",
+    "riba.org"
+   ]
+  },
+  {
+   "id": "rics",
+   "name": "RICS",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "rics.org"
+   ]
+  },
+  {
+   "id": "rbs",
+   "name": "Royal Bank of Scotland",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-natwest"
+   ],
+   "domains": [
+    "rbs.co.uk"
+   ]
+  },
+  {
+   "id": "rcgp",
+   "name": "Royal College of General Practitioners",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
+   "domains": [
+    "rcgp.org.uk"
+   ]
+  },
+  {
+   "id": "rcm",
+   "name": "Royal College of Midwives",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
+   "domains": [
+    "rcm.org.uk"
+   ]
+  },
+  {
+   "id": "rcn",
+   "name": "Royal College of Nursing",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
+   "domains": [
+    "rcn.org.uk"
+   ]
+  },
+  {
+   "id": "rcot",
+   "name": "Royal College of Occupational Therapists",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
+   "domains": [
+    "rcot.co.uk"
+   ]
+  },
+  {
+   "id": "rcvs",
+   "name": "Royal College of Veterinary Surgeons (vets and vet nurses)",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "rcvs.org.uk"
+   ]
+  },
+  {
+   "id": "royal-london",
+   "name": "Royal London",
+   "category": "pensions",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "ppension",
+    "wpension"
+   ],
+   "domains": [
+    "royallondon.com"
+   ]
+  },
+  {
+   "id": "royal-london-protection",
+   "name": "Royal London (life and protection)",
+   "category": "insurance",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "lifeins"
+   ],
+   "domains": [
+    "royallondon.com"
+   ]
+  },
+  {
+   "id": "rpharms",
+   "name": "Royal Pharmaceutical Society",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
+   "domains": [
+    "rpharms.com"
+   ]
+  },
+  {
+   "id": "rtpi",
+   "name": "Royal Town Planning Institute",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
+   "domains": [
+    "rtpi.org.uk"
+   ]
+  },
+  {
+   "id": "saga",
+   "name": "Saga",
+   "category": "insurance",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "carins",
+    "homeins"
+   ],
+   "domains": [
+    "saga.co.uk"
+   ]
+  },
+  {
+   "id": "sainsburys-bank",
+   "name": "Sainsbury's Bank",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "sainsburysbank.co.uk"
+   ]
+  },
+  {
+   "id": "santander-consumer",
+   "name": "Santander Consumer Finance (car finance)",
+   "category": "credit",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "cards"
+   ],
+   "domains": [
+    "santanderconsumer.co.uk"
+   ]
+  },
+  {
+   "id": "santander",
+   "name": "Santander UK",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-santander"
+   ],
+   "domains": [
+    "santander.co.uk"
+   ]
+  },
+  {
+   "id": "sppa",
+   "name": "Scottish Public Pensions Agency (NHS and teachers in Scotland)",
+   "category": "pensions",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "S"
+   ],
+   "item": [
+    "wpension"
+   ],
+   "domains": [
+    "pensions.gov.scot"
+   ]
+  },
+  {
+   "id": "sssc",
+   "name": "Scottish Social Services Council",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "S"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "sssc.uk.com"
+   ]
+  },
+  {
+   "id": "scottish-widows",
+   "name": "Scottish Widows",
+   "category": "pensions",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "ppension",
+    "wpension"
+   ],
+   "domains": [
+    "scottishwidows.co.uk"
+   ]
+  },
+  {
+   "id": "shawbrook",
+   "name": "Shawbrook Bank (savings)",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "shawbrook.co.uk"
+   ]
+  },
+  {
+   "id": "simplyhealth",
+   "name": "Simplyhealth (health cash plans)",
+   "category": "health",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "healthins",
+    "gp"
+   ],
+   "domains": [
+    "simplyhealth.co.uk"
+   ]
+  },
+  {
+   "id": "skipton-bs",
+   "name": "Skipton Building Society",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "skipton.co.uk"
+   ]
+  },
+  {
+   "id": "smart-pension",
+   "name": "Smart Pension",
+   "category": "pensions",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "wpension",
+    "ppension"
+   ],
+   "domains": [
+    "smartpension.co.uk"
+   ]
+  },
+  {
+   "id": "social-care-wales",
+   "name": "Social Care Wales",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "W"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "socialcare.wales"
+   ]
+  },
+  {
+   "id": "social-work-england",
+   "name": "Social Work England",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "socialworkengland.org.uk"
+   ]
+  },
+  {
+   "id": "sra",
+   "name": "Solicitors Regulation Authority",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "sra.org.uk"
+   ]
+  },
+  {
+   "id": "specsavers",
+   "name": "Specsavers",
+   "category": "health",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "dentist"
+   ],
+   "domains": [
+    "specsavers.co.uk",
+    "specsavers.com"
+   ]
+  },
+  {
+   "id": "standard-life",
+   "name": "Standard Life",
+   "category": "pensions",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "ppension",
+    "wpension"
+   ],
+   "domains": [
+    "standardlife.co.uk"
+   ]
+  },
+  {
+   "id": "starling",
+   "name": "Starling Bank",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-appbank"
+   ],
+   "domains": [
+    "starlingbank.com"
+   ]
+  },
+  {
+   "id": "taxi-licence",
+   "name": "Taxi or private hire driver licence (council or TfL)",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "tfl.gov.uk"
+   ]
+  },
+  {
+   "id": "teachers-pensions",
+   "name": "Teachers' Pension Scheme",
+   "category": "pensions",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "wpension"
+   ],
+   "domains": [
+    "teacherspensions.co.uk"
+   ]
+  },
+  {
+   "id": "tra",
+   "name": "Teaching Regulation Agency (teachers in England)",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "education.gov.uk"
+   ]
+  },
+  {
+   "id": "tesco-bank",
+   "name": "Tesco Bank",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "tescobank.com"
+   ]
+  },
+  {
+   "id": "aa",
+   "name": "The AA (breakdown and insurance)",
+   "category": "insurance",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "carins",
+    "homeins"
+   ],
+   "domains": [
+    "theaa.com"
+   ]
+  },
+  {
+   "id": "co-op-bank",
+   "name": "The Co-operative Bank",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "co-operativebank.co.uk"
+   ]
+  },
+  {
+   "id": "peoples-pension",
+   "name": "The People's Pension",
+   "category": "pensions",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "wpension",
+    "ppension"
+   ],
+   "domains": [
+    "thepeoplespension.co.uk"
+   ]
+  },
+  {
+   "id": "tide",
+   "name": "Tide (business account)",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-appbank",
+    "selfemp"
+   ],
+   "domains": [
+    "tide.co"
+   ]
+  },
+  {
+   "id": "trading-212",
+   "name": "Trading 212",
+   "category": "investments",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "invest"
+   ],
+   "domains": [
+    "trading212.com"
+   ]
+  },
+  {
+   "id": "tsb",
+   "name": "TSB",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "tsb.co.uk"
+   ]
+  },
+  {
+   "id": "ukphr",
+   "name": "UK Public Health Register",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
+   "domains": [
+    "ukphr.org"
+   ]
+  },
+  {
+   "id": "ukcp",
+   "name": "UKCP (psychotherapists)",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
+   "domains": [
+    "psychotherapy.org.uk"
+   ]
+  },
+  {
+   "id": "ulster-bank",
+   "name": "Ulster Bank (Northern Ireland)",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "NI"
+   ],
+   "item": [
+    "bank-natwest"
+   ],
+   "domains": [
+    "ulsterbank.co.uk"
+   ]
+  },
+  {
+   "id": "unison",
+   "name": "UNISON",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
+   "domains": [
+    "unison.co.uk",
+    "unison.org.uk"
+   ]
+  },
+  {
+   "id": "unite",
+   "name": "Unite the Union",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
+   "domains": [
+    "unitetheunion.org"
+   ]
+  },
+  {
+   "id": "usdaw",
+   "name": "Usdaw",
+   "category": "work",
+   "phase": 3,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
+   "domains": [
+    "usdaw.org.uk"
+   ]
+  },
+  {
+   "id": "uss",
+   "name": "USS (Universities Superannuation Scheme)",
+   "category": "pensions",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "wpension"
+   ],
+   "domains": [
+    "uss.co.uk"
+   ]
+  },
+  {
+   "id": "vanguard-uk",
+   "name": "Vanguard UK",
+   "category": "investments",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "invest"
+   ],
+   "domains": [
+    "vanguardinvestor.co.uk"
+   ]
+  },
+  {
+   "id": "vanquis",
+   "name": "Vanquis",
+   "category": "credit",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "cards"
+   ],
+   "domains": [
+    "vanquis.co.uk"
+   ]
+  },
+  {
+   "id": "very",
+   "name": "Very (credit account)",
+   "category": "credit",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "cards"
+   ],
+   "domains": [
+    "very.co.uk"
+   ]
+  },
+  {
+   "id": "virgin-money",
+   "name": "Virgin Money",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "virginmoney.com"
+   ]
+  },
+  {
+   "id": "virgin-money-cc",
+   "name": "Virgin Money credit cards",
+   "category": "credit",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "cards"
+   ],
+   "domains": [
+    "virginmoney.com"
+   ]
+  },
+  {
+   "id": "vitality-health",
+   "name": "Vitality (health and life insurance)",
+   "category": "health",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "healthins",
+    "gp"
+   ],
+   "domains": [
+    "vitality.co.uk"
+   ]
+  },
+  {
+   "id": "wealthify",
+   "name": "Wealthify",
+   "category": "investments",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "invest"
+   ],
+   "domains": [
+    "wealthify.com"
+   ]
+  },
+  {
+   "id": "west-brom-bs",
+   "name": "West Bromwich Building Society",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "westbrom.co.uk"
+   ]
+  },
+  {
+   "id": "wise",
+   "name": "Wise",
+   "category": "investments",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "paypal"
+   ],
+   "domains": [
+    "wise.com"
+   ]
+  },
+  {
+   "id": "wpa",
+   "name": "WPA (health insurance)",
+   "category": "health",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "healthins",
+    "gp"
+   ],
+   "domains": [
+    "wpa.org.uk"
+   ]
+  },
+  {
+   "id": "yorkshire-bs",
+   "name": "Yorkshire Building Society",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "ybs.co.uk"
+   ]
+  },
+  {
+   "id": "zempler",
+   "name": "Zempler Bank",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-appbank"
+   ],
+   "domains": [
+    "zemplerbank.com"
+   ]
+  },
+  {
+   "id": "zilch",
+   "name": "Zilch",
+   "category": "credit",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "cards"
+   ],
+   "domains": [
+    "zilch.com"
+   ]
+  },
+  {
+   "id": "zopa",
+   "name": "Zopa Bank",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "zopa.com"
+   ]
+  },
+  {
+   "id": "zurich",
+   "name": "Zurich UK (life and protection)",
+   "category": "insurance",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "lifeins"
+   ],
+   "domains": [
+    "zurich.co.uk"
+   ]
+  },
+  {
+   "id": "affinity-water",
+   "name": "Affinity Water",
+   "category": "water",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "E"
+   ],
+   "item": [
+    "water"
+   ],
+   "domains": [
+    "affinitywater.co.uk"
+   ]
+  },
+  {
+   "id": "anglian-water",
+   "name": "Anglian Water",
+   "category": "water",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "E"
+   ],
+   "item": [
+    "water"
+   ],
+   "domains": [
+    "anglianwater.co.uk"
+   ]
+  },
+  {
+   "id": "bristol-water",
+   "name": "Bristol Water (now Wessex Water billing)",
+   "category": "water",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "E"
+   ],
+   "item": [
+    "water"
+   ],
+   "domains": [
+    "bristolwater.co.uk"
+   ]
+  },
+  {
+   "id": "british-gas",
+   "name": "British Gas",
+   "category": "energy",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "energy"
+   ],
+   "domains": [
+    "britishgas.co.uk"
+   ]
+  },
+  {
+   "id": "bt",
+   "name": "BT",
+   "category": "telecoms",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "broadband",
+    "mobile"
+   ],
+   "domains": [
+    "bt.com"
+   ]
+  },
+  {
+   "id": "budget-energy-ni",
+   "name": "Budget Energy (Northern Ireland)",
+   "category": "energy",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "NI"
+   ],
+   "item": [
+    "energy"
+   ],
+   "domains": [
+    "budgetenergy.co.uk"
+   ]
+  },
+  {
+   "id": "calor",
+   "name": "Calor Gas",
+   "category": "energy",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "energy"
+   ],
+   "domains": [
+    "calor.co.uk"
+   ]
+  },
+  {
+   "id": "click-energy-ni",
+   "name": "Click Energy (Northern Ireland)",
+   "category": "energy",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "NI"
+   ],
+   "item": [
+    "energy"
+   ],
+   "domains": [
+    "clickenergyni.com"
+   ]
+  },
+  {
+   "id": "community-fibre",
+   "name": "Community Fibre",
+   "category": "telecoms",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "broadband",
+    "mobile"
+   ],
+   "domains": [
+    "communityfibre.co.uk"
+   ]
+  },
+  {
+   "id": "deposit-dps",
+   "name": "Deposit Protection Service (DPS)",
+   "category": "home-family",
+   "phase": 4,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "landlord"
+   ],
+   "domains": [
+    "depositprotection.com"
+   ]
+  },
+  {
+   "id": "eon-next",
+   "name": "E.ON Next",
+   "category": "energy",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "energy"
+   ],
+   "domains": [
+    "eonnext.com"
+   ]
+  },
+  {
+   "id": "ecotricity",
+   "name": "Ecotricity",
+   "category": "energy",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "energy"
+   ],
+   "domains": [
+    "ecotricity.co.uk"
+   ]
+  },
+  {
+   "id": "edf",
+   "name": "EDF",
+   "category": "energy",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "energy"
+   ],
+   "domains": [
+    "edfenergy.com"
+   ]
+  },
+  {
+   "id": "ee",
+   "name": "EE",
+   "category": "telecoms",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "mobile",
+    "broadband"
+   ],
+   "domains": [
+    "ee.co.uk"
+   ]
+  },
+  {
+   "id": "firmus",
+   "name": "firmus energy (Northern Ireland)",
+   "category": "energy",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "NI"
+   ],
+   "item": [
+    "energy"
+   ],
+   "domains": [
+    "firmusenergy.co.uk"
+   ]
+  },
+  {
+   "id": "giffgaff",
+   "name": "giffgaff",
+   "category": "telecoms",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "mobile",
+    "broadband"
+   ],
+   "domains": [
+    "giffgaff.com"
+   ]
+  },
+  {
+   "id": "good-energy",
+   "name": "Good Energy",
+   "category": "energy",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "energy"
+   ],
+   "domains": [
+    "goodenergy.co.uk"
+   ]
+  },
+  {
+   "id": "hafren-dyfrdwy",
+   "name": "Hafren Dyfrdwy",
+   "category": "water",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "W"
+   ],
+   "item": [
+    "water"
+   ],
+   "domains": [
+    "hdcymru.co.uk"
+   ]
+  },
+  {
+   "id": "hyperoptic",
+   "name": "Hyperoptic",
+   "category": "telecoms",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "broadband",
+    "mobile"
+   ],
+   "domains": [
+    "hyperoptic.com"
+   ]
+  },
+  {
+   "id": "id-mobile",
+   "name": "iD Mobile",
+   "category": "telecoms",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "mobile",
+    "broadband"
+   ],
+   "domains": [
+    "idmobile.co.uk"
+   ]
+  },
+  {
+   "id": "kcom",
+   "name": "KCOM (Hull)",
+   "category": "telecoms",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "broadband",
+    "mobile"
+   ],
+   "domains": [
+    "kcom.com"
+   ]
+  },
+  {
+   "id": "lebara",
+   "name": "Lebara",
+   "category": "telecoms",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "mobile",
+    "broadband"
+   ],
+   "domains": [
+    "lebara.co.uk"
+   ]
+  },
+  {
+   "id": "lyca",
+   "name": "Lycamobile",
+   "category": "telecoms",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "mobile",
+    "broadband"
+   ],
+   "domains": [
+    "lycamobile.co.uk"
+   ]
+  },
+  {
+   "id": "deposit-mydeposits",
+   "name": "mydeposits",
+   "category": "home-family",
+   "phase": 4,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "landlord"
+   ],
+   "domains": [
+    "mydeposits.co.uk"
+   ]
+  },
+  {
+   "id": "northumbrian-water",
+   "name": "Northumbrian Water and Essex & Suffolk Water",
+   "category": "water",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "E"
+   ],
+   "item": [
+    "water"
+   ],
+   "domains": [
+    "eswater.co.uk",
+    "nwl.co.uk"
+   ]
+  },
+  {
+   "id": "now-tv",
+   "name": "NOW (NOW TV and broadband)",
+   "category": "telecoms",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "broadband",
+    "mobile"
+   ],
+   "domains": [
+    "nowtv.com"
+   ]
+  },
+  {
+   "id": "o2",
+   "name": "O2",
+   "category": "telecoms",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "mobile",
+    "broadband"
+   ],
+   "domains": [
+    "o2.co.uk"
+   ]
+  },
+  {
+   "id": "octopus-energy",
+   "name": "Octopus Energy",
+   "category": "energy",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "energy"
+   ],
+   "domains": [
+    "octopus.energy"
+   ]
+  },
+  {
+   "id": "outfox",
+   "name": "Outfox the Market",
+   "category": "energy",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "energy"
+   ],
+   "domains": [
+    "outfoxthemarket.co.uk"
+   ]
+  },
+  {
+   "id": "ovo",
+   "name": "OVO Energy",
+   "category": "energy",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "energy"
+   ],
+   "domains": [
+    "ovoenergy.com"
+   ]
+  },
+  {
+   "id": "petlog",
+   "name": "Petlog (microchip database)",
+   "category": "home-family",
+   "phase": 4,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "school",
+    "landlord"
+   ],
+   "domains": [
+    "petlog.org.uk"
+   ]
+  },
+  {
+   "id": "plusnet",
+   "name": "Plusnet",
+   "category": "telecoms",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "broadband",
+    "mobile"
+   ],
+   "domains": [
+    "plus.net"
+   ]
+  },
+  {
+   "id": "portsmouth-water",
+   "name": "Portsmouth Water",
+   "category": "water",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "E"
+   ],
+   "item": [
+    "water"
+   ],
+   "domains": [
+    "portsmouthwater.co.uk"
+   ]
+  },
+  {
+   "id": "power-ni",
+   "name": "Power NI",
+   "category": "energy",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "NI"
+   ],
+   "item": [
+    "energy"
+   ],
+   "domains": [
+    "powerni.co.uk"
+   ]
+  },
+  {
+   "id": "royal-mail",
+   "name": "Royal Mail (redirection, if moving too)",
+   "category": "home-family",
+   "phase": 4,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "online"
+   ],
+   "domains": [
+    "royalmail.com"
+   ]
+  },
+  {
+   "id": "scottish-water",
+   "name": "Scottish Water (billed with council tax)",
+   "category": "water",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "S"
+   ],
+   "item": [
+    "water"
+   ],
+   "domains": [
+    "scottishwater.co.uk"
+   ]
+  },
+  {
+   "id": "scottish-power",
+   "name": "ScottishPower",
+   "category": "energy",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "energy"
+   ],
+   "domains": [
+    "scottishpower.co.uk"
+   ]
+  },
+  {
+   "id": "ses-water",
+   "name": "SES Water",
+   "category": "water",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "E"
+   ],
+   "item": [
+    "water"
+   ],
+   "domains": [
+    "seswater.co.uk"
+   ]
+  },
+  {
+   "id": "severn-trent",
+   "name": "Severn Trent",
+   "category": "water",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "E"
+   ],
+   "item": [
+    "water"
+   ],
+   "domains": [
+    "stwater.co.uk"
+   ]
+  },
+  {
+   "id": "sky",
+   "name": "Sky (TV, broadband, mobile)",
+   "category": "telecoms",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "broadband",
+    "mobile"
+   ],
+   "domains": [
+    "sky.com"
+   ]
+  },
+  {
+   "id": "smarty",
+   "name": "SMARTY",
+   "category": "telecoms",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "mobile",
+    "broadband"
+   ],
+   "domains": [
+    "smarty.co.uk"
+   ]
+  },
+  {
+   "id": "so-energy",
+   "name": "So Energy",
+   "category": "energy",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "energy"
+   ],
+   "domains": [
+    "so.energy"
+   ]
+  },
+  {
+   "id": "south-east-water",
+   "name": "South East Water",
+   "category": "water",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "E"
+   ],
+   "item": [
+    "water"
+   ],
+   "domains": [
+    "southeastwater.co.uk"
+   ]
+  },
+  {
+   "id": "south-staffs-water",
+   "name": "South Staffs Water and Cambridge Water",
+   "category": "water",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "E"
+   ],
+   "item": [
+    "water"
+   ],
+   "domains": [
+    "cambridge-water.co.uk",
+    "south-staffs-water.co.uk"
+   ]
+  },
+  {
+   "id": "south-west-water",
+   "name": "South West Water",
+   "category": "water",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "E"
+   ],
+   "item": [
+    "water"
+   ],
+   "domains": [
+    "southwestwater.co.uk"
+   ]
+  },
+  {
+   "id": "southern-water",
+   "name": "Southern Water",
+   "category": "water",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "E"
+   ],
+   "item": [
+    "water"
+   ],
+   "domains": [
+    "southernwater.co.uk"
+   ]
+  },
+  {
+   "id": "sse-airtricity",
+   "name": "SSE Airtricity (Northern Ireland)",
+   "category": "energy",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "NI"
+   ],
+   "item": [
+    "energy"
+   ],
+   "domains": [
+    "sseairtricity.com"
+   ]
+  },
+  {
+   "id": "talktalk",
+   "name": "TalkTalk",
+   "category": "telecoms",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "broadband",
+    "mobile"
+   ],
+   "domains": [
+    "talktalk.co.uk"
+   ]
+  },
+  {
+   "id": "deposit-tds",
+   "name": "Tenancy Deposit Scheme (TDS)",
+   "category": "home-family",
+   "phase": 4,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "landlord"
+   ],
+   "domains": [
+    "tenancydepositscheme.com"
+   ]
+  },
+  {
+   "id": "tesco-mobile",
+   "name": "Tesco Mobile",
+   "category": "telecoms",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "mobile",
+    "broadband"
+   ],
+   "domains": [
+    "tescomobile.com"
+   ]
+  },
+  {
+   "id": "thames-water",
+   "name": "Thames Water",
+   "category": "water",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "E"
+   ],
+   "item": [
+    "water"
+   ],
+   "domains": [
+    "thameswater.co.uk"
+   ]
+  },
+  {
+   "id": "open-university",
+   "name": "The Open University",
+   "category": "home-family",
+   "phase": 4,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "school",
+    "landlord"
+   ],
+   "domains": [
+    "open.ac.uk"
+   ]
+  },
+  {
+   "id": "three",
+   "name": "Three",
+   "category": "telecoms",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "mobile",
+    "broadband"
+   ],
+   "domains": [
+    "three.co.uk"
+   ]
+  },
+  {
+   "id": "ucas",
+   "name": "UCAS",
+   "category": "home-family",
+   "phase": 4,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "school",
+    "landlord"
+   ],
+   "domains": [
+    "ucas.com"
+   ]
+  },
+  {
+   "id": "united-utilities",
+   "name": "United Utilities",
+   "category": "water",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "E"
+   ],
+   "item": [
+    "water"
+   ],
+   "domains": [
+    "unitedutilities.com",
+    "uuplc.co.uk"
+   ]
+  },
+  {
+   "id": "utilita",
+   "name": "Utilita Energy",
+   "category": "energy",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "energy"
+   ],
+   "domains": [
+    "utilita.co.uk"
+   ]
+  },
+  {
+   "id": "utility-warehouse",
+   "name": "Utility Warehouse",
+   "category": "energy",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "energy"
+   ],
+   "domains": [
+    "uw.co.uk"
+   ]
+  },
+  {
+   "id": "virgin-media",
+   "name": "Virgin Media",
+   "category": "telecoms",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "broadband",
+    "mobile"
+   ],
+   "domains": [
+    "virginmedia.com"
+   ]
+  },
+  {
+   "id": "vodafone",
+   "name": "Vodafone",
+   "category": "telecoms",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "mobile",
+    "broadband"
+   ],
+   "domains": [
+    "vodafone.co.uk"
+   ]
+  },
+  {
+   "id": "voxi",
+   "name": "VOXI",
+   "category": "telecoms",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "mobile",
+    "broadband"
+   ],
+   "domains": [
+    "voxi.co.uk"
+   ]
+  },
+  {
+   "id": "welsh-water",
+   "name": "Welsh Water (Dŵr Cymru)",
+   "category": "water",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "W"
+   ],
+   "item": [
+    "water"
+   ],
+   "domains": [
+    "dwrcymru.com"
+   ]
+  },
+  {
+   "id": "wessex-water",
+   "name": "Wessex Water",
+   "category": "water",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "E"
+   ],
+   "item": [
+    "water"
+   ],
+   "domains": [
+    "wessexwater.co.uk"
+   ]
+  },
+  {
+   "id": "yorkshire-water",
+   "name": "Yorkshire Water",
+   "category": "water",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "E"
+   ],
+   "item": [
+    "water"
+   ],
+   "domains": [
+    "yorkshirewater.com"
+   ]
+  },
+  {
+   "id": "youfibre",
+   "name": "YouFibre",
+   "category": "telecoms",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "broadband",
+    "mobile"
+   ],
+   "domains": [
+    "youfibre.com"
+   ]
+  },
+  {
+   "id": "zen-internet",
+   "name": "Zen Internet",
+   "category": "telecoms",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "broadband",
+    "mobile"
+   ],
+   "domains": [
+    "zen.co.uk"
+   ]
+  },
+  {
+   "id": "airbnb",
+   "name": "Airbnb",
+   "category": "travel",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "airline",
+    "subs"
+   ],
+   "domains": [
+    "airbnb.com"
+   ]
+  },
+  {
+   "id": "amazon",
+   "name": "Amazon (and Prime)",
+   "category": "subscriptions",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "amazon.co.uk"
+   ]
+  },
+  {
+   "id": "apple-id",
+   "name": "Apple Account",
+   "category": "subscriptions",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "apple.com",
+    "id.apple.com"
+   ]
+  },
+  {
+   "id": "argos",
+   "name": "Argos (including Argos Card)",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "argos.co.uk"
+   ]
+  },
+  {
+   "id": "asda-rewards",
+   "name": "Asda Rewards",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "asda.com"
+   ]
+  },
+  {
+   "id": "asos",
+   "name": "ASOS",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "asos.com"
+   ]
+  },
+  {
+   "id": "audible",
+   "name": "Audible",
+   "category": "subscriptions",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "audible.co.uk"
+   ]
+  },
+  {
+   "id": "avios",
+   "name": "Avios (Avios.com)",
+   "category": "travel",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "airline",
+    "subs"
+   ],
+   "domains": [
+    "avios.com"
+   ]
+  },
+  {
+   "id": "bbc-account",
+   "name": "BBC account (iPlayer)",
+   "category": "subscriptions",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "bbc.co.uk"
+   ]
+  },
+  {
+   "id": "bet365",
+   "name": "bet365",
+   "category": "subscriptions",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "bet365.com"
+   ]
+  },
+  {
+   "id": "better-gyms",
+   "name": "Better (leisure centres)",
+   "category": "memberships",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "better.org.uk"
+   ]
+  },
+  {
+   "id": "blue-light-card",
+   "name": "Blue Light Card",
+   "category": "memberships",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "bluelightcard.co.uk"
+   ]
+  },
+  {
+   "id": "bolt",
+   "name": "Bolt (ride-hailing)",
+   "category": "travel",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "airline",
+    "subs"
+   ],
+   "domains": [
+    "bolt.eu"
+   ]
+  },
+  {
+   "id": "booking-com",
+   "name": "Booking.com",
+   "category": "travel",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "airline",
+    "subs"
+   ],
+   "domains": [
+    "booking.com"
+   ]
+  },
+  {
+   "id": "boots-advantage",
+   "name": "Boots Advantage Card",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "boots.com"
+   ]
+  },
+  {
+   "id": "ba-executive-club",
+   "name": "British Airways Executive Club",
+   "category": "travel",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "airline",
+    "subs"
+   ],
+   "domains": [
+    "ba.com",
+    "britishairways.com"
+   ]
+  },
+  {
+   "id": "channel4",
+   "name": "Channel 4 account",
+   "category": "subscriptions",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "channel4.com"
+   ]
+  },
+  {
+   "id": "clearscore",
+   "name": "ClearScore",
+   "category": "credit-identity",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "online"
+   ],
+   "domains": [
+    "clearscore.com"
+   ]
+  },
+  {
+   "id": "co-op-membership",
+   "name": "Co-op Membership",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "coop.co.uk"
+   ]
+  },
+  {
+   "id": "costa-club",
+   "name": "Costa Coffee Club",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "costa.co.uk"
+   ]
+  },
+  {
+   "id": "costco",
+   "name": "Costco membership",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "costco.co.uk"
+   ]
+  },
+  {
+   "id": "credit-karma",
+   "name": "Credit Karma UK",
+   "category": "credit-identity",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "online"
+   ],
+   "domains": [
+    "creditkarma.co.uk"
+   ]
+  },
+  {
+   "id": "currys",
+   "name": "Currys (account and Perks)",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "currys.co.uk"
+   ]
+  },
+  {
+   "id": "david-lloyd",
+   "name": "David Lloyd Clubs",
+   "category": "memberships",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "davidlloyd.co.uk"
+   ]
+  },
+  {
+   "id": "deliveroo",
+   "name": "Deliveroo",
+   "category": "subscriptions",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "deliveroo.co.uk",
+    "deliveroo.com"
+   ]
+  },
+  {
+   "id": "depop",
+   "name": "Depop",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "depop.com"
+   ]
+  },
+  {
+   "id": "disney-plus",
+   "name": "Disney+",
+   "category": "subscriptions",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "disneyplus.com"
+   ]
+  },
+  {
+   "id": "easyjet",
+   "name": "easyJet (account and bookings)",
+   "category": "travel",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "airline",
+    "subs"
+   ],
+   "domains": [
+    "easyjet.com"
+   ]
+  },
+  {
+   "id": "ebay",
+   "name": "eBay",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "ebay.co.uk",
+    "ebay.com"
+   ]
+  },
+  {
+   "id": "english-heritage",
+   "name": "English Heritage",
+   "category": "memberships",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "english-heritage.org.uk"
+   ]
+  },
+  {
+   "id": "equifax",
+   "name": "Equifax UK",
+   "category": "credit-identity",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "online"
+   ],
+   "domains": [
+    "equifax.co.uk"
+   ]
+  },
+  {
+   "id": "etsy",
+   "name": "Etsy",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "etsy.com"
+   ]
+  },
+  {
+   "id": "eurostar",
+   "name": "Eurostar",
+   "category": "travel",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "airline",
+    "subs"
+   ],
+   "domains": [
+    "eurostar.com"
+   ]
+  },
+  {
+   "id": "expedia",
+   "name": "Expedia",
+   "category": "travel",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "airline",
+    "subs"
+   ],
+   "domains": [
+    "expedia.co.uk",
+    "expedia.com"
+   ]
+  },
+  {
+   "id": "experian",
+   "name": "Experian",
+   "category": "credit-identity",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "online"
+   ],
+   "domains": [
+    "experian.co.uk"
+   ]
+  },
+  {
+   "id": "facebook",
+   "name": "Facebook",
+   "category": "subscriptions",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "facebook.com",
+    "facebookmail.com"
+   ]
+  },
+  {
+   "id": "google-account",
+   "name": "Google Account",
+   "category": "subscriptions",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "google.com"
+   ]
+  },
+  {
+   "id": "hilton-honors",
+   "name": "Hilton Honors",
+   "category": "travel",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "airline",
+    "subs"
+   ],
+   "domains": [
+    "hilton.com"
+   ]
+  },
+  {
+   "id": "hes",
+   "name": "Historic Environment Scotland",
+   "category": "memberships",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "S"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "hes.scot"
+   ]
+  },
+  {
+   "id": "holland-barrett",
+   "name": "Holland & Barrett Rewards for Life",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "hollandandbarrett.com"
+   ]
+  },
+  {
+   "id": "ihg-one",
+   "name": "IHG One Rewards",
+   "category": "travel",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "airline",
+    "subs"
+   ],
+   "domains": [
+    "ihg.com"
+   ]
+  },
+  {
+   "id": "ikea-family",
+   "name": "IKEA Family",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "ikea.com"
+   ]
+  },
+  {
+   "id": "instagram",
+   "name": "Instagram",
+   "category": "subscriptions",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "instagram.com"
+   ]
+  },
+  {
+   "id": "itvx",
+   "name": "ITVX account",
+   "category": "subscriptions",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "itv.com"
+   ]
+  },
+  {
+   "id": "jet2",
+   "name": "Jet2.com",
+   "category": "travel",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "airline",
+    "subs"
+   ],
+   "domains": [
+    "jet2.com"
+   ]
+  },
+  {
+   "id": "just-eat",
+   "name": "Just Eat",
+   "category": "subscriptions",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "just-eat.co.uk"
+   ]
+  },
+  {
+   "id": "lidl-plus",
+   "name": "Lidl Plus",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "lidl.co.uk"
+   ]
+  },
+  {
+   "id": "linkedin",
+   "name": "LinkedIn",
+   "category": "subscriptions",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "linkedin.com"
+   ]
+  },
+  {
+   "id": "ms-sparks",
+   "name": "M&S Sparks",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "marksandspencer.com"
+   ]
+  },
+  {
+   "id": "marriott-bonvoy",
+   "name": "Marriott Bonvoy",
+   "category": "travel",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "airline",
+    "subs"
+   ],
+   "domains": [
+    "marriott.com"
+   ]
+  },
+  {
+   "id": "microsoft-account",
+   "name": "Microsoft account",
+   "category": "subscriptions",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "microsoft.com"
+   ]
+  },
+  {
+   "id": "morrisons-more",
+   "name": "Morrisons More",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "morrisons.com"
+   ]
+  },
+  {
+   "id": "my-waitrose",
+   "name": "My Waitrose and John Lewis",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "johnlewis.com",
+    "waitrose.com"
+   ]
+  },
+  {
+   "id": "railcards",
+   "name": "National Railcards",
+   "category": "travel",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "airline",
+    "subs"
+   ],
+   "domains": [
+    "railcard.co.uk"
+   ]
+  },
+  {
+   "id": "national-trust",
+   "name": "National Trust",
+   "category": "memberships",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "nationaltrust.org.uk"
+   ]
+  },
+  {
+   "id": "nts",
+   "name": "National Trust for Scotland",
+   "category": "memberships",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "S"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "nts.org.uk"
+   ]
+  },
+  {
+   "id": "nectar",
+   "name": "Nectar (Sainsbury's, Argos, eBay)",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "nectar.com"
+   ]
+  },
+  {
+   "id": "netflix",
+   "name": "Netflix",
+   "category": "subscriptions",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "netflix.com"
+   ]
+  },
+  {
+   "id": "next",
+   "name": "Next (including nextpay account)",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "next.co.uk"
+   ]
+  },
+  {
+   "id": "nuffield-health",
+   "name": "Nuffield Health",
+   "category": "memberships",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "nuffieldhealth.com"
+   ]
+  },
+  {
+   "id": "ocado",
+   "name": "Ocado",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "ocado.com"
+   ]
+  },
+  {
+   "id": "playstation",
+   "name": "PlayStation Network",
+   "category": "subscriptions",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "playstation.com"
+   ]
+  },
+  {
+   "id": "puregym",
+   "name": "PureGym",
+   "category": "memberships",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "puregym.com"
+   ]
+  },
+  {
+   "id": "rspb",
+   "name": "RSPB",
+   "category": "memberships",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "rspb.org.uk"
+   ]
+  },
+  {
+   "id": "ryanair",
+   "name": "Ryanair",
+   "category": "travel",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "airline",
+    "subs"
+   ],
+   "domains": [
+    "ryanair.com"
+   ]
+  },
+  {
+   "id": "sky-bet",
+   "name": "Sky Bet",
+   "category": "subscriptions",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "skybet.com"
+   ]
+  },
+  {
+   "id": "spotify",
+   "name": "Spotify",
+   "category": "subscriptions",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "spotify.com"
+   ]
+  },
+  {
+   "id": "superdrug",
+   "name": "Superdrug Health & Beautycard",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "superdrug.com"
+   ]
+  },
+  {
+   "id": "tesco-clubcard",
+   "name": "Tesco Clubcard",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "tesco.com"
+   ]
+  },
+  {
+   "id": "tfl-oyster",
+   "name": "TfL Oyster and contactless",
+   "category": "travel",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "airline",
+    "subs"
+   ],
+   "domains": [
+    "tfl.gov.uk"
+   ]
+  },
+  {
+   "id": "gym-group",
+   "name": "The Gym Group",
+   "category": "memberships",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "thegymgroup.com"
+   ]
+  },
+  {
+   "id": "national-lottery",
+   "name": "The National Lottery (Allwyn) account",
+   "category": "subscriptions",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "national-lottery.co.uk"
+   ]
+  },
+  {
+   "id": "tiktok",
+   "name": "TikTok",
+   "category": "subscriptions",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "tiktok.com"
+   ]
+  },
+  {
+   "id": "totum",
+   "name": "TOTUM student discount card",
+   "category": "memberships",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "totum.com"
+   ]
+  },
+  {
+   "id": "trainline",
+   "name": "Trainline",
+   "category": "travel",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "airline",
+    "subs"
+   ],
+   "domains": [
+    "thetrainline.com"
+   ]
+  },
+  {
+   "id": "transunion",
+   "name": "TransUnion UK",
+   "category": "credit-identity",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "online"
+   ],
+   "domains": [
+    "transunion.co.uk"
+   ]
+  },
+  {
+   "id": "tui",
+   "name": "TUI UK",
+   "category": "travel",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "airline",
+    "subs"
+   ],
+   "domains": [
+    "tui.co.uk"
+   ]
+  },
+  {
+   "id": "uber",
+   "name": "Uber",
+   "category": "travel",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "airline",
+    "subs"
+   ],
+   "domains": [
+    "uber.com"
+   ]
+  },
+  {
+   "id": "vinted",
+   "name": "Vinted",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "vinted.co.uk"
+   ]
+  },
+  {
+   "id": "virgin-active",
+   "name": "Virgin Active",
+   "category": "memberships",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "virginactive.co.uk"
+   ]
+  },
+  {
+   "id": "virgin-flying-club",
+   "name": "Virgin Atlantic Flying Club",
+   "category": "travel",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "airline",
+    "subs"
+   ],
+   "domains": [
+    "virginatlantic.com"
+   ]
+  },
+  {
+   "id": "whatsapp",
+   "name": "WhatsApp",
+   "category": "subscriptions",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "whatsapp.com"
+   ]
+  },
+  {
+   "id": "wizz-air",
+   "name": "Wizz Air",
+   "category": "travel",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "airline",
+    "subs"
+   ],
+   "domains": [
+    "wizzair.com"
+   ]
+  },
+  {
+   "id": "x-twitter",
+   "name": "X (Twitter)",
+   "category": "subscriptions",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "x.com"
+   ]
+  },
+  {
+   "id": "xbox",
+   "name": "Xbox",
+   "category": "subscriptions",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "xbox.com"
+   ]
+  },
+  {
+   "id": "yoti",
+   "name": "Yoti / Post Office EasyID",
+   "category": "credit-identity",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "online"
+   ],
+   "domains": [
+    "yoti.com"
+   ]
+  },
+  {
+   "id": "zipcar",
+   "name": "Zipcar",
+   "category": "travel",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "airline",
+    "subs"
+   ],
+   "domains": [
+    "zipcar.co.uk"
+   ]
+  }
+ ]
+}
