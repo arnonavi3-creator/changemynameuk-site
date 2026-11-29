@@ -10,6 +10,8 @@
   var ME = 'sample.inbox@example.com';
   var OLD = '"Sam Taylor" <' + ME + '>';
   var NEW = '"Sam Rivers" <' + ME + '>';
+  /* Two senders spell the old surname wrongly, to show the "spelt differently?" question. */
+  var TYPO = '"Sam Tayler" <' + ME + '>';
 
   var SENDERS = [
     ['HM Passport Office', 'noreply@hmpo.gov.uk', 'Your passport application has been received', 400],
@@ -19,11 +21,11 @@
     ['Nationwide', 'info@email.nationwide.co.uk', 'Your annual savings summary', 60],
     ['Barclaycard', 'service@barclaycard.co.uk', 'Your statement is ready to view', 30],
     ['Octopus Energy', 'hello@octopus.energy', 'Your latest bill', 31],
-    ['Thames Water', 'noreply@thameswater.co.uk', 'Your water bill', 90],
+    ['Thames Water', 'noreply@thameswater.co.uk', 'Your water bill', 90, TYPO],
     ['EE', 'ee@ee.co.uk', 'Your EE bill is ready', 30],
     ['Amazon.co.uk', 'auto-confirm@amazon.co.uk', 'Your Amazon.co.uk order has dispatched', 12, ME],
     ['Netflix', 'info@account.netflix.com', 'Your payment details', 45],
-    ['Trainline', 'noreply@info.thetrainline.com', 'Your e-ticket', 50],
+    ['Trainline', 'noreply@info.thetrainline.com', 'Your e-ticket', 50, TYPO],
     ['NS&I', 'premiumbonds@nsandi.com', 'Premium Bonds prize news', 30],
     ['Nest', 'noreply@nestpensions.org.uk', 'Your annual pension statement', 365],
     ['Aviva', 'aviva@aviva.co.uk', 'Your policy documents', 180],

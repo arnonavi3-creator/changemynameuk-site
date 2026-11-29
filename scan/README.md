@@ -59,3 +59,9 @@ The private name change database is the master list, and its ids are used everyw
 
 `CHECKLIST_ORGS` in `public/js/account.js` links the checklist steps that are one organisation (passport, HMRC, the big banks) to their ids in the same list.
 
+## Spelling of names
+
+Names are matched as whole words. Capital letters, accents ("Zoë" = "Zoe"), apostrophe styles ("O’Brien" = "O'Brien" = "OBrien") and hyphens versus spaces don't count. There is no other fuzzy matching, so a wrong status is never guessed.
+
+Instead, the scanner looks for spellings close to the old surname (one letter off, or two for surnames of six letters or more) in the name lines of organisations whose name it couldn't place. When two or more organisations use the same spelling, "Check these" asks whether it's the old surname spelt differently. A yes counts those organisations, and any later email using that spelling, as the old name; the search for other senders and "Send my list" include it too. A no is remembered and not asked again.
+

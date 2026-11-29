@@ -169,3 +169,38 @@ test('isPersonalSender skips personal providers and your own workplace', () => {
 test('surnameQuery leaves out sent mail, chats, social and forums', () => {
   assert.strictEqual(Gmail.surnameQuery('Taylor', Date.UTC(2025, 0, 5)), '"Taylor" -from:me -in:chats -category:social -category:forums after:2025/1/5');
 });
+
+test('surnameQuery searches every confirmed spelling', () => {
+  assert.strictEqual(Gmail.surnameQuery(['Taylor', 'Tayler'], Date.UTC(2025, 0, 5)), '("Taylor" OR "Tayler") -from:me -in:chats -category:social -category:forums after:2025/1/5');
+});
+
+test('accents and apostrophe styles do not matter', () => {
+  assert.strictEqual(E.nameStatus('Mrs Zoë O’Brien', "O'Brien", 'Rivers'), 'old');
+  assert.strictEqual(E.nameStatus('Zoe OBrien', 'O’Brien', 'Rivers'), 'old');
+  assert.strictEqual(E.nameStatus('Ms Müller', 'Taylor', 'Muller'), 'new');
+  const r = E.nameInBody('Dear Ms Müller,\n\nYour bill.', 'Muller', 'Rivers');
+  assert.strictEqual(r.status, 'old');
+  assert.strictEqual(r.greeting, 'Dear Ms Müller');
+  assert.strictEqual(E.nameInBody("Dear Mrs O’Brien,", 'OBrien', 'Rivers').status, 'old');
+});
+
+test('a list of old spellings counts as the old name', () => {
+  assert.strictEqual(E.nameStatus('Sam Tayler', ['Taylor', 'Tayler'], 'Rivers'), 'old');
+  assert.strictEqual(E.nameInBody('Dear Sam Tayler,', ['Taylor', 'Tayler'], 'Rivers').status, 'old');
+});
+
+test('nearNames finds spellings close to the old surname only', () => {
+  assert.deepStrictEqual(E.nearNames('Dear Mrs Tayler', 'Taylor', 'Rivers'), ['Tayler']);
+  assert.deepStrictEqual(E.nearNames('Sam Tailor', 'Taylor', 'Rivers'), ['Tailor']);
+  assert.deepStrictEqual(E.nearNames('Dear Mrs Kowalska', 'Kowalski', ''), ['Kowalska']);
+  assert.deepStrictEqual(E.nearNames('Dear Mr Taylor', 'Taylor', 'Rivers'), []);
+  assert.deepStrictEqual(E.nearNames('Dear Sam Rivers', 'Taylor', 'Rivers'), []);
+  assert.deepStrictEqual(E.nearNames('Dear Mrs Lee', 'Leo', ''), []);
+  assert.deepStrictEqual(E.nearNames('Dear Mrs Baylis', 'Taylor', ''), []);
+});
+
+test('the demo inbox asks about one other spelling', () => {
+  const msgs = Demo.build(Date.UTC(2026, 10, 1));
+  const typo = msgs.filter((m) => /Tayler/.test(m.to));
+  assert.ok(typo.length > 0);
+});

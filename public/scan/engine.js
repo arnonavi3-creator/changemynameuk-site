@@ -41,17 +41,22 @@
     return own ? '' : first;
   }
 
-  function norm(s) { return String(s || '').toLowerCase().replace(/[^a-z\u00c0-\u024f' -]/g, ' ').replace(/\s+/g, ' ').trim(); }
+  /* Accents and apostrophe styles don't count: "Zoë" = "Zoe", "O’Brien" = "O'Brien". */
+  function fold(s) {
+    return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2018\u2019\u02bc`\u00b4]/g, "'");
+  }
+  function norm(s) { return fold(s).toLowerCase().replace(/[^a-z\u00c0-\u024f' -]/g, ' ').replace(/'/g, '').replace(/\s+/g, ' ').trim(); }
+  /* A surname argument can be one name or a list (the old surname plus spellings the person confirmed). */
+  function names(x) { return (Array.isArray(x) ? x : [x]).filter(function (v) { return v && String(v).trim(); }); }
 
   /* Which surname does a name use? -> 'new' | 'old' | 'unknown'.
      Double-barrelled new names count as new when the full new surname is there. */
   function nameStatus(name, oldSurname, newSurname) {
     var n = ' ' + norm(name).replace(/-/g, ' ') + ' ';
-    var o = norm(oldSurname).replace(/-/g, ' ');
-    var w = norm(newSurname).replace(/-/g, ' ');
     if (!n.trim()) return 'unknown';
-    if (w && n.indexOf(' ' + w + ' ') >= 0) return 'new';
-    if (o && n.indexOf(' ' + o + ' ') >= 0) return 'old';
+    function has(x) { var v = norm(x).replace(/-/g, ' '); return v && n.indexOf(' ' + v + ' ') >= 0; }
+    if (names(newSurname).some(has)) return 'new';
+    if (names(oldSurname).some(has)) return 'old';
     return 'unknown';
   }
 
@@ -97,9 +102,13 @@
   }
 
   function wordRe(word) {
-    var w = String(word || '').trim();
+    var w = fold(word).replace(/'/g, '').trim();
     if (!w) return null;
-    return new RegExp('(^|[^A-Za-z\u00c0-\u024f])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/[- ]+/g, '[- ]') + '(?=$|[^A-Za-z\u00c0-\u024f])', 'i');
+    /* An apostrophe may or may not be there between letters: "OBrien" finds "O'Brien". */
+    var body = w.split(/[- ]+/).map(function (part) {
+      return part.split('').map(function (c) { return c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join("'?");
+    }).join('[- ]');
+    return new RegExp('(^|[^A-Za-z\u00c0-\u024f])' + body + '(?=$|[^A-Za-z\u00c0-\u024f])', 'i');
   }
 
   /* Which surname does the email's text use?
@@ -109,9 +118,10 @@
     var t = String(text || '').slice(0, 6000);
     var g = t.match(/\b(Dear|Hello|Hi|Hey|Good (?:morning|afternoon|evening))\s+([^\n,!:;.]{2,50})/i);
     var greeting = g ? (g[1] + ' ' + g[2]).trim().slice(0, 60) : '';
-    var o = wordRe(oldSurname), n = wordRe(newSurname);
+    var o = names(oldSurname).map(wordRe), n = names(newSurname).map(wordRe);
     function judge(s) {
-      var hasNew = n && n.test(s), hasOld = o && o.test(s);
+      s = fold(s);
+      var hasNew = n.some(function (r) { return r && r.test(s); }), hasOld = o.some(function (r) { return r && r.test(s); });
       if (hasNew && !hasOld) return 'new';
       if (hasOld && !hasNew) return 'old';
       return 'unknown';
@@ -119,6 +129,53 @@
     var status = greeting ? judge(greeting) : 'unknown';
     if (status === 'unknown') status = judge(t);
     return { status: status, greeting: greeting };
+  }
+
+  /* ---------- Spellings close to the old surname ---------- */
+
+  /* Edit distance, counting a swap of two neighbouring letters as one edit. */
+  function distance(a, b) {
+    var d = [], i, j;
+    for (i = 0; i <= a.length; i++) { d[i] = [i]; }
+    for (j = 0; j <= b.length; j++) d[0][j] = j;
+    for (i = 1; i <= a.length; i++) {
+      for (j = 1; j <= b.length; j++) {
+        var cost = a[i - 1] === b[j - 1] ? 0 : 1;
+        d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+      }
+    }
+    return d[a.length][b.length];
+  }
+
+  var TITLES = ' dear hello hi hey mr mrs ms miss mx dr prof sir madam good morning afternoon evening customer member ';
+
+  /* Words in a short name line ("Dear Mrs Tayler", "Sam Tailor") that look like a
+     misspelling of the old surname: capitalised, and one letter off (two for names of
+     six letters or more, if the first letter is the same).
+     Old surnames under four letters are skipped. Exact matches of the old or new surname are left out.
+     -> ['Tayler'] */
+  function nearNames(text, oldSurname, newSurname) {
+    var olds = names(oldSurname).map(norm), news = names(newSurname).map(norm);
+    if (!olds.length) return [];
+    var seen = {}, out = [];
+    fold(text).split(/[\s,.;:!?()"<>\/-]+/).forEach(function (raw) {
+      var word = raw.replace(/^'+|'+$/g, '');
+      if (word.length < 3 || !/^[A-Z]/.test(word)) return;
+      var key = norm(word);
+      if (!key || seen[key] || TITLES.indexOf(' ' + key + ' ') >= 0) return;
+      if (olds.indexOf(key) >= 0 || news.some(function (n) { return (' ' + n.replace(/-/g, ' ') + ' ').indexOf(' ' + key + ' ') >= 0; })) return;
+      var close = olds.some(function (o) {
+        /* Very short surnames match too many first names and words. */
+        if (o.length < 4 || o.indexOf(' ') >= 0 || o.indexOf('-') >= 0) return false;
+        var d = distance(o, key);
+        return d === 1 || (d === 2 && o.length >= 6 && key[0] === o[0]);
+      });
+      if (!close) return;
+      seen[key] = true;
+      out.push(word.charAt(0).toUpperCase() + word.slice(1));
+    });
+    return out;
   }
 
   /* ---------- Senders we don't know yet ---------- */
@@ -289,6 +346,8 @@
     textFromPayload: textFromPayload,
     nameInBody: nameInBody,
     nameStatus: nameStatus,
+    nearNames: nearNames,
+    fold: fold,
     buildIndex: buildIndex,
     lookupDomain: lookupDomain,
     matchMessages: matchMessages,

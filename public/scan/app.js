@@ -106,11 +106,38 @@
   function nameOf(s) {
     if (s.body && s.body.status !== 'unknown') return { status: s.body.status, label: s.body.greeting, date: s.body.date, from: 'body' };
     if (s.toName) {
-      var st = E.nameStatus(s.toName, state.oldSurname, state.newSurname);
+      var st = E.nameStatus(s.toName, oldNames(), state.newSurname);
       if (st !== 'unknown' || !(s.body && s.body.greeting)) return { status: st, label: s.toName, date: s.nameDate, from: 'to' };
     }
-    if (s.body && s.body.greeting) return { status: 'unknown', label: s.body.greeting, date: s.body.date, from: 'body' };
+    if (s.body && s.body.greeting) return { status: E.nameStatus(s.body.greeting, oldNames(), state.newSurname), label: s.body.greeting, date: s.body.date, from: 'body' };
     return { status: 'unknown', label: '', date: null, from: '' };
+  }
+
+  /* The old surname plus any other spellings the person said are theirs too. */
+  function oldNames() {
+    var v = state.variants || {};
+    return [state.oldSurname].concat(Object.keys(v).filter(function (k) { return v[k].answer === 'yes'; }).map(function (k) { return v[k].word; })).filter(Boolean);
+  }
+
+  /* Spellings close to the old surname ("Tayler" for "Taylor") in the name lines of
+     organisations whose name we couldn't place. Asked about once two or more
+     organisations use the same one. -> [{ key, word, ids }] still to ask */
+  function nameVariants() {
+    if (!state.oldSurname) return [];
+    state.variants = state.variants || {};
+    var found = {};
+    Object.keys(state.orgs).forEach(function (id) {
+      var s = state.orgs[id];
+      if (!s.kept || s.hidden || s.confirmed || nameOf(s).status !== 'unknown') return;
+      var line = [(s.body && s.body.greeting) || '', s.toName || ''].join(' ');
+      E.nearNames(line, oldNames(), state.newSurname).forEach(function (w) {
+        var k = w.toLowerCase();
+        (found[k] = found[k] || { key: k, word: w, ids: [] }).ids.push(id);
+      });
+    });
+    return Object.keys(found).map(function (k) { return found[k]; })
+      .filter(function (f) { return f.ids.length >= 2 && !(state.variants[f.key] && state.variants[f.key].answer); })
+      .sort(function (a, b) { return b.ids.length - a.ids.length; });
   }
 
   /* An email using the new surname is proof the organisation has changed it. */
@@ -134,7 +161,7 @@
     var msgIds = Object.keys(byMsg);
     var done = 0;
     return reader().readFull(msgIds, function (m) {
-      var r = E.nameInBody(E.textFromPayload(m.payload), state.oldSurname, state.newSurname);
+      var r = E.nameInBody(E.textFromPayload(m.payload), oldNames(), state.newSurname);
       (byMsg[m.id] || []).forEach(function (id) {
         state.orgs[id].body = { status: r.status, greeting: r.greeting, date: Number(m.internalDate) || state.orgs[id].lastSeen, msgId: m.id };
       });
@@ -158,7 +185,7 @@
     state.others = state.others || {};
     var acc = {};
     var r = reader();
-    return r.readQuery(window.GmailReader.surnameQuery(state.oldSurname, sinceMs), {
+    return r.readQuery(window.GmailReader.surnameQuery(oldNames(), sinceMs), {
       maxMessages: 5000,
       signal: signal,
       onBatch: function (raw) { E.groupOthers(raw.map(E.fromGmail), index, ownEmail, acc); }
@@ -171,9 +198,9 @@
       var ids = Object.keys(byMsg);
       var done = 0, added = 0;
       return r.readFull(ids, function (m) {
-        var res = E.nameInBody(E.textFromPayload(m.payload), state.oldSurname, state.newSurname);
+        var res = E.nameInBody(E.textFromPayload(m.payload), oldNames(), state.newSurname);
         (byMsg[m.id] || []).forEach(function (o) {
-          var toSt = o.toName ? E.nameStatus(o.toName, state.oldSurname, state.newSurname) : 'unknown';
+          var toSt = o.toName ? E.nameStatus(o.toName, oldNames(), state.newSurname) : 'unknown';
           var st = res.status !== 'unknown' ? res.status : toSt;
           var ex = state.others[o.domain];
           if (st !== 'old') { if (ex && st === 'new') ex.status = 'new'; return; }
@@ -259,7 +286,7 @@
     if (state.demo) { done(); return; }
     $('help-send').disabled = true;
     var body = ['form-name=scan-results', 'email=' + encodeURIComponent(email),
-      'old_surname=' + encodeURIComponent(state.oldSurname || ''), 'new_surname=' + encodeURIComponent(state.newSurname || ''),
+      'old_surname=' + encodeURIComponent(oldNames().join(', ')), 'new_surname=' + encodeURIComponent(state.newSurname || ''),
       'count=' + items.length, 'organisations=' + encodeURIComponent(items.map(helpLine).join('\n')),
       'new_organisations=' + encodeURIComponent(newOrgLines(items))].join('&');
     fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body })
@@ -545,6 +572,15 @@
       });
       gh += '</ul></div>';
     });
+    /* Other spellings of the old surname: ask whether those organisations need changing too. */
+    nameVariants().forEach(function (v) {
+      var who = v.ids.map(function (id) { return org(id).name; }).sort();
+      var list = who.length > 4 ? who.slice(0, 3).join(', ') + ' and ' + (who.length - 3) + ' others' : who.slice(0, -1).join(', ') + ' and ' + who[who.length - 1];
+      gh += '<div class="group-card"><p class="group-q">' + esc(list) + ' write to you as <strong>' + esc(v.word) + '</strong>. Is that your old surname, ' + esc(state.oldSurname) + ', spelt differently?</p>' +
+        '<p class="hint">If it is, we\'ll count them as still using your old name, so you change it with them too.</p>' +
+        '<span class="group-btns"><button type="button" class="small" data-act="variant-yes" data-variant="' + esc(v.key) + '" data-word="' + esc(v.word) + '">Yes, change these too</button>' +
+        '<button type="button" class="small ghost-btn" data-act="variant-no" data-variant="' + esc(v.key) + '" data-word="' + esc(v.word) + '">No, that\'s not my name</button></span></div>';
+    });
     $('maybe').hidden = !gh;
     $('maybe-list').innerHTML = gh;
 
@@ -617,6 +653,14 @@
         var o = state.others[k];
         if (o.status === 'old' && !o.hidden && !o.added) addOther(k);
       });
+      save();
+      render();
+      return;
+    }
+    var vk = b.getAttribute('data-variant');
+    if (vk) {
+      state.variants = state.variants || {};
+      state.variants[vk] = { word: b.getAttribute('data-word'), answer: b.getAttribute('data-act') === 'variant-yes' ? 'yes' : 'no', on: Date.now() };
       save();
       render();
       return;

@@ -177,10 +177,12 @@
     return { profile: profile, readFrom: readFrom, readQuery: readQuery, readFull: readFull };
   }
 
-  /* Gmail search for emails that mention the old surname, leaving out your own
+  /* Gmail search for emails that mention the old surname (or any of a list of
+     spellings), leaving out your own
      sent mail, chats, social networks and forums. */
   function surnameQuery(surname, sinceMs) {
-    return '"' + String(surname).replace(/"/g, '') + '" -from:me -in:chats -category:social -category:forums after:' + gmailDate(sinceMs);
+    var list = (Array.isArray(surname) ? surname : [surname]).filter(Boolean).map(function (s) { return '"' + String(s).replace(/"/g, '') + '"'; });
+    return (list.length > 1 ? '(' + list.join(' OR ') + ')' : list[0]) + ' -from:me -in:chats -category:social -category:forums after:' + gmailDate(sinceMs);
   }
 
   return { create: create, buildQuery: buildQuery, surnameQuery: surnameQuery };
