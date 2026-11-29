@@ -104,7 +104,7 @@
   /* Which name does this organisation use? The latest email's text wins,
      then the To line. -> { status: 'new'|'old'|'unknown', label, date, from } */
   function nameOf(s) {
-    if (s.body && s.body.status !== 'unknown') return { status: s.body.status, label: s.body.greeting, date: s.body.date, from: 'body' };
+    if (s.body && s.body.status !== 'unknown') return { status: s.body.status, label: s.body.greeting || s.body.line || '', date: s.body.date, from: 'body' };
     if (s.toName) {
       var st = E.nameStatus(s.toName, oldNames(), state.newSurname);
       if (st !== 'unknown' || !(s.body && s.body.greeting)) return { status: st, label: s.toName, date: s.nameDate, from: 'to' };
@@ -163,7 +163,7 @@
     return reader().readFull(msgIds, function (m) {
       var r = E.nameInBody(E.textFromPayload(m.payload), oldNames(), state.newSurname);
       (byMsg[m.id] || []).forEach(function (id) {
-        state.orgs[id].body = { status: r.status, greeting: r.greeting, date: Number(m.internalDate) || state.orgs[id].lastSeen, msgId: m.id };
+        state.orgs[id].body = { status: r.status, greeting: r.greeting, line: r.line, date: Number(m.internalDate) || state.orgs[id].lastSeen, msgId: m.id };
       });
       done++;
       if (onEach) onEach(done, msgIds.length);
@@ -506,7 +506,9 @@
     var nameLine = nm.label
       ? '<p class="org-name">' + (nm.from === 'body' ? 'Their latest email says' : 'Their emails call you') + ' <q>' + esc(nm.label) + '</q>' +
         (ns === 'old' ? ' <span class="tag name-old">Old name</span>' : ns === 'new' ? ' <span class="tag name-new">New name</span>' : '') + '</p>'
-      : '';
+      : '<p class="org-name no-name">Their latest email doesn\'t show which name they have for you.' +
+        (!state.demo && (s.body && s.body.msgId || s.lastId) ? ' <a href="https://mail.google.com/mail/u/0/#all/' + encodeURIComponent((s.body && s.body.msgId) || s.lastId) + '" target="_blank" rel="noopener">Open it in Gmail</a>' : '') + '</p>';
+    if (nm.label && ns === 'unknown') nameLine = nameLine.replace('</p>', ' <span class="tag">Neither surname</span></p>');
     var status, actions;
     if (s.confirmed) {
       var how;
@@ -588,12 +590,17 @@
        lists only those not confirmed, old-name ones first in each phase; the
        confirmed ones fold into "Already on your new name". */
     var todo = visible.filter(function (id) { return !state.orgs[id].confirmed; });
+    /* With an old surname to look for, "Needs updating" shows the organisations that use
+       it (or that the person already asked). Ones whose emails don't show either surname
+       fold into "Couldn't tell", so they don't crowd the list. */
+    var unsure = state.oldSurname ? todo.filter(function (id) { var s = state.orgs[id]; return !s.askedOn && nameOf(s).status !== 'old'; }) : [];
+    if (unsure.length) todo = todo.filter(function (id) { return unsure.indexOf(id) < 0; });
     var doneIds = visible.filter(function (id) { return state.orgs[id].confirmed; })
       .sort(function (a, b) { return org(a).name.localeCompare(org(b).name); });
     var showAll = view === 'all';
     var listed = showAll ? visible : todo;
     var rank = function (id) { var s = state.orgs[id]; return s.confirmed ? 3 : ({ old: 0, unknown: 1, 'new': 2 })[nameOf(s).status]; };
-    $('view-toggle').hidden = !doneIds.length;
+    $('view-toggle').hidden = !doneIds.length && !unsure.length;
     $('todo-count').textContent = todo.length;
     Array.prototype.forEach.call(document.querySelectorAll('[data-view]'), function (b) {
       var on = b.getAttribute('data-view') === view;
@@ -601,6 +608,9 @@
       b.classList.toggle('ghost-btn', !on);
     });
     $('done-wrap').hidden = showAll || !doneIds.length;
+    $('unsure-wrap').hidden = showAll || !unsure.length;
+    $('unsure-count').textContent = unsure.length;
+    $('unsure-list').innerHTML = showAll ? '' : unsure.sort(function (a, b) { return org(a).name.localeCompare(org(b).name); }).map(itemHtml).join('');
     $('done-count').textContent = doneIds.length;
     $('done-list').innerHTML = showAll ? '' : doneIds.map(itemHtml).join('');
     var html = '';
@@ -612,7 +622,8 @@
         inPhase.map(itemHtml).join('') + '</ul></section>';
     });
     if (!showAll && visible.length && !todo.length) {
-      html = '<p class="empty">Every organisation we found already uses your new name.</p>';
+      html = unsure.length ? '<p class="empty">None of the organisations we found write to you with your old surname. Check the ones below whose emails don\'t show your name.</p>'
+        : '<p class="empty">Every organisation we found already uses your new name.</p>';
     }
     if (!visible.length && !pending.length) {
       html = '<p class="empty">We didn\'t find any organisations we know since that date. Try an earlier date, or use the <a href="/check/">checklist</a> instead.</p>';

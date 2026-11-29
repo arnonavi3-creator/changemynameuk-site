@@ -98,7 +98,7 @@ test('reader searches only catalogue senders and finds the sample organisations'
   // Open the latest Octopus email and read the name in it.
   let body;
   await r.readFull([found['octopus-energy'].lastId], m => { body = E.textFromPayload(m.payload); });
-  assert.deepStrictEqual(E.nameInBody(body, 'Taylor', 'Rivers'), { status: 'new', greeting: 'Dear Sam Rivers' });
+  assert.deepStrictEqual(E.nameInBody(body, 'Taylor', 'Rivers'), { status: 'new', greeting: 'Dear Sam Rivers', line: '' });
 });
 
 test('buildQuery builds a Gmail search', () => {
@@ -117,7 +117,7 @@ test('nameStatus and nameInBody tell old from new surnames', () => {
   assert.strictEqual(E.nameStatus('Sam Taylor-Rivers', 'Taylor', 'Taylor-Rivers'), 'new');
   assert.strictEqual(E.nameStatus('Sam', 'Taylor', 'Rivers'), 'unknown');
   assert.strictEqual(E.nameStatus('Sam Taylors', 'Taylor', 'Rivers'), 'unknown');
-  assert.deepStrictEqual(E.nameInBody('Dear Mrs Rivers,\nThanks for writing.', 'Taylor', 'Rivers'), { status: 'new', greeting: 'Dear Mrs Rivers' });
+  assert.deepStrictEqual(E.nameInBody('Dear Mrs Rivers,\nThanks for writing.', 'Taylor', 'Rivers'), { status: 'new', greeting: 'Dear Mrs Rivers', line: '' });
   assert.strictEqual(E.nameInBody('Hi Sam, your statement for S TAYLOR is ready', 'Taylor', 'Rivers').status, 'old');
   // The greeting decides, even if the text mentions both names.
   assert.strictEqual(E.nameInBody('Dear Ms Rivers, we changed your name from Taylor to Rivers.', 'Taylor', 'Rivers').status, 'new');
@@ -203,4 +203,9 @@ test('the demo inbox asks about one other spelling', () => {
   const msgs = Demo.build(Date.UTC(2026, 10, 1));
   const typo = msgs.filter((m) => /Tayler/.test(m.to));
   assert.ok(typo.length > 0);
+});
+
+test('nameInBody shows where the surname was found when there is no greeting', () => {
+  const r = E.nameInBody('Your statement is ready.\nAccount holder: Ms S Taylor\nThanks', 'Taylor', 'Rivers');
+  assert.deepStrictEqual(r, { status: 'old', greeting: '', line: 'Account holder: Ms S Taylor' });
 });

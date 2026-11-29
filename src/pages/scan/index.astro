@@ -97,6 +97,14 @@ import Base from '../../layouts/Base.astro';
 
     <div id="org-phases"></div>
 
+    <div class="hidden-wrap" id="unsure-wrap" hidden>
+      <details>
+        <summary>Couldn't tell which name they use (<span id="unsure-count">0</span>)</summary>
+        <p class="hint">Their emails don't show your old or new surname. Open one to check, then mark it as done or not yours.</p>
+        <ul class="org-list mt" id="unsure-list"></ul>
+      </details>
+    </div>
+
     <div class="hidden-wrap" id="done-wrap" hidden>
       <details>
         <summary>Already on your new name (<span id="done-count">0</span>)</summary>

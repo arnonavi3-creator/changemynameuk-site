@@ -58,7 +58,9 @@ button:disabled:hover { background: var(--accent); border-color: var(--accent); 
 .name-alert { background: var(--wax-soft); border-left: 3px solid var(--wax); border-radius: 4px; padding: 10px 14px; font-size: 15px; font-weight: 600; margin: 12px 0 8px; }
 .other-item { border-style: dashed; }
 .view-toggle { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; }
-#done-wrap { margin-top: 24px; }
+#done-wrap, #unsure-wrap { margin-top: 24px; }
+#unsure-wrap summary { font-weight: 600; color: var(--ink); cursor: pointer; }
+.org-name.no-name { color: var(--muted); font-size: 14px; }
 #done-wrap summary { font-weight: 600; color: var(--ink); cursor: pointer; }
 .help-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
 .help-card h2 { margin-top: 0; }
