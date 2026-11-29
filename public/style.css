@@ -635,3 +635,24 @@ body { font-size: 18px; }
 header.site-centered .wrap { max-width: 1560px; }
 header.site-centered .main-nav { font-size: 18px; }
 @media (max-width: 760px) { .wrap { padding: 0 20px; } body { font-size: 17px; } }
+
+/* Home hero (Nov 2026 Subframe design): full-width start button, two path cards, trust line under the ticks */
+.hero2-grid { align-items: start; }
+.hero-start { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 840px; margin: 28px 0 0; }
+.hero-start-main { grid-column: 1 / -1; text-align: center; padding: 20px 40px; font-size: 20px; }
+.hero-path { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 24px; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.hero-path-wed { background: var(--blush); }
+.hero-path-div { background: var(--sage); }
+.hero-path-title { margin: 0; font-family: var(--display); font-size: 22px; font-weight: 600; line-height: 1.27; color: var(--ink); }
+.hero-path p:not(.hero-path-title) { margin: 0; padding-bottom: 8px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+.hero-path .button { margin-top: auto; align-self: center; text-align: center; }
+.hero2 .reassure { justify-content: space-between; font-size: 17px; }
+.trust-line { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 20px 0 0; font-size: 22px; line-height: 28px; color: var(--ink); }
+.trust-line .ic { width: 26px; height: 26px; stroke-width: 1.5; color: var(--ink); }
+.hero2-photo .hand-note { text-align: center; font-size: 36px; transform: rotate(-2deg); transform-origin: center; }
+@media (max-width: 767px) {
+  .hero-start { grid-template-columns: minmax(0, 1fr); }
+  .hero-start-main { padding: 16px 24px; font-size: 18px; }
+  .hero2 .reassure { justify-content: flex-start; }
+  .trust-line { font-size: 19px; }
+}
