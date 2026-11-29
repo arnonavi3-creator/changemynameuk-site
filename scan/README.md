@@ -49,3 +49,13 @@ Below the tracker, "Want help updating these?" lists exactly what would be sent:
 
 ## Customer accounts
 When accounts are switched on and the person signs in (`js/account.js`), every save also calls `CMNAccount.syncScan(state, org)`, which saves one row per organisation to the Supabase `progress` table (never email text). The sign-in box sits above the tracker footer. The `/scan/*` security policy allows `*.supabase.co` for this.
+
+## One organisation list
+
+The private name change database is the master list, and its ids are used everywhere. `build_catalogue.py` writes two copies of it:
+
+- `public/scan/catalogue.json` for the scanner. Each organisation has `item`: the checklist steps (keys from `public/check/checklist.js`) it belongs under, best first. The checklist reads the scanner's findings from this browser and lists each organisation under the first of those steps that is on the person's list. Anything that doesn't fit goes under "Also found in your inbox".
+- `supabase/organisations-seed.sql` for the accounts database. Run it in the Supabase SQL editor after each rebuild. It upserts names, categories, phases, domains and `checklist_items`, and leaves the guide fields alone.
+
+`CHECKLIST_ORGS` in `public/js/account.js` links the checklist steps that are one organisation (passport, HMRC, the big banks) to their ids in the same list.
+

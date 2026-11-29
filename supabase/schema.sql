@@ -98,6 +98,7 @@ create table if not exists public.organisations (
   category        text,
   phase           smallint,           -- 1 identity ... 5 online, shopping and travel
   domains         text[] not null default '{}',
+  checklist_items text[] not null default '{}',  -- checklist step keys (checklist.js), best first
   -- For the guide assistant (filled from the private name change database later):
   who_does_it     text not null default 'customer'
                   check (who_does_it in ('customer', 'us', 'either')),  -- can we do it for them?

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_on": "2026-11-21",
+ "generated_on": "2026-11-29",
  "sample": false,
  "phases": {
   "1": "Identity documents",
@@ -55,6 +55,15 @@
    "category": "identity",
    "phase": 1,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "inventory"
+   ],
    "domains": [
     "citizencard.com"
    ]
@@ -65,6 +74,12 @@
    "category": "identity",
    "phase": 1,
    "priority": "legal",
+   "nations": [
+    "NI"
+   ],
+   "item": [
+    "dva"
+   ],
    "domains": [
     "infrastructure-ni.gov.uk",
     "nidirect.gov.uk"
@@ -76,6 +91,14 @@
    "category": "identity",
    "phase": 1,
    "priority": "legal",
+   "nations": [
+    "E",
+    "W",
+    "S"
+   ],
+   "item": [
+    "dvla"
+   ],
    "domains": [
     "dvla.gov.uk"
    ]
@@ -86,6 +109,12 @@
    "category": "identity",
    "phase": 1,
    "priority": "legal",
+   "nations": [
+    "NI"
+   ],
+   "item": [
+    "v5c"
+   ],
    "domains": [
     "dvla.gov.uk"
    ]
@@ -96,6 +125,14 @@
    "category": "identity",
    "phase": 1,
    "priority": "legal",
+   "nations": [
+    "E",
+    "W",
+    "S"
+   ],
+   "item": [
+    "v5c"
+   ],
    "domains": [
     "dvla.gov.uk"
    ]
@@ -106,6 +143,15 @@
    "category": "identity",
    "phase": 1,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "inventory"
+   ],
    "domains": [
     "nhsbsa.nhs.uk"
    ]
@@ -116,6 +162,15 @@
    "category": "identity",
    "phase": 1,
    "priority": "essential",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "passport"
+   ],
    "domains": [
     "hmpo.gov.uk",
     "passport.service.gov.uk"
@@ -127,6 +182,15 @@
    "category": "identity",
    "phase": 1,
    "priority": "essential",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "ukvi"
+   ],
    "domains": [
     "homeoffice.gov.uk",
     "ukvi.homeoffice.gov.uk"
@@ -138,6 +202,15 @@
    "category": "identity",
    "phase": 1,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "inventory"
+   ],
    "domains": [
     "cbp.dhs.gov"
    ]
@@ -148,6 +221,13 @@
    "category": "legal-property",
    "phase": 2,
    "priority": "optional",
+   "nations": [
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "selfemp"
+   ],
    "domains": [
     "accessni.gov.uk"
    ]
@@ -158,6 +238,16 @@
    "category": "government",
    "phase": 2,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "benefits",
+    "hmrc"
+   ],
    "domains": [
     "dwp.gov.uk"
    ]
@@ -168,6 +258,16 @@
    "category": "legal-property",
    "phase": 2,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "selfemp"
+   ],
    "domains": [
     "caa.co.uk"
    ]
@@ -178,6 +278,16 @@
    "category": "legal-property",
    "phase": 2,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "selfemp"
+   ],
    "domains": [
     "caa.co.uk"
    ]
@@ -188,6 +298,14 @@
    "category": "legal-property",
    "phase": 2,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W"
+   ],
+   "item": [
+    "regulator",
+    "selfemp"
+   ],
    "domains": [
     "canalrivertrust.org.uk"
    ]
@@ -198,6 +316,16 @@
    "category": "government",
    "phase": 2,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "benefits",
+    "hmrc"
+   ],
    "domains": [
     "dwp.gov.uk"
    ]
@@ -208,6 +336,14 @@
    "category": "legal-property",
    "phase": 2,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W"
+   ],
+   "item": [
+    "regulator",
+    "selfemp"
+   ],
    "domains": [
     "charitycommission.gov.uk"
    ]
@@ -218,6 +354,15 @@
    "category": "government",
    "phase": 2,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "benefits"
+   ],
    "domains": [
     "hmrc.gov.uk"
    ]
@@ -228,6 +373,16 @@
    "category": "government",
    "phase": 2,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "benefits",
+    "hmrc"
+   ],
    "domains": [
     "dwp.gov.uk"
    ]
@@ -238,6 +393,15 @@
    "category": "legal-property",
    "phase": 2,
    "priority": "legal",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "companies-house"
+   ],
    "domains": [
     "companieshouse.gov.uk"
    ]
@@ -248,6 +412,15 @@
    "category": "legal-property",
    "phase": 2,
    "priority": "legal",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "companies-house"
+   ],
    "domains": [
     "companieshouse.gov.uk"
    ]
@@ -258,6 +431,16 @@
    "category": "legal-property",
    "phase": 2,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "selfemp"
+   ],
    "domains": [
     "dbs.gov.uk"
    ]
@@ -268,6 +451,13 @@
    "category": "government",
    "phase": 2,
    "priority": "optional",
+   "nations": [
+    "NI"
+   ],
+   "item": [
+    "benefits",
+    "hmrc"
+   ],
    "domains": [
     "communities-ni.gov.uk"
    ]
@@ -278,6 +468,13 @@
    "category": "legal-property",
    "phase": 2,
    "priority": "optional",
+   "nations": [
+    "S"
+   ],
+   "item": [
+    "regulator",
+    "selfemp"
+   ],
    "domains": [
     "disclosurescotland.gov.scot"
    ]
@@ -288,6 +485,12 @@
    "category": "civic",
    "phase": 2,
    "priority": "essential",
+   "nations": [
+    "NI"
+   ],
+   "item": [
+    "vote"
+   ],
    "domains": [
     "eoni.org.uk"
    ]
@@ -298,6 +501,16 @@
    "category": "government",
    "phase": 2,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "benefits",
+    "hmrc"
+   ],
    "domains": [
     "dwp.gov.uk"
    ]
@@ -308,6 +521,16 @@
    "category": "legal-property",
    "phase": 2,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "selfemp"
+   ],
    "domains": [
     "environment-agency.gov.uk"
    ]
@@ -318,6 +541,12 @@
    "category": "civic",
    "phase": 2,
    "priority": "optional",
+   "nations": [
+    "E"
+   ],
+   "item": [
+    "council"
+   ],
    "domains": [
     "freedompass.org",
     "londoncouncils.gov.uk"
@@ -329,6 +558,16 @@
    "category": "legal-property",
    "phase": 2,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "selfemp"
+   ],
    "domains": [
     "gamblingcommission.gov.uk"
    ]
@@ -339,6 +578,16 @@
    "category": "government",
    "phase": 2,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "benefits",
+    "hmrc"
+   ],
    "domains": [
     "account.gov.uk"
    ]
@@ -349,6 +598,15 @@
    "category": "government",
    "phase": 2,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "NI"
+   ],
+   "item": [
+    "benefits",
+    "hmrc"
+   ],
    "domains": [
     "healthystart.nhs.uk",
     "nhsbsa.nhs.uk"
@@ -360,6 +618,16 @@
    "category": "government",
    "phase": 2,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "hmrc",
+    "invest"
+   ],
    "domains": [
     "hmrc.gov.uk"
    ]
@@ -370,6 +638,13 @@
    "category": "legal-property",
    "phase": 2,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W"
+   ],
+   "item": [
+    "land"
+   ],
    "domains": [
     "landregistry.gov.uk"
    ]
@@ -380,6 +655,15 @@
    "category": "government",
    "phase": 2,
    "priority": "essential",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "hmrc"
+   ],
    "domains": [
     "hmrc.gov.uk",
     "tax.service.gov.uk"
@@ -391,6 +675,16 @@
    "category": "legal-property",
    "phase": 2,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "selfemp"
+   ],
    "domains": [
     "ico.org.uk"
    ]
@@ -401,6 +695,16 @@
    "category": "government",
    "phase": 2,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "benefits",
+    "hmrc"
+   ],
    "domains": [
     "dwp.gov.uk"
    ]
@@ -411,6 +715,12 @@
    "category": "legal-property",
    "phase": 2,
    "priority": "optional",
+   "nations": [
+    "NI"
+   ],
+   "item": [
+    "land"
+   ],
    "domains": [
     "finance-ni.gov.uk"
    ]
@@ -421,6 +731,16 @@
    "category": "government",
    "phase": 2,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "benefits",
+    "carins"
+   ],
    "domains": [
     "motability.co.uk"
    ]
@@ -431,6 +751,15 @@
    "category": "legal-property",
    "phase": 2,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "will"
+   ],
    "domains": [
     "publicguardian.gov.uk"
    ]
@@ -441,6 +770,13 @@
    "category": "legal-property",
    "phase": 2,
    "priority": "optional",
+   "nations": [
+    "S"
+   ],
+   "item": [
+    "regulator",
+    "selfemp"
+   ],
    "domains": [
     "oscr.org.uk"
    ]
@@ -451,6 +787,16 @@
    "category": "government",
    "phase": 2,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "benefits",
+    "hmrc"
+   ],
    "domains": [
     "dwp.gov.uk"
    ]
@@ -461,6 +807,16 @@
    "category": "government",
    "phase": 2,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "benefits",
+    "hmrc"
+   ],
    "domains": [
     "dwp.gov.uk"
    ]
@@ -471,6 +827,12 @@
    "category": "civic",
    "phase": 2,
    "priority": "optional",
+   "nations": [
+    "NI"
+   ],
+   "item": [
+    "council"
+   ],
    "domains": [
     "lpsni.gov.uk"
    ]
@@ -481,6 +843,12 @@
    "category": "legal-property",
    "phase": 2,
    "priority": "optional",
+   "nations": [
+    "S"
+   ],
+   "item": [
+    "land"
+   ],
    "domains": [
     "ros.gov.uk"
    ]
@@ -491,6 +859,16 @@
    "category": "legal-property",
    "phase": 2,
    "priority": "legal",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "selfemp"
+   ],
    "domains": [
     "sia.gov.uk"
    ]
@@ -501,6 +879,13 @@
    "category": "government",
    "phase": 2,
    "priority": "optional",
+   "nations": [
+    "S"
+   ],
+   "item": [
+    "benefits",
+    "hmrc"
+   ],
    "domains": [
     "socialsecurity.gov.scot"
    ]
@@ -511,6 +896,15 @@
    "category": "government",
    "phase": 2,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "benefits"
+   ],
    "domains": [
     "dwp.gov.uk"
    ]
@@ -521,6 +915,12 @@
    "category": "government",
    "phase": 2,
    "priority": "optional",
+   "nations": [
+    "S"
+   ],
+   "item": [
+    "slc"
+   ],
    "domains": [
     "saas.gov.uk"
    ]
@@ -531,6 +931,15 @@
    "category": "government",
    "phase": 2,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "slc"
+   ],
    "domains": [
     "studentfinance.service.gov.uk"
    ]
@@ -541,6 +950,15 @@
    "category": "government",
    "phase": 2,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "slc"
+   ],
    "domains": [
     "slc.co.uk",
     "studentloanrepayment.co.uk"
@@ -552,6 +970,15 @@
    "category": "government",
    "phase": 2,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "benefits"
+   ],
    "domains": [
     "childcare-support.tax.service.gov.uk"
    ]
@@ -562,6 +989,15 @@
    "category": "civic",
    "phase": 2,
    "priority": "essential",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "tv"
+   ],
    "domains": [
     "tvlicensing.co.uk"
    ]
@@ -572,6 +1008,16 @@
    "category": "legal-property",
    "phase": 2,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "selfemp"
+   ],
    "domains": [
     "ipo.gov.uk"
    ]
@@ -582,6 +1028,16 @@
    "category": "government",
    "phase": 2,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "benefits",
+    "hmrc"
+   ],
    "domains": [
     "dwp.gov.uk",
     "universal-credit.service.gov.uk"
@@ -593,6 +1049,15 @@
    "category": "government",
    "phase": 2,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "benefits"
+   ],
    "domains": [
     "veterans-uk.mod.gov.uk"
    ]
@@ -603,6 +1068,17 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
    "domains": [
     "aat.org.uk"
    ]
@@ -613,6 +1089,16 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "ahcs.ac.uk"
    ]
@@ -623,6 +1109,16 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "accaglobal.com"
    ]
@@ -633,6 +1129,16 @@
    "category": "insurance",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "carins",
+    "homeins"
+   ],
    "domains": [
     "admiral.com"
    ]
@@ -643,6 +1149,16 @@
    "category": "pensions",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "ppension",
+    "wpension"
+   ],
    "domains": [
     "aegon.co.uk"
    ]
@@ -653,6 +1169,16 @@
    "category": "insurance",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "carins",
+    "homeins"
+   ],
    "domains": [
     "ageas.co.uk"
    ]
@@ -663,6 +1189,13 @@
    "category": "banking",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
    "domains": [
     "aibni.co.uk"
    ]
@@ -673,6 +1206,15 @@
    "category": "investments",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "invest"
+   ],
    "domains": [
     "ajbell.co.uk"
    ]
@@ -683,6 +1225,16 @@
    "category": "banking",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
    "domains": [
     "alrayanbank.co.uk"
    ]
@@ -693,6 +1245,16 @@
    "category": "banking",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
    "domains": [
     "aldermore.co.uk"
    ]
@@ -703,6 +1265,15 @@
    "category": "credit",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "cards"
+   ],
    "domains": [
     "aexp.com",
     "americanexpress.com"
@@ -714,6 +1285,16 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "arb.org.uk"
    ]
@@ -724,6 +1305,15 @@
    "category": "pensions",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "wpension"
+   ],
    "domains": [
     "veterans-uk.mod.gov.uk"
    ]
@@ -734,6 +1324,16 @@
    "category": "banking",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
    "domains": [
     "atombank.co.uk"
    ]
@@ -744,6 +1344,15 @@
    "category": "insurance",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "homeins"
+   ],
    "domains": [
     "aviva.co.uk"
    ]
@@ -754,6 +1363,16 @@
    "category": "pensions",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "ppension",
+    "wpension"
+   ],
    "domains": [
     "aviva.co.uk",
     "aviva.com"
@@ -765,6 +1384,16 @@
    "category": "health",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "healthins",
+    "gp"
+   ],
    "domains": [
     "aviva.co.uk"
    ]
@@ -775,6 +1404,16 @@
    "category": "health",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "healthins",
+    "gp"
+   ],
    "domains": [
     "axahealth.co.uk"
    ]
@@ -785,6 +1424,16 @@
    "category": "insurance",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "carins",
+    "homeins"
+   ],
    "domains": [
     "axa.co.uk"
    ]
@@ -795,6 +1444,17 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
    "domains": [
     "babcp.com"
    ]
@@ -805,6 +1465,17 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
    "domains": [
     "bacp.co.uk"
    ]
@@ -815,6 +1486,13 @@
    "category": "banking",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
    "domains": [
     "bankofireland.com",
     "boi.com"
@@ -826,6 +1504,15 @@
    "category": "banking",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-lloyds"
+   ],
    "domains": [
     "bankofscotland.co.uk"
    ]
@@ -836,6 +1523,13 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "barofni.com"
    ]
@@ -846,6 +1540,14 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "barstandardsboard.org.uk"
    ]
@@ -856,6 +1558,16 @@
    "category": "credit",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "cards",
+    "bank-barclays"
+   ],
    "domains": [
     "barclaycard.co.uk"
    ]
@@ -866,6 +1578,15 @@
    "category": "banking",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-barclays"
+   ],
    "domains": [
     "barclays.co.uk",
     "barclays.com"
@@ -877,6 +1598,16 @@
    "category": "health",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "healthins",
+    "gp"
+   ],
    "domains": [
     "benenden.co.uk"
    ]
@@ -887,6 +1618,15 @@
    "category": "investments",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "invest"
+   ],
    "domains": [
     "bestinvest.co.uk"
    ]
@@ -897,6 +1637,15 @@
    "category": "credit",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "cards"
+   ],
    "domains": [
     "blackhorse.co.uk"
    ]
@@ -907,6 +1656,15 @@
    "category": "health",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "gp"
+   ],
    "domains": [
     "boots.com"
    ]
@@ -917,6 +1675,17 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
    "domains": [
     "acupuncture.org.uk"
    ]
@@ -927,6 +1696,17 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
    "domains": [
     "bma.org.uk"
    ]
@@ -937,6 +1717,17 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
    "domains": [
     "bpc.org.uk"
    ]
@@ -947,6 +1738,13 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "hse.gov.uk"
    ]
@@ -957,6 +1755,16 @@
    "category": "health",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "healthins",
+    "gp"
+   ],
    "domains": [
     "bupa.co.uk",
     "bupa.com"
@@ -968,6 +1776,15 @@
    "category": "credit",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "cards"
+   ],
    "domains": [
     "capitalone.co.uk"
    ]
@@ -978,6 +1795,13 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "S"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "careinspectorate.com",
     "careinspectorate.gov.scot"
@@ -989,6 +1813,15 @@
    "category": "investments",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "invest"
+   ],
    "domains": [
     "charles-stanley-direct.co.uk",
     "charles-stanley.co.uk"
@@ -1000,6 +1833,13 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "charteredaccountants.ie"
    ]
@@ -1010,6 +1850,17 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
    "domains": [
     "charteredbanker.com"
    ]
@@ -1020,6 +1871,17 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
    "domains": [
     "cisi.org"
    ]
@@ -1030,6 +1892,17 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
    "domains": [
     "ciob.org"
    ]
@@ -1040,6 +1913,17 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
    "domains": [
     "cieh.org"
    ]
@@ -1050,6 +1934,17 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
    "domains": [
     "cipa.org.uk"
    ]
@@ -1060,6 +1955,16 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "att.org.uk",
     "tax.org.uk"
@@ -1071,6 +1976,17 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
    "domains": [
     "cii.co.uk"
    ]
@@ -1081,6 +1997,17 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
    "domains": [
     "csp.org.uk"
    ]
@@ -1091,6 +2018,15 @@
    "category": "banking",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-appbank"
+   ],
    "domains": [
     "chase.co.uk"
    ]
@@ -1101,6 +2037,16 @@
    "category": "banking",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
    "domains": [
     "getchip.uk"
    ]
@@ -1111,6 +2057,16 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "cilexregulation.org.uk"
    ]
@@ -1121,6 +2077,16 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "aicpa-cima.com",
     "cimaglobal.com"
@@ -1132,6 +2098,17 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
    "domains": [
     "cipd.org"
    ]
@@ -1142,6 +2119,17 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
    "domains": [
     "cipfa.org"
    ]
@@ -1152,6 +2140,17 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
    "domains": [
     "citma.org.uk"
    ]
@@ -1162,6 +2161,15 @@
    "category": "pensions",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "wpension"
+   ],
    "domains": [
     "civilservicepensionscheme.org.uk",
     "mycsp.co.uk"
@@ -1173,6 +2181,15 @@
    "category": "credit",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "cards"
+   ],
    "domains": [
     "clearpay.co.uk"
    ]
@@ -1183,6 +2200,15 @@
    "category": "credit",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "cards"
+   ],
    "domains": [
     "closebrothers.com"
    ]
@@ -1193,6 +2219,16 @@
    "category": "insurance",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "carins",
+    "homeins"
+   ],
    "domains": [
     "co-opinsurance.co.uk"
    ]
@@ -1203,6 +2239,15 @@
    "category": "investments",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "invest"
+   ],
    "domains": [
     "coinbase.com"
    ]
@@ -1213,6 +2258,16 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "cnhc.org.uk"
    ]
@@ -1223,6 +2278,15 @@
    "category": "investments",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "invest"
+   ],
    "domains": [
     "computershare.co.uk",
     "computershare.com"
@@ -1234,6 +2298,14 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "clsb.info"
    ]
@@ -1244,6 +2316,14 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "clc-uk.org"
    ]
@@ -1254,6 +2334,16 @@
    "category": "banking",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
    "domains": [
     "coventrybuildingsociety.co.uk"
    ]
@@ -1264,6 +2354,16 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "employer",
+    "regulator"
+   ],
    "domains": [
     "cscs.uk.com"
    ]
@@ -1274,6 +2374,16 @@
    "category": "banking",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
    "domains": [
     "cumberland.co.uk"
    ]
@@ -1284,6 +2394,15 @@
    "category": "investments",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "paypal"
+   ],
    "domains": [
     "curve.com"
    ]
@@ -1294,6 +2413,13 @@
    "category": "banking",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
    "domains": [
     "danskebank.co.uk"
    ]
@@ -1304,6 +2430,15 @@
    "category": "health",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "dentist"
+   ],
    "domains": [
     "denplan.co.uk"
    ]
@@ -1314,6 +2449,16 @@
    "category": "insurance",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "carins",
+    "homeins"
+   ],
    "domains": [
     "directline.com"
    ]
@@ -1324,6 +2469,16 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "dvsa.gov.uk"
    ]
@@ -1334,6 +2489,13 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "W"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "ewc.wales"
    ]
@@ -1344,6 +2506,16 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "engc.org.uk"
    ]
@@ -1354,6 +2526,15 @@
    "category": "investments",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "invest"
+   ],
    "domains": [
     "equiniti.com",
     "shareview.co.uk"
@@ -1365,6 +2546,16 @@
    "category": "insurance",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "carins",
+    "homeins"
+   ],
    "domains": [
     "esure.com"
    ]
@@ -1375,6 +2566,15 @@
    "category": "investments",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "invest"
+   ],
    "domains": [
     "etoro.com"
    ]
@@ -1385,6 +2585,13 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "S"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "advocates.org.uk"
    ]
@@ -1395,6 +2602,14 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "facultyoffice.org.uk"
    ]
@@ -1405,6 +2620,16 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "fca.org.uk"
    ]
@@ -1415,6 +2640,15 @@
    "category": "investments",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "invest"
+   ],
    "domains": [
     "fidelity.co.uk"
    ]
@@ -1425,6 +2659,15 @@
    "category": "banking",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-hsbc"
+   ],
    "domains": [
     "firstdirect.com"
    ]
@@ -1435,6 +2678,16 @@
    "category": "banking",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
    "domains": [
     "fordmoney.co.uk"
    ]
@@ -1445,6 +2698,15 @@
    "category": "investments",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "invest"
+   ],
    "domains": [
     "freetrade.io"
    ]
@@ -1455,6 +2717,16 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "gassaferegister.co.uk"
    ]
@@ -1465,6 +2737,16 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "gcc-uk.org"
    ]
@@ -1475,6 +2757,16 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "gdc-uk.org"
    ]
@@ -1485,6 +2777,16 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "gmc-uk.org"
    ]
@@ -1495,6 +2797,16 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "optical.org"
    ]
@@ -1505,6 +2817,16 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "osteopathy.org.uk"
    ]
@@ -1515,6 +2837,16 @@
    "category": "work",
    "phase": 3,
    "priority": "legal",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "pharmacyregulation.org"
    ]
@@ -1525,6 +2857,13 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "gtcni.org.uk"
    ]
@@ -1535,6 +2874,13 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "S"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "gtcs.org.uk"
    ]
@@ -1545,6 +2891,17 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
    "domains": [
     "gmb.org.uk"
    ]
@@ -1555,6 +2912,16 @@
    "category": "insurance",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "carins",
+    "homeins"
+   ],
    "domains": [
     "greenflag.com"
    ]
@@ -1565,6 +2932,15 @@
    "category": "insurance",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "lifeins"
+   ],
    "domains": [
     "guardian1821.co.uk"
    ]
@@ -1575,6 +2951,15 @@
    "category": "banking",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-lloyds"
+   ],
    "domains": [
     "halifax.co.uk"
    ]
@@ -1585,6 +2970,15 @@
    "category": "investments",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "invest"
+   ],
    "domains": [
     "hl.co.uk"
    ]
@@ -1595,6 +2989,16 @@
    "category": "insurance",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "carins",
+    "homeins"
+   ],
    "domains": [
     "hastingsdirect.com"
    ]
@@ -1605,6 +3009,16 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "hcpc-uk.org"
    ]
@@ -1615,6 +3029,15 @@
    "category": "banking",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-hsbc"
+   ],
    "domains": [
     "hsbc.co.uk"
    ]
@@ -1625,6 +3048,16 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "icaew.com"
    ]
@@ -1635,6 +3068,16 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "icas.com"
    ]
@@ -1645,6 +3088,17 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
    "domains": [
     "ice.org.uk"
    ]
@@ -1655,6 +3109,17 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
    "domains": [
     "theiet.org"
    ]
@@ -1665,6 +3130,17 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
    "domains": [
     "imeche.org"
    ]
@@ -1675,6 +3151,16 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "immigrationadviceauthority.gov.uk",
     "oisc.gov.uk"
@@ -1686,6 +3172,16 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "insolvency-practitioners.org.uk"
    ]
@@ -1696,6 +3192,16 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "actuaries.org.uk"
    ]
@@ -1706,6 +3212,17 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
    "domains": [
     "ifa.org.uk"
    ]
@@ -1716,6 +3233,15 @@
    "category": "investments",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "invest"
+   ],
    "domains": [
     "interactivebrokers.co.uk",
     "interactivebrokers.com"
@@ -1727,6 +3253,15 @@
    "category": "investments",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "invest"
+   ],
    "domains": [
     "ii.co.uk"
    ]
@@ -1737,6 +3272,16 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "ipreg.org.uk"
    ]
@@ -1747,6 +3292,17 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
    "domains": [
     "istructe.org"
    ]
@@ -1757,6 +3313,15 @@
    "category": "credit",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "cards"
+   ],
    "domains": [
     "jajafinance.co.uk"
    ]
@@ -1767,6 +3332,16 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "employer",
+    "regulator"
+   ],
    "domains": [
     "ecscard.org.uk",
     "jib.org.uk"
@@ -1778,6 +3353,15 @@
    "category": "credit",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "cards"
+   ],
    "domains": [
     "klarna.com"
    ]
@@ -1788,6 +3372,15 @@
    "category": "banking",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-appbank"
+   ],
    "domains": [
     "kroo.com"
    ]
@@ -1798,6 +3391,13 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "lawsoc-ni.org"
    ]
@@ -1808,6 +3408,13 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "S"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "lawscot.org.uk"
    ]
@@ -1818,6 +3425,16 @@
    "category": "banking",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
    "domains": [
     "leedsbuildingsociety.co.uk"
    ]
@@ -1828,6 +3445,15 @@
    "category": "insurance",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "lifeins"
+   ],
    "domains": [
     "landg.com"
    ]
@@ -1838,6 +3464,16 @@
    "category": "pensions",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "ppension",
+    "wpension"
+   ],
    "domains": [
     "landg.com",
     "legalandgeneral.com"
@@ -1849,6 +3485,15 @@
    "category": "investments",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "invest"
+   ],
    "domains": [
     "lightyear.com"
    ]
@@ -1859,6 +3504,15 @@
    "category": "banking",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-lloyds"
+   ],
    "domains": [
     "lloydsbank.co.uk",
     "lloydsbank.com"
@@ -1870,6 +3524,17 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
    "domains": [
     "libf.ac.uk"
    ]
@@ -1880,6 +3545,16 @@
    "category": "insurance",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "carins",
+    "homeins"
+   ],
    "domains": [
     "lv.com"
    ]
@@ -1890,6 +3565,16 @@
    "category": "pensions",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "ppension",
+    "wpension"
+   ],
    "domains": [
     "mandg.com",
     "pru.co.uk"
@@ -1901,6 +3586,16 @@
    "category": "banking",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
    "domains": [
     "marksandspencer.com"
    ]
@@ -1911,6 +3606,15 @@
    "category": "insurance",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs"
+   ],
    "domains": [
     "manypets.com"
    ]
@@ -1921,6 +3625,16 @@
    "category": "banking",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
    "domains": [
     "marcus.co.uk"
    ]
@@ -1931,6 +3645,16 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "mcga.gov.uk"
    ]
@@ -1941,6 +3665,16 @@
    "category": "credit",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-lloyds",
+    "cards"
+   ],
    "domains": [
     "mbna.co.uk"
    ]
@@ -1951,8 +3685,38 @@
    "category": "banking",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
    "domains": [
     "metrobankonline.co.uk"
+   ]
+  },
+  {
+   "id": "mettle",
+   "name": "Mettle (business account)",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-appbank",
+    "selfemp"
+   ],
+   "domains": [
+    "mettle.co.uk"
    ]
   },
   {
@@ -1961,6 +3725,16 @@
    "category": "banking",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
    "domains": [
     "moneyboxapp.com"
    ]
@@ -1971,6 +3745,15 @@
    "category": "banking",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-appbank"
+   ],
    "domains": [
     "monzo.com"
    ]
@@ -1981,6 +3764,16 @@
    "category": "insurance",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "carins",
+    "homeins"
+   ],
    "domains": [
     "morethan.com"
    ]
@@ -1991,6 +3784,15 @@
    "category": "credit",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "cards"
+   ],
    "domains": [
     "motonovofinance.com"
    ]
@@ -2001,6 +3803,15 @@
    "category": "investments",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "invest"
+   ],
    "domains": [
     "linkgroup.co.uk",
     "mpms.mufg.com"
@@ -2012,6 +3823,15 @@
    "category": "credit",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "cards"
+   ],
    "domains": [
     "jdwilliams.co.uk"
    ]
@@ -2022,6 +3842,17 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
    "domains": [
     "nasuwt.org.uk"
    ]
@@ -2032,6 +3863,17 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
    "domains": [
     "nationalcounsellingsociety.org"
    ]
@@ -2042,6 +3884,17 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
    "domains": [
     "neu.org.uk"
    ]
@@ -2052,6 +3905,15 @@
    "category": "banking",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-nationwide"
+   ],
    "domains": [
     "nationwide.co.uk"
    ]
@@ -2062,6 +3924,15 @@
    "category": "banking",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-natwest"
+   ],
    "domains": [
     "natwest.com"
    ]
@@ -2072,6 +3943,16 @@
    "category": "pensions",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "wpension",
+    "ppension"
+   ],
    "domains": [
     "nestpensions.org.uk"
    ]
@@ -2082,6 +3963,15 @@
    "category": "credit",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "cards"
+   ],
    "domains": [
     "aquacard.co.uk",
     "newday.co.uk"
@@ -2093,6 +3983,16 @@
    "category": "insurance",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "carins",
+    "homeins"
+   ],
    "domains": [
     "nfumutual.co.uk"
    ]
@@ -2103,6 +4003,15 @@
    "category": "health",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "gp"
+   ],
    "domains": [
     "login.nhs.uk"
    ]
@@ -2113,6 +4022,16 @@
    "category": "health",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "healthins",
+    "gp"
+   ],
    "domains": [
     "blood.co.uk",
     "nhsbt.nhs.uk"
@@ -2124,6 +4043,16 @@
    "category": "health",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "healthins",
+    "gp"
+   ],
    "domains": [
     "nhsbsa.nhs.uk"
    ]
@@ -2134,6 +4063,16 @@
    "category": "health",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "healthins",
+    "gp"
+   ],
    "domains": [
     "nhsbt.nhs.uk"
    ]
@@ -2144,6 +4083,15 @@
    "category": "pensions",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "wpension"
+   ],
    "domains": [
     "nhsbsa.nhs.uk"
    ]
@@ -2154,6 +4102,13 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "pcse.england.nhs.uk"
    ]
@@ -2164,6 +4119,16 @@
    "category": "health",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "healthins",
+    "gp"
+   ],
    "domains": [
     "nhsbsa.nhs.uk"
    ]
@@ -2174,6 +4139,13 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "niscc.info"
    ]
@@ -2184,6 +4156,16 @@
    "category": "banking",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
    "domains": [
     "thenottingham.com"
    ]
@@ -2194,6 +4176,16 @@
    "category": "pensions",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "wpension",
+    "ppension"
+   ],
    "domains": [
     "nowpensions.com"
    ]
@@ -2204,6 +4196,16 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "nrpsi.org.uk"
    ]
@@ -2214,6 +4216,16 @@
    "category": "investments",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bonds",
+    "invest"
+   ],
    "domains": [
     "nsandi.com"
    ]
@@ -2224,6 +4236,16 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "nmc-uk.org",
     "nmc.org.uk"
@@ -2235,6 +4257,15 @@
    "category": "investments",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "invest"
+   ],
    "domains": [
     "nutmeg.com"
    ]
@@ -2245,6 +4276,13 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "ofsted.gov.uk"
    ]
@@ -2255,6 +4293,16 @@
    "category": "banking",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
    "domains": [
     "paragonbank.co.uk"
    ]
@@ -2265,6 +4313,15 @@
    "category": "investments",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "paypal"
+   ],
    "domains": [
     "paypal.com"
    ]
@@ -2275,6 +4332,16 @@
    "category": "credit",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "cards",
+    "paypal"
+   ],
    "domains": [
     "paypal.com"
    ]
@@ -2285,6 +4352,16 @@
    "category": "pensions",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "ppension",
+    "wpension"
+   ],
    "domains": [
     "pensionbee.com"
    ]
@@ -2295,6 +4372,17 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
    "domains": [
     "pensions-pmi.org.uk"
    ]
@@ -2305,6 +4393,15 @@
    "category": "insurance",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs"
+   ],
    "domains": [
     "petplan.co.uk"
    ]
@@ -2315,6 +4412,13 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "psni.org.uk"
    ]
@@ -2325,6 +4429,16 @@
    "category": "pensions",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "ppension",
+    "wpension"
+   ],
    "domains": [
     "phoenixlife.co.uk"
    ]
@@ -2335,6 +4449,16 @@
    "category": "banking",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
    "domains": [
     "withplum.com"
    ]
@@ -2345,6 +4469,16 @@
    "category": "banking",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
    "domains": [
     "postoffice.co.uk"
    ]
@@ -2355,6 +4489,13 @@
    "category": "banking",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "W"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
    "domains": [
     "principality.co.uk"
    ]
@@ -2365,6 +4506,17 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
    "domains": [
     "propertymark.co.uk"
    ]
@@ -2375,6 +4527,16 @@
    "category": "insurance",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "carins",
+    "homeins"
+   ],
    "domains": [
     "rac.co.uk"
    ]
@@ -2385,6 +4547,16 @@
    "category": "banking",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
    "domains": [
     "raisin.co.uk"
    ]
@@ -2395,6 +4567,15 @@
    "category": "banking",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-appbank"
+   ],
    "domains": [
     "revolut.com"
    ]
@@ -2405,6 +4586,17 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
    "domains": [
     "architecture.com",
     "riba.org"
@@ -2416,6 +4608,16 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "rics.org"
    ]
@@ -2426,6 +4628,15 @@
    "category": "banking",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-natwest"
+   ],
    "domains": [
     "rbs.co.uk"
    ]
@@ -2436,6 +4647,17 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
    "domains": [
     "rcgp.org.uk"
    ]
@@ -2446,6 +4668,17 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
    "domains": [
     "rcm.org.uk"
    ]
@@ -2456,6 +4689,17 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
    "domains": [
     "rcn.org.uk"
    ]
@@ -2466,6 +4710,17 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
    "domains": [
     "rcot.co.uk"
    ]
@@ -2476,6 +4731,16 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "rcvs.org.uk"
    ]
@@ -2486,6 +4751,16 @@
    "category": "pensions",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "ppension",
+    "wpension"
+   ],
    "domains": [
     "royallondon.com"
    ]
@@ -2496,6 +4771,15 @@
    "category": "insurance",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "lifeins"
+   ],
    "domains": [
     "royallondon.com"
    ]
@@ -2506,6 +4790,17 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
    "domains": [
     "rpharms.com"
    ]
@@ -2516,6 +4811,17 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
    "domains": [
     "rtpi.org.uk"
    ]
@@ -2526,6 +4832,16 @@
    "category": "insurance",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "carins",
+    "homeins"
+   ],
    "domains": [
     "saga.co.uk"
    ]
@@ -2536,6 +4852,16 @@
    "category": "banking",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
    "domains": [
     "sainsburysbank.co.uk"
    ]
@@ -2546,6 +4872,15 @@
    "category": "credit",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "cards"
+   ],
    "domains": [
     "santanderconsumer.co.uk"
    ]
@@ -2556,6 +4891,15 @@
    "category": "banking",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-santander"
+   ],
    "domains": [
     "santander.co.uk"
    ]
@@ -2566,6 +4910,12 @@
    "category": "pensions",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "S"
+   ],
+   "item": [
+    "wpension"
+   ],
    "domains": [
     "pensions.gov.scot"
    ]
@@ -2576,6 +4926,13 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "S"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "sssc.uk.com"
    ]
@@ -2586,6 +4943,16 @@
    "category": "pensions",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "ppension",
+    "wpension"
+   ],
    "domains": [
     "scottishwidows.co.uk"
    ]
@@ -2596,6 +4963,16 @@
    "category": "banking",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
    "domains": [
     "shawbrook.co.uk"
    ]
@@ -2606,6 +4983,16 @@
    "category": "health",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "healthins",
+    "gp"
+   ],
    "domains": [
     "simplyhealth.co.uk"
    ]
@@ -2616,6 +5003,16 @@
    "category": "banking",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
    "domains": [
     "skipton.co.uk"
    ]
@@ -2626,6 +5023,16 @@
    "category": "pensions",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "wpension",
+    "ppension"
+   ],
    "domains": [
     "smartpension.co.uk"
    ]
@@ -2636,6 +5043,13 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "W"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "socialcare.wales"
    ]
@@ -2646,6 +5060,13 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "socialworkengland.org.uk"
    ]
@@ -2656,6 +5077,14 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "sra.org.uk"
    ]
@@ -2666,6 +5095,15 @@
    "category": "health",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "dentist"
+   ],
    "domains": [
     "specsavers.co.uk",
     "specsavers.com"
@@ -2677,6 +5115,16 @@
    "category": "pensions",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "ppension",
+    "wpension"
+   ],
    "domains": [
     "standardlife.co.uk"
    ]
@@ -2687,6 +5135,15 @@
    "category": "banking",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-appbank"
+   ],
    "domains": [
     "starlingbank.com"
    ]
@@ -2697,6 +5154,16 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "tfl.gov.uk"
    ]
@@ -2707,6 +5174,15 @@
    "category": "pensions",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "wpension"
+   ],
    "domains": [
     "teacherspensions.co.uk"
    ]
@@ -2717,6 +5193,13 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "education.gov.uk"
    ]
@@ -2727,6 +5210,16 @@
    "category": "banking",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
    "domains": [
     "tescobank.com"
    ]
@@ -2737,6 +5230,16 @@
    "category": "insurance",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "carins",
+    "homeins"
+   ],
    "domains": [
     "theaa.com"
    ]
@@ -2747,6 +5250,16 @@
    "category": "banking",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
    "domains": [
     "co-operativebank.co.uk"
    ]
@@ -2757,8 +5270,38 @@
    "category": "pensions",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "wpension",
+    "ppension"
+   ],
    "domains": [
     "thepeoplespension.co.uk"
+   ]
+  },
+  {
+   "id": "tide",
+   "name": "Tide (business account)",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-appbank",
+    "selfemp"
+   ],
+   "domains": [
+    "tide.co"
    ]
   },
   {
@@ -2767,6 +5310,15 @@
    "category": "investments",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "invest"
+   ],
    "domains": [
     "trading212.com"
    ]
@@ -2777,6 +5329,16 @@
    "category": "banking",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
    "domains": [
     "tsb.co.uk"
    ]
@@ -2787,6 +5349,16 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "regulator",
+    "member"
+   ],
    "domains": [
     "ukphr.org"
    ]
@@ -2797,6 +5369,17 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
    "domains": [
     "psychotherapy.org.uk"
    ]
@@ -2807,6 +5390,12 @@
    "category": "banking",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "NI"
+   ],
+   "item": [
+    "bank-natwest"
+   ],
    "domains": [
     "ulsterbank.co.uk"
    ]
@@ -2817,6 +5406,17 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
    "domains": [
     "unison.co.uk",
     "unison.org.uk"
@@ -2828,6 +5428,17 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
    "domains": [
     "unitetheunion.org"
    ]
@@ -2838,6 +5449,17 @@
    "category": "work",
    "phase": 3,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "member",
+    "regulator",
+    "employer"
+   ],
    "domains": [
     "usdaw.org.uk"
    ]
@@ -2848,6 +5470,15 @@
    "category": "pensions",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "wpension"
+   ],
    "domains": [
     "uss.co.uk"
    ]
@@ -2858,6 +5489,15 @@
    "category": "investments",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "invest"
+   ],
    "domains": [
     "vanguardinvestor.co.uk"
    ]
@@ -2868,6 +5508,15 @@
    "category": "credit",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "cards"
+   ],
    "domains": [
     "vanquis.co.uk"
    ]
@@ -2878,6 +5527,15 @@
    "category": "credit",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "cards"
+   ],
    "domains": [
     "very.co.uk"
    ]
@@ -2888,6 +5546,16 @@
    "category": "banking",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
    "domains": [
     "virginmoney.com"
    ]
@@ -2898,6 +5566,15 @@
    "category": "credit",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "cards"
+   ],
    "domains": [
     "virginmoney.com"
    ]
@@ -2908,6 +5585,16 @@
    "category": "health",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "healthins",
+    "gp"
+   ],
    "domains": [
     "vitality.co.uk"
    ]
@@ -2918,6 +5605,15 @@
    "category": "investments",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "invest"
+   ],
    "domains": [
     "wealthify.com"
    ]
@@ -2928,6 +5624,16 @@
    "category": "banking",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
    "domains": [
     "westbrom.co.uk"
    ]
@@ -2938,6 +5644,15 @@
    "category": "investments",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "paypal"
+   ],
    "domains": [
     "wise.com"
    ]
@@ -2948,6 +5663,16 @@
    "category": "health",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "healthins",
+    "gp"
+   ],
    "domains": [
     "wpa.org.uk"
    ]
@@ -2958,8 +5683,37 @@
    "category": "banking",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
    "domains": [
     "ybs.co.uk"
+   ]
+  },
+  {
+   "id": "zempler",
+   "name": "Zempler Bank",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-appbank"
+   ],
+   "domains": [
+    "zemplerbank.com"
    ]
   },
   {
@@ -2968,6 +5722,15 @@
    "category": "credit",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "cards"
+   ],
    "domains": [
     "zilch.com"
    ]
@@ -2978,6 +5741,16 @@
    "category": "banking",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
    "domains": [
     "zopa.com"
    ]
@@ -2988,6 +5761,15 @@
    "category": "insurance",
    "phase": 3,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "lifeins"
+   ],
    "domains": [
     "zurich.co.uk"
    ]
@@ -2998,6 +5780,12 @@
    "category": "water",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "E"
+   ],
+   "item": [
+    "water"
+   ],
    "domains": [
     "affinitywater.co.uk"
    ]
@@ -3008,6 +5796,12 @@
    "category": "water",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "E"
+   ],
+   "item": [
+    "water"
+   ],
    "domains": [
     "anglianwater.co.uk"
    ]
@@ -3018,6 +5812,12 @@
    "category": "water",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "E"
+   ],
+   "item": [
+    "water"
+   ],
    "domains": [
     "bristolwater.co.uk"
    ]
@@ -3028,6 +5828,15 @@
    "category": "energy",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "energy"
+   ],
    "domains": [
     "britishgas.co.uk"
    ]
@@ -3038,6 +5847,16 @@
    "category": "telecoms",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "broadband",
+    "mobile"
+   ],
    "domains": [
     "bt.com"
    ]
@@ -3048,6 +5867,12 @@
    "category": "energy",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "NI"
+   ],
+   "item": [
+    "energy"
+   ],
    "domains": [
     "budgetenergy.co.uk"
    ]
@@ -3058,6 +5883,15 @@
    "category": "energy",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "energy"
+   ],
    "domains": [
     "calor.co.uk"
    ]
@@ -3068,6 +5902,12 @@
    "category": "energy",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "NI"
+   ],
+   "item": [
+    "energy"
+   ],
    "domains": [
     "clickenergyni.com"
    ]
@@ -3078,6 +5918,16 @@
    "category": "telecoms",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "broadband",
+    "mobile"
+   ],
    "domains": [
     "communityfibre.co.uk"
    ]
@@ -3088,6 +5938,15 @@
    "category": "home-family",
    "phase": 4,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "landlord"
+   ],
    "domains": [
     "depositprotection.com"
    ]
@@ -3098,6 +5957,15 @@
    "category": "energy",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "energy"
+   ],
    "domains": [
     "eonnext.com"
    ]
@@ -3108,6 +5976,15 @@
    "category": "energy",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "energy"
+   ],
    "domains": [
     "ecotricity.co.uk"
    ]
@@ -3118,6 +5995,15 @@
    "category": "energy",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "energy"
+   ],
    "domains": [
     "edfenergy.com"
    ]
@@ -3128,6 +6014,16 @@
    "category": "telecoms",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "mobile",
+    "broadband"
+   ],
    "domains": [
     "ee.co.uk"
    ]
@@ -3138,6 +6034,12 @@
    "category": "energy",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "NI"
+   ],
+   "item": [
+    "energy"
+   ],
    "domains": [
     "firmusenergy.co.uk"
    ]
@@ -3148,6 +6050,16 @@
    "category": "telecoms",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "mobile",
+    "broadband"
+   ],
    "domains": [
     "giffgaff.com"
    ]
@@ -3158,6 +6070,15 @@
    "category": "energy",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "energy"
+   ],
    "domains": [
     "goodenergy.co.uk"
    ]
@@ -3168,6 +6089,12 @@
    "category": "water",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "W"
+   ],
+   "item": [
+    "water"
+   ],
    "domains": [
     "hdcymru.co.uk"
    ]
@@ -3178,6 +6105,16 @@
    "category": "telecoms",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "broadband",
+    "mobile"
+   ],
    "domains": [
     "hyperoptic.com"
    ]
@@ -3188,6 +6125,16 @@
    "category": "telecoms",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "mobile",
+    "broadband"
+   ],
    "domains": [
     "idmobile.co.uk"
    ]
@@ -3198,6 +6145,16 @@
    "category": "telecoms",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "broadband",
+    "mobile"
+   ],
    "domains": [
     "kcom.com"
    ]
@@ -3208,6 +6165,16 @@
    "category": "telecoms",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "mobile",
+    "broadband"
+   ],
    "domains": [
     "lebara.co.uk"
    ]
@@ -3218,6 +6185,16 @@
    "category": "telecoms",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "mobile",
+    "broadband"
+   ],
    "domains": [
     "lycamobile.co.uk"
    ]
@@ -3228,6 +6205,15 @@
    "category": "home-family",
    "phase": 4,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "landlord"
+   ],
    "domains": [
     "mydeposits.co.uk"
    ]
@@ -3238,6 +6224,12 @@
    "category": "water",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "E"
+   ],
+   "item": [
+    "water"
+   ],
    "domains": [
     "eswater.co.uk",
     "nwl.co.uk"
@@ -3249,6 +6241,16 @@
    "category": "telecoms",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "broadband",
+    "mobile"
+   ],
    "domains": [
     "nowtv.com"
    ]
@@ -3259,6 +6261,16 @@
    "category": "telecoms",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "mobile",
+    "broadband"
+   ],
    "domains": [
     "o2.co.uk"
    ]
@@ -3269,6 +6281,15 @@
    "category": "energy",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "energy"
+   ],
    "domains": [
     "octopus.energy"
    ]
@@ -3279,6 +6300,15 @@
    "category": "energy",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "energy"
+   ],
    "domains": [
     "outfoxthemarket.co.uk"
    ]
@@ -3289,6 +6319,15 @@
    "category": "energy",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "energy"
+   ],
    "domains": [
     "ovoenergy.com"
    ]
@@ -3299,6 +6338,16 @@
    "category": "home-family",
    "phase": 4,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "school",
+    "landlord"
+   ],
    "domains": [
     "petlog.org.uk"
    ]
@@ -3309,6 +6358,16 @@
    "category": "telecoms",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "broadband",
+    "mobile"
+   ],
    "domains": [
     "plus.net"
    ]
@@ -3319,6 +6378,12 @@
    "category": "water",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "E"
+   ],
+   "item": [
+    "water"
+   ],
    "domains": [
     "portsmouthwater.co.uk"
    ]
@@ -3329,6 +6394,12 @@
    "category": "energy",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "NI"
+   ],
+   "item": [
+    "energy"
+   ],
    "domains": [
     "powerni.co.uk"
    ]
@@ -3339,6 +6410,15 @@
    "category": "home-family",
    "phase": 4,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "online"
+   ],
    "domains": [
     "royalmail.com"
    ]
@@ -3349,6 +6429,12 @@
    "category": "water",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "S"
+   ],
+   "item": [
+    "water"
+   ],
    "domains": [
     "scottishwater.co.uk"
    ]
@@ -3359,6 +6445,15 @@
    "category": "energy",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "energy"
+   ],
    "domains": [
     "scottishpower.co.uk"
    ]
@@ -3369,6 +6464,12 @@
    "category": "water",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "E"
+   ],
+   "item": [
+    "water"
+   ],
    "domains": [
     "seswater.co.uk"
    ]
@@ -3379,6 +6480,12 @@
    "category": "water",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "E"
+   ],
+   "item": [
+    "water"
+   ],
    "domains": [
     "stwater.co.uk"
    ]
@@ -3389,6 +6496,16 @@
    "category": "telecoms",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "broadband",
+    "mobile"
+   ],
    "domains": [
     "sky.com"
    ]
@@ -3399,6 +6516,16 @@
    "category": "telecoms",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "mobile",
+    "broadband"
+   ],
    "domains": [
     "smarty.co.uk"
    ]
@@ -3409,6 +6536,15 @@
    "category": "energy",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "energy"
+   ],
    "domains": [
     "so.energy"
    ]
@@ -3419,6 +6555,12 @@
    "category": "water",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "E"
+   ],
+   "item": [
+    "water"
+   ],
    "domains": [
     "southeastwater.co.uk"
    ]
@@ -3429,6 +6571,12 @@
    "category": "water",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "E"
+   ],
+   "item": [
+    "water"
+   ],
    "domains": [
     "cambridge-water.co.uk",
     "south-staffs-water.co.uk"
@@ -3440,6 +6588,12 @@
    "category": "water",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "E"
+   ],
+   "item": [
+    "water"
+   ],
    "domains": [
     "southwestwater.co.uk"
    ]
@@ -3450,6 +6604,12 @@
    "category": "water",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "E"
+   ],
+   "item": [
+    "water"
+   ],
    "domains": [
     "southernwater.co.uk"
    ]
@@ -3460,6 +6620,12 @@
    "category": "energy",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "NI"
+   ],
+   "item": [
+    "energy"
+   ],
    "domains": [
     "sseairtricity.com"
    ]
@@ -3470,6 +6636,16 @@
    "category": "telecoms",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "broadband",
+    "mobile"
+   ],
    "domains": [
     "talktalk.co.uk"
    ]
@@ -3480,6 +6656,15 @@
    "category": "home-family",
    "phase": 4,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "landlord"
+   ],
    "domains": [
     "tenancydepositscheme.com"
    ]
@@ -3490,6 +6675,16 @@
    "category": "telecoms",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "mobile",
+    "broadband"
+   ],
    "domains": [
     "tescomobile.com"
    ]
@@ -3500,6 +6695,12 @@
    "category": "water",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "E"
+   ],
+   "item": [
+    "water"
+   ],
    "domains": [
     "thameswater.co.uk"
    ]
@@ -3510,6 +6711,16 @@
    "category": "home-family",
    "phase": 4,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "school",
+    "landlord"
+   ],
    "domains": [
     "open.ac.uk"
    ]
@@ -3520,6 +6731,16 @@
    "category": "telecoms",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "mobile",
+    "broadband"
+   ],
    "domains": [
     "three.co.uk"
    ]
@@ -3530,6 +6751,16 @@
    "category": "home-family",
    "phase": 4,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "school",
+    "landlord"
+   ],
    "domains": [
     "ucas.com"
    ]
@@ -3540,9 +6771,34 @@
    "category": "water",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "E"
+   ],
+   "item": [
+    "water"
+   ],
    "domains": [
     "unitedutilities.com",
     "uuplc.co.uk"
+   ]
+  },
+  {
+   "id": "utilita",
+   "name": "Utilita Energy",
+   "category": "energy",
+   "phase": 4,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "energy"
+   ],
+   "domains": [
+    "utilita.co.uk"
    ]
   },
   {
@@ -3551,6 +6807,15 @@
    "category": "energy",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "energy"
+   ],
    "domains": [
     "uw.co.uk"
    ]
@@ -3561,6 +6826,16 @@
    "category": "telecoms",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "broadband",
+    "mobile"
+   ],
    "domains": [
     "virginmedia.com"
    ]
@@ -3571,6 +6846,16 @@
    "category": "telecoms",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "mobile",
+    "broadband"
+   ],
    "domains": [
     "vodafone.co.uk"
    ]
@@ -3581,6 +6866,16 @@
    "category": "telecoms",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "mobile",
+    "broadband"
+   ],
    "domains": [
     "voxi.co.uk"
    ]
@@ -3591,6 +6886,12 @@
    "category": "water",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "W"
+   ],
+   "item": [
+    "water"
+   ],
    "domains": [
     "dwrcymru.com"
    ]
@@ -3601,6 +6902,12 @@
    "category": "water",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "E"
+   ],
+   "item": [
+    "water"
+   ],
    "domains": [
     "wessexwater.co.uk"
    ]
@@ -3611,6 +6918,12 @@
    "category": "water",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "E"
+   ],
+   "item": [
+    "water"
+   ],
    "domains": [
     "yorkshirewater.com"
    ]
@@ -3621,6 +6934,16 @@
    "category": "telecoms",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "broadband",
+    "mobile"
+   ],
    "domains": [
     "youfibre.com"
    ]
@@ -3631,6 +6954,16 @@
    "category": "telecoms",
    "phase": 4,
    "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "broadband",
+    "mobile"
+   ],
    "domains": [
     "zen.co.uk"
    ]
@@ -3641,6 +6974,16 @@
    "category": "travel",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "airline",
+    "subs"
+   ],
    "domains": [
     "airbnb.com"
    ]
@@ -3651,6 +6994,16 @@
    "category": "subscriptions",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "amazon.co.uk"
    ]
@@ -3661,6 +7014,16 @@
    "category": "subscriptions",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "apple.com",
     "id.apple.com"
@@ -3672,6 +7035,16 @@
    "category": "retail",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "argos.co.uk"
    ]
@@ -3682,6 +7055,16 @@
    "category": "retail",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "asda.com"
    ]
@@ -3692,6 +7075,16 @@
    "category": "retail",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "asos.com"
    ]
@@ -3702,6 +7095,16 @@
    "category": "subscriptions",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "audible.co.uk"
    ]
@@ -3712,6 +7115,16 @@
    "category": "travel",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "airline",
+    "subs"
+   ],
    "domains": [
     "avios.com"
    ]
@@ -3722,8 +7135,38 @@
    "category": "subscriptions",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "bbc.co.uk"
+   ]
+  },
+  {
+   "id": "bet365",
+   "name": "bet365",
+   "category": "subscriptions",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "bet365.com"
    ]
   },
   {
@@ -3732,6 +7175,16 @@
    "category": "memberships",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "better.org.uk"
    ]
@@ -3742,8 +7195,38 @@
    "category": "memberships",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "bluelightcard.co.uk"
+   ]
+  },
+  {
+   "id": "bolt",
+   "name": "Bolt (ride-hailing)",
+   "category": "travel",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "airline",
+    "subs"
+   ],
+   "domains": [
+    "bolt.eu"
    ]
   },
   {
@@ -3752,6 +7235,16 @@
    "category": "travel",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "airline",
+    "subs"
+   ],
    "domains": [
     "booking.com"
    ]
@@ -3762,6 +7255,16 @@
    "category": "retail",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "boots.com"
    ]
@@ -3772,6 +7275,16 @@
    "category": "travel",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "airline",
+    "subs"
+   ],
    "domains": [
     "ba.com",
     "britishairways.com"
@@ -3783,6 +7296,16 @@
    "category": "subscriptions",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "channel4.com"
    ]
@@ -3793,6 +7316,15 @@
    "category": "credit-identity",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "online"
+   ],
    "domains": [
     "clearscore.com"
    ]
@@ -3803,6 +7335,16 @@
    "category": "retail",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "coop.co.uk"
    ]
@@ -3813,6 +7355,16 @@
    "category": "retail",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "costa.co.uk"
    ]
@@ -3823,8 +7375,37 @@
    "category": "retail",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "costco.co.uk"
+   ]
+  },
+  {
+   "id": "credit-karma",
+   "name": "Credit Karma UK",
+   "category": "credit-identity",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "online"
+   ],
+   "domains": [
+    "creditkarma.co.uk"
    ]
   },
   {
@@ -3833,6 +7414,16 @@
    "category": "retail",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "currys.co.uk"
    ]
@@ -3843,6 +7434,16 @@
    "category": "memberships",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "davidlloyd.co.uk"
    ]
@@ -3853,9 +7454,39 @@
    "category": "subscriptions",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "deliveroo.co.uk",
     "deliveroo.com"
+   ]
+  },
+  {
+   "id": "depop",
+   "name": "Depop",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "depop.com"
    ]
   },
   {
@@ -3864,6 +7495,16 @@
    "category": "subscriptions",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "disneyplus.com"
    ]
@@ -3874,6 +7515,16 @@
    "category": "travel",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "airline",
+    "subs"
+   ],
    "domains": [
     "easyjet.com"
    ]
@@ -3884,6 +7535,16 @@
    "category": "retail",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "ebay.co.uk",
     "ebay.com"
@@ -3895,6 +7556,16 @@
    "category": "memberships",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "english-heritage.org.uk"
    ]
@@ -3905,8 +7576,37 @@
    "category": "credit-identity",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "online"
+   ],
    "domains": [
     "equifax.co.uk"
+   ]
+  },
+  {
+   "id": "etsy",
+   "name": "Etsy",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "etsy.com"
    ]
   },
   {
@@ -3915,6 +7615,16 @@
    "category": "travel",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "airline",
+    "subs"
+   ],
    "domains": [
     "eurostar.com"
    ]
@@ -3925,6 +7635,16 @@
    "category": "travel",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "airline",
+    "subs"
+   ],
    "domains": [
     "expedia.co.uk",
     "expedia.com"
@@ -3936,6 +7656,15 @@
    "category": "credit-identity",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "online"
+   ],
    "domains": [
     "experian.co.uk"
    ]
@@ -3946,6 +7675,16 @@
    "category": "subscriptions",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "facebook.com",
     "facebookmail.com"
@@ -3957,6 +7696,16 @@
    "category": "subscriptions",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "google.com"
    ]
@@ -3967,6 +7716,16 @@
    "category": "travel",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "airline",
+    "subs"
+   ],
    "domains": [
     "hilton.com"
    ]
@@ -3977,6 +7736,13 @@
    "category": "memberships",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "S"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "hes.scot"
    ]
@@ -3987,6 +7753,16 @@
    "category": "retail",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "hollandandbarrett.com"
    ]
@@ -3997,6 +7773,16 @@
    "category": "travel",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "airline",
+    "subs"
+   ],
    "domains": [
     "ihg.com"
    ]
@@ -4007,6 +7793,16 @@
    "category": "retail",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "ikea.com"
    ]
@@ -4017,6 +7813,16 @@
    "category": "subscriptions",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "instagram.com"
    ]
@@ -4027,6 +7833,16 @@
    "category": "subscriptions",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "itv.com"
    ]
@@ -4037,6 +7853,16 @@
    "category": "travel",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "airline",
+    "subs"
+   ],
    "domains": [
     "jet2.com"
    ]
@@ -4047,6 +7873,16 @@
    "category": "subscriptions",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "just-eat.co.uk"
    ]
@@ -4057,6 +7893,16 @@
    "category": "retail",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "lidl.co.uk"
    ]
@@ -4067,6 +7913,16 @@
    "category": "subscriptions",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "linkedin.com"
    ]
@@ -4077,6 +7933,16 @@
    "category": "retail",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "marksandspencer.com"
    ]
@@ -4087,6 +7953,16 @@
    "category": "travel",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "airline",
+    "subs"
+   ],
    "domains": [
     "marriott.com"
    ]
@@ -4097,6 +7973,16 @@
    "category": "subscriptions",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "microsoft.com"
    ]
@@ -4107,6 +7993,16 @@
    "category": "retail",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "morrisons.com"
    ]
@@ -4117,6 +8013,16 @@
    "category": "retail",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "johnlewis.com",
     "waitrose.com"
@@ -4128,6 +8034,16 @@
    "category": "travel",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "airline",
+    "subs"
+   ],
    "domains": [
     "railcard.co.uk"
    ]
@@ -4138,6 +8054,16 @@
    "category": "memberships",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "nationaltrust.org.uk"
    ]
@@ -4148,6 +8074,13 @@
    "category": "memberships",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "S"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "nts.org.uk"
    ]
@@ -4158,6 +8091,16 @@
    "category": "retail",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "nectar.com"
    ]
@@ -4168,6 +8111,16 @@
    "category": "subscriptions",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "netflix.com"
    ]
@@ -4178,6 +8131,16 @@
    "category": "retail",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "next.co.uk"
    ]
@@ -4188,6 +8151,16 @@
    "category": "memberships",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "nuffieldhealth.com"
    ]
@@ -4198,6 +8171,16 @@
    "category": "retail",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "ocado.com"
    ]
@@ -4208,6 +8191,16 @@
    "category": "subscriptions",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "playstation.com"
    ]
@@ -4218,6 +8211,16 @@
    "category": "memberships",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "puregym.com"
    ]
@@ -4228,6 +8231,16 @@
    "category": "memberships",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "rspb.org.uk"
    ]
@@ -4238,8 +8251,38 @@
    "category": "travel",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "airline",
+    "subs"
+   ],
    "domains": [
     "ryanair.com"
+   ]
+  },
+  {
+   "id": "sky-bet",
+   "name": "Sky Bet",
+   "category": "subscriptions",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "skybet.com"
    ]
   },
   {
@@ -4248,6 +8291,16 @@
    "category": "subscriptions",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "spotify.com"
    ]
@@ -4258,6 +8311,16 @@
    "category": "retail",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "superdrug.com"
    ]
@@ -4268,6 +8331,16 @@
    "category": "retail",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "tesco.com"
    ]
@@ -4278,6 +8351,16 @@
    "category": "travel",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "airline",
+    "subs"
+   ],
    "domains": [
     "tfl.gov.uk"
    ]
@@ -4288,8 +8371,38 @@
    "category": "memberships",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "thegymgroup.com"
+   ]
+  },
+  {
+   "id": "national-lottery",
+   "name": "The National Lottery (Allwyn) account",
+   "category": "subscriptions",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "national-lottery.co.uk"
    ]
   },
   {
@@ -4298,6 +8411,16 @@
    "category": "subscriptions",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "tiktok.com"
    ]
@@ -4308,6 +8431,16 @@
    "category": "memberships",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "totum.com"
    ]
@@ -4318,6 +8451,16 @@
    "category": "travel",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "airline",
+    "subs"
+   ],
    "domains": [
     "thetrainline.com"
    ]
@@ -4328,6 +8471,15 @@
    "category": "credit-identity",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "online"
+   ],
    "domains": [
     "transunion.co.uk"
    ]
@@ -4338,6 +8490,16 @@
    "category": "travel",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "airline",
+    "subs"
+   ],
    "domains": [
     "tui.co.uk"
    ]
@@ -4348,6 +8510,16 @@
    "category": "travel",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "airline",
+    "subs"
+   ],
    "domains": [
     "uber.com"
    ]
@@ -4358,6 +8530,16 @@
    "category": "retail",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "vinted.co.uk"
    ]
@@ -4368,6 +8550,16 @@
    "category": "memberships",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "virginactive.co.uk"
    ]
@@ -4378,6 +8570,16 @@
    "category": "travel",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "airline",
+    "subs"
+   ],
    "domains": [
     "virginatlantic.com"
    ]
@@ -4388,6 +8590,16 @@
    "category": "subscriptions",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "whatsapp.com"
    ]
@@ -4398,6 +8610,16 @@
    "category": "travel",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "airline",
+    "subs"
+   ],
    "domains": [
     "wizzair.com"
    ]
@@ -4408,6 +8630,16 @@
    "category": "subscriptions",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "x.com"
    ]
@@ -4418,6 +8650,16 @@
    "category": "subscriptions",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
    "domains": [
     "xbox.com"
    ]
@@ -4428,6 +8670,15 @@
    "category": "credit-identity",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "online"
+   ],
    "domains": [
     "yoti.com"
    ]
@@ -4438,6 +8689,16 @@
    "category": "travel",
    "phase": 5,
    "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "airline",
+    "subs"
+   ],
    "domains": [
     "zipcar.co.uk"
    ]

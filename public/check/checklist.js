@@ -349,9 +349,62 @@
       html += '</ul></section>';
     });
     resultList.innerHTML = html;
+    showInbox(items);
     updateProgress();
     pushSoon();
     if (scroll) { document.getElementById('result-title').focus({ preventScroll: true }); result.scrollIntoView({ block: 'start' }); }
+  }
+
+  /* ---------- organisations found by the inbox scanner ----------
+     The scanner (/scan/) keeps its findings in this browser under cmn-scan-v1.
+     Its catalogue says which checklist step each organisation belongs to
+     (organisation.item, in order of preference), so we list them under that step. */
+  function showInbox(items) {
+    var scan;
+    try { scan = JSON.parse(localStorage.getItem('cmn-scan-v1')); } catch (e) { scan = null; }
+    if (!scan || !scan.orgs) return;
+    var ids = Object.keys(scan.orgs).filter(function (id) { var s = scan.orgs[id]; return s.kept && !s.hidden; });
+    if (!ids.length) return;
+    fetch('/scan/catalogue.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (cat) {
+      if (!cat) return;
+      var byId = {};
+      (cat.organisations || []).forEach(function (o) { byId[o.id] = o; });
+      Object.keys(scan.custom || {}).forEach(function (k) { byId[k] = scan.custom[k]; });
+      var onList = {};
+      items.forEach(function (it) { onList[it.id] = true; });
+      var under = {}, rest = [];
+      ids.forEach(function (id) {
+        var o = byId[id];
+        if (!o) return;
+        var key = (o.item || []).filter(function (k) { return onList[k]; })[0];
+        var row = { name: o.name, s: scan.orgs[id] };
+        if (key) (under[key] = under[key] || []).push(row); else rest.push(row);
+      });
+      function status(s) {
+        if (s.confirmed) return '<span class="inbox-st ok">Confirmed</span>';
+        if (s.body && s.body.status === 'new') return '<span class="inbox-st ok">New name seen</span>';
+        if (s.body && s.body.status === 'old') return '<span class="inbox-st old">Still your old name</span>';
+        return '';
+      }
+      function list(rows) {
+        rows.sort(function (a, b) { return a.name.localeCompare(b.name); });
+        return '<ul class="inbox-orgs">' + rows.map(function (r) { return '<li>' + esc(r.name) + ' ' + status(r.s) + '</li>'; }).join('') + '</ul>';
+      }
+      Object.keys(under).forEach(function (key) {
+        var box = document.getElementById('t-' + key);
+        if (!box) return;
+        var div = document.createElement('div');
+        div.className = 'inbox-found';
+        div.innerHTML = '<p class="inbox-label">From your inbox:</p>' + list(under[key]);
+        box.parentNode.querySelector('div').appendChild(div);
+      });
+      if (rest.length) {
+        var sec = document.createElement('section');
+        sec.className = 'phase inbox-rest';
+        sec.innerHTML = '<h3>Also found in your inbox</h3><p class="phase-blurb">These don\'t fit a step above. Update your name with each of them too, or manage them in the <a href="/scan/">inbox scanner</a>.</p>' + list(rest);
+        document.getElementById('result-list').appendChild(sec);
+      }
+    }).catch(function () { /* the checklist works without it */ });
   }
 
   document.getElementById('result-list').addEventListener('change', function (e) {
