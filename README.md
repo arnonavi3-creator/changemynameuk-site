@@ -27,6 +27,7 @@ To pull the latest theme and components: `npm run subframe:sync` (asks for a Sub
 
 - `/` home (lead generation for research calls), `/check/` free personalised name change checklist (questionnaire and ordered checklist, logic in `check/checklist.js`, runs in the browser; answers and ticks stay in the visitor's localStorage), `/call/` research call sign-up (£7 voucher), `/beta/` beta application for the done-for-you service (`/beta/thanks/` after submit)
 - `/admin/` customer progress for Avi (noindex, admins only). Customer accounts with emailed sign-in links save the checklist to a Supabase database when someone signs in; switched off until `js/account-config.js` has keys. Setup and data model: `supabase/README.md`
+- `/scan/` inbox scanner, private beta (not linked, not indexed, Google Testing mode). Page in `src/pages/scan/index.astro`, logic in `public/scan/` (runs in the browser), tests and the catalogue builder in `scan/`. See `scan/README.md`.
 - `/guides/` and 10 guides under it
 - `/about/`, `/help/`, `privacy.html`, `thanks.html`
 - `/pricing/`, `/how-it-works/`, `/free-guide/` and `/terms/` were removed in Nov 2026 while the site is used for research; `netlify.toml` redirects them
