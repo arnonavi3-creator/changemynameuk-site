@@ -22,7 +22,7 @@
   /* Type */
   --display: "Playfair Display", "Lora", Georgia, "Times New Roman", serif;
   --body: "Plus Jakarta Sans", "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --mono: "Playfair Display", "Lora", Georgia, "Times New Roman", serif; /* label font: was IBM Plex Mono, switched to Playfair Display (Nov 2026) */
   --hand: "Caveat", "Segoe Print", "Bradley Hand", cursive;
 
   /* Shape */
@@ -47,7 +47,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 ::selection { background: var(--wax-soft); }
 
-/* Bureaucratic labels: IBM Plex Mono, uppercase, wide tracking */
+/* Labels: Playfair Display (via --mono), uppercase, wide tracking */
 .badge, .tag, .pill, .opt-head, .quiz-count, .crumbs, .foot-h,
 .price-card .name, .tier .name, .phase-n, .steps li::before {
   font-family: var(--mono); text-transform: uppercase; letter-spacing: .05em;
@@ -656,3 +656,7 @@ header.site-centered .main-nav { font-size: 18px; }
   .hero2 .reassure { justify-content: flex-start; }
   .trust-line { font-size: 19px; }
 }
+
+/* Labels in Playfair Display (Nov 2026 Subframe design): slightly larger and wider spaced than the old mono labels */
+.eyebrow, .path-tag, .inst-h, .foot-h { font-size: 14px; letter-spacing: .12em; }
+.story .eyebrow { font-size: 18px; }
