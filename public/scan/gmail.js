@@ -11,7 +11,11 @@
   'use strict';
 
   var API = 'https://gmail.googleapis.com/gmail/v1/users/me';
-  var CONCURRENCY = 8;
+  var CONCURRENCY = 6;
+  /* Gmail allows 15,000 quota units per user per minute; each list or get costs 5 units,
+     so about 50 requests a second at most. Space requests at least 30 ms apart (about 33 a
+     second, 10,000 units a minute) so a busy inbox never hits the limit. */
+  var MIN_GAP_MS = 30;
   var DOMAINS_PER_QUERY = 30;
 
   function GmailError(message, status) {
@@ -52,23 +56,41 @@
     var doFetch = opts.fetch || (typeof fetch !== 'undefined' ? fetch.bind(self) : null);
     var getToken = opts.getToken;
 
+    var nextSlot = 0;
+    async function throttle() {
+      var now = Date.now();
+      var wait = Math.max(0, nextSlot - now);
+      nextSlot = Math.max(now, nextSlot) + MIN_GAP_MS;
+      if (wait) await sleep(wait);
+    }
+
     async function call(path, attempt) {
       attempt = attempt || 0;
+      await throttle();
       var res = await doFetch(API + path, { headers: { Authorization: 'Bearer ' + getToken() } });
       if (res.ok) return res.json();
-      if ((res.status === 429 || res.status >= 500 || (res.status === 403 && attempt < 2)) && attempt < 5) {
-        await sleep(Math.min(8000, 500 * Math.pow(2, attempt)) + Math.random() * 250);
-        return call(path, attempt + 1);
-      }
       if (res.status === 401) throw GmailError('Your Google sign-in has expired. Please reconnect.', 401);
       /* Google's own reason (for example "accessNotConfigured" when the Gmail API is off in the
-         Google Cloud project, or "insufficientPermissions"), so a tester can tell us what happened. */
+         Google Cloud project, or "rateLimitExceeded"), so a tester can tell us what happened. */
       var reason = '';
       try {
         var body = await res.json();
         var err = (body && body.error) || {};
         reason = ((err.errors && err.errors[0] && err.errors[0].reason) || err.status || '') + (err.message ? ': ' + String(err.message).slice(0, 200) : '');
       } catch (e) { /* no JSON body */ }
+      var rateLimited = res.status === 429 || (res.status === 403 && /rateLimit|userRateLimit|quota/i.test(reason));
+      if (rateLimited && attempt < 8) {
+        /* Over the per-minute quota: slow everyone down, then retry (2 s, 4 s, ... up to 30 s). */
+        var backoff = Math.min(30000, 2000 * Math.pow(2, attempt)) + Math.random() * 500;
+        nextSlot = Math.max(nextSlot, Date.now() + backoff);
+        await sleep(backoff);
+        return call(path, attempt + 1);
+      }
+      if ((res.status >= 500 || (res.status === 403 && !rateLimited && attempt < 1)) && attempt < 5) {
+        await sleep(Math.min(8000, 500 * Math.pow(2, attempt)) + Math.random() * 250);
+        return call(path, attempt + 1);
+      }
+      if (rateLimited) throw GmailError('Gmail asked us to slow down. Please wait a minute and try again.', res.status);
       if (res.status === 403 && /accessNotConfigured|SERVICE_DISABLED|has not been used|is disabled/i.test(reason)) {
         throw GmailError('Gmail access isn\'t switched on for this app yet (the Gmail API is off in our Google Cloud project). Details: ' + reason, 403);
       }
