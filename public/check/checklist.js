@@ -321,10 +321,13 @@
       resultList.innerHTML = '';
       document.getElementById('result-progress').textContent = '';
       document.querySelector('.result-meter').hidden = true;
+      emailForm.hidden = true;
       if (scroll) document.getElementById('result-title').focus();
       return;
     }
     document.querySelector('.result-meter').hidden = false;
+    emailForm.hidden = emailSent();
+    document.getElementById('email-list-done').hidden = !emailSent();
     document.getElementById('result-title').textContent = 'Your checklist';
 
     var items = buildItems(a);
@@ -388,13 +391,61 @@
     show(0); focusStep();
   });
   document.getElementById('link-btn').addEventListener('click', function () {
-    var url = location.origin + location.pathname + '#a=' + encodeURIComponent(btoa(JSON.stringify(state.answers)));
+    var url = listLink();
     var note = document.getElementById('link-note');
     function done() { note.hidden = false; }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(url).then(done, function () { prompt('Copy this link:', url); });
     } else { prompt('Copy this link:', url); }
   });
+
+  function listLink() {
+    return location.origin + location.pathname + '#a=' + encodeURIComponent(btoa(JSON.stringify(state.answers)));
+  }
+
+  /* "Email me my list": a Netlify form, sent without leaving the page. */
+  var emailForm = document.getElementById('email-list');
+  function emailSent() { return !!state.emailSent; }
+  emailForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var a = state.answers || readAnswers();
+    emailForm.checklist_answers.value = describe(a);
+    emailForm.reason.value = a.reason || '';
+    emailForm.stage.value = a.stage || '';
+    emailForm.nation.value = a.nation || '';
+    emailForm.wedding_date.value = a.wedding || '';
+    emailForm.list_date.value = new Date().toISOString().slice(0, 10);
+    emailForm.item_count.value = document.querySelectorAll('#result-list .todo-item').length;
+    emailForm.list_link.value = listLink();
+    var btn = emailForm.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(new FormData(emailForm)).toString()
+    }).then(function (r) {
+      if (!r.ok) throw new Error('bad status');
+      state.emailSent = true; save();
+      emailForm.hidden = true;
+      var done = document.getElementById('email-list-done');
+      done.hidden = false;
+      done.setAttribute('tabindex', '-1');
+      done.focus();
+    }).catch(function () {
+      btn.disabled = false;
+      alertBox();
+    });
+  });
+  function alertBox() {
+    var p = emailForm.querySelector('.email-list-error');
+    if (!p) {
+      p = document.createElement('p');
+      p.className = 'error email-list-error';
+      p.setAttribute('role', 'alert');
+      p.textContent = 'Sorry, that didn\'t send. Please try again, or use "Copy a link to this list" above.';
+      emailForm.appendChild(p);
+    }
+  }
 
   /* Carry answers to the call and beta pages (this browser tab only). */
   function carry() {
