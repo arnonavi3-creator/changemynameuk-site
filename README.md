@@ -73,6 +73,15 @@ If you plan to use an email address on the domain (like hello@changemynameuk.com
 - Set up the hello@changemynameuk.com mailbox, or change the address.
 - Add the founder section on `/about/` and have a solicitor review `/terms/`.
 
+## Emailing checklist links (Resend)
+
+`netlify/functions/submission-created.mjs` runs on Netlify after every form submission. For the `checklist-email` form it emails the visitor a link to their list within seconds, through Resend. Nothing is sent until it's set up:
+
+1. Create a Resend account and add the domain `changemynameuk.com`. Add the DNS records Resend shows (a DKIM TXT record and the records for its `send` subdomain) in GoDaddy. Don't change the root MX records: they belong to ImprovMX.
+2. Create a Resend API key with sending access.
+3. In Netlify, go to Site configuration > Environment variables and add `RESEND_API_KEY`. Optionally add `MAIL_FROM` (default `Avi at Change My Name UK <hello@changemynameuk.com>`) and `MAIL_REPLY_TO`.
+4. Redeploy, then test the box on /check/. Logs are in Netlify > Logs > Functions.
+
 ## Search and analytics
 
 ### Google Search Console
