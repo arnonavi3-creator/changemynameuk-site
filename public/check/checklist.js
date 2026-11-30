@@ -139,6 +139,12 @@
     { title: 'Everything else', blurb: 'Do these when it suits you.' }
   ];
 
+  /* Going back to a previous surname, the passport comes after the money steps. */
+  var DIVORCE_BLURBS = {
+    2: 'Do these first. HMRC first, so your payroll and pension match.',
+    3: 'Banks accept your certificates. Once a payslip, bank letter or council tax bill shows your name, update your passport.'
+  };
+
   /* Build the list of items. Each item: phase, id, title, text, tag, urgent. */
   function buildItems(a) {
     var items = [];
@@ -148,9 +154,9 @@
     var ew = a.nation === 'england' || a.nation === 'wales';
     var proof;
     if (dp) proof = a.reason === 'marriage' ? 'your deed poll and marriage or civil partnership certificate' : 'your signed deed poll';
-    else if (a.reason === 'divorce') proof = 'your final order and your marriage or civil partnership certificate';
+    else if (a.reason === 'divorce') proof = 'your birth certificate, your marriage or civil partnership certificate and your final order';
     else proof = 'your marriage or civil partnership certificate';
-    var proofShort = dp ? 'deed poll' : (a.reason === 'divorce' ? 'final order and certificate' : 'certificate');
+    var proofShort = dp ? 'deed poll' : (a.reason === 'divorce' ? 'birth certificate, marriage certificate and final order' : 'certificate');
     function add(phase, id, title, text, tag, urgent) {
       items.push({ phase: phase, id: id, title: title, text: text, tag: tag || '', urgent: !!urgent });
     }
@@ -163,13 +169,14 @@
     if (dp) {
       var dpText;
       if (has(a.docs, 'deedpoll')) {
-        dpText = 'You already have one. Check it\'s signed by you and a witness, and keep a few copies. Some organisations, including DVLA, also ask for a recent document that shows your new name, such as a bank letter or payslip.';
+        dpText = 'You already have one. Check it\'s signed by you and two witnesses aged 18 or over, and keep a few copies. Some organisations won\'t accept a witness who is a close relative or lives with you. Some organisations, including DVLA, also ask for a recent document that shows your new name, such as a bank letter or payslip.';
       } else if (a.nation === 'scotland') {
         dpText = 'In Scotland you can use a deed of change of name or a statutory declaration. If you were born in Scotland you can also record the change with National Records of Scotland. Make a few copies once it\'s signed.';
       } else {
-        dpText = 'A deed poll is a signed and witnessed statement that you\'ve changed your name. You can' + link('https://www.gov.uk/change-name-deed-poll', 'write one yourself for free') + ', or enrol it with the court if you want an official record' + (a.nation === 'ni' ? ' (in Northern Ireland, at the Royal Courts of Justice)' : '') + '. Make a few signed copies.';
+        dpText = 'A deed poll is a statement that you\'ve changed your name, signed by you and two witnesses aged 18 or over (ideally not close relatives or people you live with). You can' + link('https://www.gov.uk/change-name-deed-poll', 'write one yourself for free') + ', or enrol it with the court if you want an official record' + (a.nation === 'ni' ? ' (in Northern Ireland, at the Royal Courts of Justice)' : '') + '. Make a few signed copies.';
         dpText += ' Some organisations, including DVLA, also ask for a recent document showing your new name.';
       }
+      if (a.reason === 'divorce') dpText = 'You may not need one. HM Passport Office and many other organisations let you go back to a previous surname with your birth certificate and marriage certificate, without a final order. Banks and some others may ask for a final order or a deed poll, so until your final order arrives a deed poll is the simplest way to cover everyone. ' + dpText;
       if (a.reason === 'marriage') dpText = (a.name === 'meshed' ? 'A new combined surname' : 'A change to your first or middle name') + ' isn\'t covered by your marriage certificate, so you\'ll need a deed poll. ' + dpText;
       add(0, 'deedpoll', has(a.docs, 'deedpoll') ? 'Check your deed poll' : 'Make your deed poll', dpText + link('/guides/do-i-need-a-deed-poll/', 'Deed poll guide'), 'First');
     } else if (a.reason === 'marriage' && a.name === 'double') {
@@ -203,16 +210,18 @@
     add(0, 'inventory', 'Make a list of everywhere that has your name',
       'This checklist covers the main ones. To catch the rest, look through a few months of bank statements and search your email for "account", "policy" and "membership". Keep a note of what you send, where and when.', 'List');
 
-    /* Phase 1: passport */
+    /* Phase 1: passport. Going back to a previous surname, HM Passport Office
+       wants proof you already use the name, so it moves after the money steps. */
+    var passPhase = a.reason === 'divorce' && !dp ? 3 : 1;
     if (hasPass) {
       var pText;
       if (a.reason === 'divorce' && !dp) {
-        pText = 'Apply online (£102) or by post (£115.50). Going back to a previous surname, you\'ll need to send your birth certificate, your marriage certificate showing both names, a signed statement that you\'ve gone back to your previous name for all purposes, and a document showing you\'re using the name.';
+        pText = 'Do this once a few of the steps above are done. Going back to a previous surname, HM Passport Office wants a document showing you already use the name, such as a payslip, a bank letter or a council tax bill. Apply online (£102) or by post (£115.50) and send your birth certificate, your marriage certificate showing both names, a signed statement that you\'ve gone back to your previous name for all purposes, and that document.';
       } else {
         pText = 'Apply online (£102) or by post (£115.50) with ' + proof + ' and your current passport. Either way, your documents go by post and are sent back to you.';
       }
       if (a.stage === 'future') pText += ' If you\'re keeping your current passport for the honeymoon, apply when you\'re back.';
-      add(1, 'passport', 'Update your passport', pText + link('https://www.gov.uk/changing-passport-information', 'GOV.UK: passport name change'), 'Online + post');
+      add(passPhase, 'passport', 'Update your passport', pText + link('https://www.gov.uk/changing-passport-information', 'GOV.UK: passport name change'), 'Online + post');
     } else if (has(a.life, 'visa')) {
       add(1, 'own-passport', 'Update your passport with your own country',
         'If you have a non-UK passport, ask your country\'s embassy or consulate how to change your name on it. Your new passport then helps with UKVI and everything else.', 'Varies');
@@ -253,7 +262,7 @@
     /* Phase 3: money and work */
     var banks = {
       lloyds: ['Lloyds, Halifax or Bank of Scotland', 'Fill in their change of name form, signed in your old and new names, and take it to a branch or post it by recorded delivery with your original or certified ' + proofShort + '. One change covers all their brands, including MBNA.', 'Branch or post'],
-      hsbc: ['HSBC', 'Visit a branch with ' + proof + ' and photo ID in your previous name.', 'Branch'],
+      hsbc: ['HSBC', 'Visit a branch with photo ID in your previous name and ' + proof + '.', 'Branch'],
       natwest: ['NatWest or RBS', 'Use the change of name form in the app, then email a photo of ' + proof + '. Or phone or visit a branch. Takes 2 to 4 working days.', 'App'],
       barclays: ['Barclays', 'Visit a branch, or post their change of name form with ' + proof + '. Barclaycard is separate: send clear copies (not originals) by letter.', 'Branch or post'],
       nationwide: ['Nationwide', 'Visit a branch, or post their form with a certified copy of ' + proof + '. Don\'t post originals. Virgin Money accounts need a separate request.', 'Branch or post'],
@@ -304,6 +313,12 @@
     if (has(a.accts, 'subs')) add(5, 'subs', 'Gym, subscriptions and loyalty cards', 'Usually in your account settings. No documents needed.', 'Online');
     add(5, 'online', 'Email, social media and online shopping', 'Change your display names, email signature and delivery names when it suits you.', 'Self-service');
 
+    /* Divorce: the passport goes last in its phase, after the banks. */
+    if (passPhase === 3) {
+      var pi = items.filter(function (i) { return i.id === 'passport'; });
+      items = items.filter(function (i) { return i.id !== 'passport'; }).concat(pi);
+    }
+
     return items;
   }
 
@@ -335,10 +350,13 @@
     summary.innerHTML = 'You have <b>' + items.length + ' steps</b>' + (post ? ', and <b>' + post + '</b> of them need a letter, a form in the post or a branch visit' : '') + '. Work through them in this order. Tick each one when it\'s confirmed, not when you send it.';
 
     var html = '';
+    var shown = 0;
     PHASES.forEach(function (p, idx) {
       var group = items.filter(function (i) { return i.phase === idx; });
       if (!group.length) return;
-      html += '<section class="phase"><h3><span class="phase-n">' + ('0' + (idx + 1)).slice(-2) + '</span>' + p.title + '</h3><p class="phase-blurb">' + p.blurb + '</p><ul class="todo-list">';
+      var blurb = (a.reason === 'divorce' && !needsDeedPoll(a) && DIVORCE_BLURBS[idx]) || p.blurb;
+      shown += 1;
+      html += '<section class="phase"><h3><span class="phase-n">' + ('0' + shown).slice(-2) + '</span>' + p.title + '</h3><p class="phase-blurb">' + blurb + '</p><ul class="todo-list">';
       group.forEach(function (it) {
         var done = !!state.ticks[it.id];
         html += '<li class="todo-item' + (done ? ' done' : '') + '">' +
