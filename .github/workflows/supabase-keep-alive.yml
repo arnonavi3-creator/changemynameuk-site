@@ -1,0 +1,35 @@
+# Keeps the free Supabase project (customer accounts, /admin/) from pausing.
+# Free projects pause after about a week with no database activity, so this
+# runs a tiny read twice a week: one row id from the public organisations
+# catalogue, using the same publishable key the site already ships in
+# public/js/account-config.js (public by design; row level security applies).
+# If Supabase does not answer with 200, the run fails and GitHub emails you.
+# Run it by hand from the Actions tab with "Run workflow".
+name: Supabase keep-alive
+
+on:
+  schedule:
+    - cron: "17 7 * * 1,4" # Mondays and Thursdays, 07:17 UTC
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read one row from Supabase
+        env:
+          SUPABASE_URL: https://tgsoricyjpvtaqgewfip.supabase.co
+          SUPABASE_KEY: sb_publishable_v4jfXPCJhIcs4sCGroF2hg_s_kzZ9AK
+        run: |
+          code=$(curl -sS -o body.json -w "%{http_code}" --retry 3 --retry-delay 20 \
+            "$SUPABASE_URL/rest/v1/organisations?select=id&limit=1" \
+            -H "apikey: $SUPABASE_KEY")
+          echo "Supabase answered HTTP $code"
+          cat body.json; echo
+          if [ "$code" != "200" ]; then
+            echo "::error::Supabase did not answer 200. The project may be paused: restore it at https://supabase.com/dashboard"
+            exit 1
+          fi
