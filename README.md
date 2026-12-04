@@ -26,6 +26,7 @@ To pull the latest theme and components: `npm run subframe:sync` (asks for a Sub
 ## Pages
 
 - `/` home (lead generation for research calls), `/check/` free personalised name change checklist (questionnaire and ordered checklist, logic in `check/checklist.js`, runs in the browser; answers and ticks stay in the visitor's localStorage), `/call/` research call sign-up (£7 voucher), `/beta/` beta application for the done-for-you service (`/beta/thanks/` after submit)
+- `/deed-poll/checklist/` free deed poll checklist: same script as `/check/` (`data-mode="deedpoll"` on the form), its own questions (what's changing, deed poll made or signed) and deed poll steps first (name, witnesses, copies); the passport comes after HMRC, employer, council and bank because HM Passport Office wants proof the new name is in use. Saved on the device only (no account sign-in). Shared questions and results area are in `src/components/ChecklistLifeQuestions.astro` and `ChecklistResult.astro`
 - `/admin/` customer progress for Avi (noindex, admins only). Customer accounts with emailed sign-in links save the checklist to a Supabase database when someone signs in; switched off until `js/account-config.js` has keys. Setup and data model: `supabase/README.md`
 - `/guides/` and 10 guides under it
 - `/about/`, `/help/`, `privacy.html`, `thanks.html`

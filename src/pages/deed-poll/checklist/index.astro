@@ -1,0 +1,81 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ChecklistResult from '../../../components/ChecklistResult.astro';
+import ChecklistLifeQuestions from '../../../components/ChecklistLifeQuestions.astro';
+---
+<Base
+  title={"Deed Poll Checklist: What to Do After Your Deed Poll | Change My Name UK"}
+  description={"Free personalised checklist for changing your name by deed poll in the UK: making and signing it, witnesses, copies, and every place to update in the right order."}
+  navCurrent={"/deed-poll/"}
+  path={"/deed-poll/checklist/"}
+  ogTitle={"Your deed poll checklist"}
+>
+<main id="main" class="wrap narrow">
+  <div class="page-head" id="intro">
+    <p class="crumbs"><a href="/deed-poll/">Deed poll</a></p>
+    <h1>Your deed poll checklist</h1>
+    <p class="lede">Changing your name by deed poll? Answer a few questions, about three minutes, and get every step from settling your new name and signing it with witnesses to updating your passport, bank and everything else, in the order that works. It's free and you don't need to sign up. Your answers stay on your device unless you choose to send them to us.</p>
+  </div>
+
+  <form id="quiz" class="checker quiz" data-mode="deedpoll" novalidate>
+    <input type="radio" name="reason" value="deedpoll" checked hidden aria-hidden="true" tabindex="-1">
+    <div class="quiz-progress" aria-hidden="true"><span id="quiz-bar"></span></div>
+    <p class="quiz-count" id="quiz-count" aria-live="polite"></p>
+
+    <fieldset data-step="change">
+      <legend>What are you changing?</legend>
+      <label class="opt"><input type="radio" name="change" value="new-surname"> A new or blended surname</label>
+      <label class="opt"><input type="radio" name="change" value="first-middle"> My first or middle names</label>
+      <label class="opt"><input type="radio" name="change" value="surname-to-middle"> Moving my surname into my middle names</label>
+      <label class="opt"><input type="radio" name="change" value="other"> Something else <span class="hint">(you don't need to tell us what)</span></label>
+    </fieldset>
+
+    <fieldset data-step="dpstatus">
+      <legend>Where are you with your deed poll?</legend>
+      <label class="opt"><input type="radio" name="dpstatus" value="notyet"> I haven't made it yet</label>
+      <label class="opt"><input type="radio" name="dpstatus" value="drafted"> I've written it but not signed it</label>
+      <label class="opt"><input type="radio" name="dpstatus" value="signed"> It's signed and witnessed</label>
+    </fieldset>
+
+    <fieldset data-step="nation">
+      <legend>Where in the UK do you live?</legend>
+      <label class="opt"><input type="radio" name="nation" value="england"> England</label>
+      <label class="opt"><input type="radio" name="nation" value="wales"> Wales</label>
+      <label class="opt"><input type="radio" name="nation" value="scotland"> Scotland</label>
+      <label class="opt"><input type="radio" name="nation" value="ni"> Northern Ireland</label>
+    </fieldset>
+
+    <fieldset data-step="stage">
+      <legend>Have you started updating places with your new name?</legend>
+      <label class="opt"><input type="radio" name="stage" value="notstarted"> Not yet</label>
+      <label class="opt"><input type="radio" name="stage" value="started"> Yes, some places are done</label>
+      <label class="opt"><input type="radio" name="stage" value="nearly"> I'm nearly done, with a few places left</label>
+    </fieldset>
+
+    <fieldset data-step="trip">
+      <legend>Are you travelling abroad in the next 3 months?</legend>
+      <label class="opt"><input type="radio" name="trip" value="yes"> Yes</label>
+      <label class="opt"><input type="radio" name="trip" value="unsure"> Maybe</label>
+      <label class="opt"><input type="radio" name="trip" value="no"> No</label>
+    </fieldset>
+
+    <fieldset data-step="docs">
+      <legend>Which of these do you have?</legend>
+      <p class="hint">Tick all that apply. It's fine to tick none.</p>
+      <label class="opt"><input type="checkbox" name="docs" value="passport"> A UK passport</label>
+      <label class="opt"><input type="checkbox" name="docs" value="licence"> A UK driving licence</label>
+    </fieldset>
+
+    <ChecklistLifeQuestions />
+
+    <p id="quiz-error" class="error" tabindex="-1" hidden>Please choose an answer to carry on.</p>
+    <div class="quiz-nav">
+      <button type="button" class="ghost-btn" id="quiz-back">Back</button>
+      <button type="submit" id="quiz-next">Next</button>
+    </div>
+  </form>
+
+  <ChecklistResult title="Your deed poll checklist" />
+</main>
+<script is:inline src="/check/checklist.js"></script>
+</Base>

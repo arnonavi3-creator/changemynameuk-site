@@ -275,6 +275,8 @@ p.hint { margin: 0 0 8px; }
 .todo-item label { cursor: pointer; }
 .todo-item b { font-weight: 600; }
 .todo-item p { margin: 6px 0 0; color: var(--muted); font-size: 15px; line-height: 1.65; }
+.todo-item .proof-list { margin: 6px 0 0; padding-left: 20px; color: var(--muted); font-size: 15px; line-height: 1.65; }
+.todo-item .proof-list li { margin: 2px 0; }
 .todo-item.done { background: var(--bg); }
 .todo-item.done label b { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--wax); text-decoration-thickness: 1.5px; }
 .todo-item.done p { opacity: .75; }

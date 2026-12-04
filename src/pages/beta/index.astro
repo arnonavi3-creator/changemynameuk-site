@@ -104,6 +104,7 @@ import Base from '../../layouts/Base.astro';
   f.checklist_answers.value = data.answers || '';
   f.source.value = 'checklist';
   if (data.reason) f.reason.value = data.reason;
+  if (data.reason && !f.reason.value) f.reason.value = 'other'; /* e.g. from the deed poll checklist */
   if (data.nation) f.nation.value = data.nation;
   if (data.wedding) f.start_date.value = data.wedding;
   document.getElementById('beta-carried').hidden = false;
