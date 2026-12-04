@@ -148,7 +148,7 @@
   /* Going back to a previous surname, the passport comes after the money steps. */
   var DIVORCE_BLURBS = {
     2: 'Do these first. HMRC first, so your payroll and pension match.',
-    3: 'Banks accept your certificates. Once a payslip, bank letter or council tax bill shows your name, update your passport.'
+    3: 'Banks accept your certificates. Once one letter or document shows your name (see the proof list in step 1), update your passport.'
   };
 
   /* Changing your name by deed poll, HM Passport Office wants evidence that
@@ -157,6 +157,19 @@
     2: 'Do these first. HMRC first, so your payroll and pension match. They also give you the proof of your new name that the passport office asks for.',
     3: 'Most accept your signed deed poll. A few banks and providers only accept an enrolled one, so ask first. Once one letter or document shows your new name (see the proof list in step 1), update your passport.'
   };
+
+  /* Documents HM Passport Office accepts as proof you use a name (GOV.UK
+     passport pages, and HMPO guidance Annex A section 4.1). Shown to people
+     changing by deed poll and people going back to a previous surname. */
+  var PROOF_LIST = '<ul class="proof-list">' +
+    '<li>A payslip, or an official letter from your employer</li>' +
+    '<li>A letter from HMRC, for example confirming your new details</li>' +
+    '<li>A letter from your council, such as a council tax bill</li>' +
+    '<li>A letter from another government department, such as DWP about benefits or your pension</li>' +
+    '<li>Your updated driving licence</li>' +
+    '<li>A letter from your school, college or university, if you\'re studying</li>' +
+    '<li>A bank statement</li>' +
+    '</ul>';
 
   /* Build the list of items. Each item: phase, id, title, text, tag, urgent. */
   function buildItems(a) {
@@ -199,15 +212,7 @@
         'Most organisations want to see an original, not a photocopy, and post it back. Print 3 or 4 copies and sign each one with your witnesses at the same time: every signed copy is an original, so you can send to several places at once. Keep one safe at home.', 'Sign');
       add(0, 'dp-use', 'Start using your new name, and keep proof that you do',
         'Your deed poll shows you\'ve changed your name. HM Passport Office also wants to see that you\'re really using it, so with your passport application you send at least one document that shows your new name. From the day you sign, use your new name for everything, and keep each letter that arrives in it. You don\'t have to wait for your bank: any one of these usually works.</p>' +
-        '<ul class="proof-list">' +
-        '<li>A payslip, or an official letter from your employer</li>' +
-        '<li>A letter from HMRC, for example confirming your new details</li>' +
-        '<li>A letter from your council, such as a council tax bill</li>' +
-        '<li>A letter from another government department, such as DWP about benefits or your pension</li>' +
-        '<li>Your updated driving licence</li>' +
-        '<li>A letter from your school, college or university, if you\'re studying</li>' +
-        '<li>A bank statement</li>' +
-        '</ul><p>' +
+        PROOF_LIST + '<p>' +
         'The steps below are in the order that gets you one of these soonest. If you\'re changing only a small part of your name, such as a spelling, the passport office may ask for two.' + link('https://www.gov.uk/changing-passport-information/names-dont-match-official-documents', 'GOV.UK: other name changes'), 'Important', true);
     }
 
@@ -259,6 +264,12 @@
       add(0, 'travel', 'Hold off on your passport until after your trip',
         'Travel on your current passport, with tickets in the same name. Send it off for a new one when you\'re back, as you won\'t have it while it\'s being processed.', 'Timing', true);
     }
+    if (a.reason === 'divorce' && !dp) {
+      add(0, 'divorce-use', 'Start using your name again, and keep proof that you do',
+        'Your certificates show your right to go back to your previous surname. HM Passport Office also wants to see that you\'re really using it, so with your passport application you send at least one document that shows the name. From now on, use it for everything, and keep each letter that arrives in it. You don\'t have to wait for your bank: any one of these usually works.</p>' +
+        PROOF_LIST + '<p>' +
+        'The steps below are in the order that gets you one of these soonest, so your passport comes near the end.' + link('https://www.gov.uk/changing-passport-information', 'GOV.UK: passport name change'), 'Important', true);
+    }
     add(0, 'inventory', 'Make a list of everywhere that has your name',
       'This checklist covers the main ones. To catch the rest, look through a few months of bank statements and search your email for "account", "policy" and "membership". Keep a note of what you send, where and when.', 'List');
 
@@ -271,7 +282,7 @@
         pText = 'Do this once a few of the steps above are done. Apply online (£102) or by post (£115.50). Send an original signed ' + (a.nation === 'scotland' ? 'deed of change of name or statutory declaration' : 'deed poll') + ', proof of any earlier name changes (such as your marriage certificate), and at least one document showing you\'re using your new name, such as a payslip, a letter from HMRC, your employer or your council, or your updated driving licence. Don\'t book travel in your new name until the new passport arrives, as its number will be different.';
         if (has(a.life, 'visa')) pText += ' A visa in your old passport may stop being valid, so check with whoever issued it first.';
       } else if (a.reason === 'divorce' && !dp) {
-        pText = 'Do this once a few of the steps above are done. Going back to a previous surname, HM Passport Office wants a document showing you already use the name, such as a payslip, a bank letter or a council tax bill. Apply online (£102) or by post (£115.50) and send your birth certificate, your marriage certificate showing both names, a signed statement that you\'ve gone back to your previous name for all purposes, and that document.';
+        pText = 'Do this once a few of the steps above are done. Going back to a previous surname, HM Passport Office wants a document showing you already use the name, such as a payslip, a letter from HMRC, your employer or your council, or your updated driving licence (see the proof list in step 1). Apply online (£102) or by post (£115.50) and send your birth certificate, your marriage certificate showing both names, a signed statement that you\'ve gone back to your previous name for all purposes, and that document.';
       } else {
         pText = 'Apply online (£102) or by post (£115.50) with ' + proof + ' and your current passport. Either way, your documents go by post and are sent back to you.';
       }
@@ -346,7 +357,7 @@
     if (has(a.accts, 'healthins')) add(4, 'healthins', 'Private health insurance', 'In your online account or by phone. They may ask for a copy of ' + proof + '.', 'Online or phone');
     if (has(a.accts, 'homeins')) add(4, 'homeins', 'Home and contents insurance', 'Online or by phone with your policy number. Pet and gadget cover too.', 'Online or phone');
     if (has(a.accts, 'lifeins')) add(4, 'lifeins', 'Life cover', 'Usually a signed letter and a certified copy of ' + proof + ', by post or secure upload.', 'Post');
-    add(a.reason === 'deedpoll' ? 3 : 4, 'council', 'Council tax', 'Use the online form on your council\'s website. Some councils ask for a copy of ' + proof + '.', 'Online');
+    add(passPhase === 3 ? 3 : 4, 'council', 'Council tax', 'Use the online form on your council\'s website. Some councils ask for a copy of ' + proof + '.', 'Online');
     if (has(a.life, 'rent')) add(4, 'landlord', 'Your landlord or letting agent', 'Email them a copy of ' + proof + '.', 'Email');
     if (has(a.accts, 'energy')) add(4, 'energy', 'Gas and electricity', 'Usually by chat, email or phone, not in the app. They may ask for a copy of ' + proof + '.', 'Chat or phone');
     if (has(a.accts, 'water')) add(4, 'water', 'Water', 'Online form or phone, with your account number.', 'Online or phone');
