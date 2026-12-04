@@ -9,13 +9,16 @@
    The MAIL_FROM domain must be verified in Resend. */
 
 const SITE = 'https://changemynameuk.com/check/';
+const DEED_POLL_SITE = 'https://changemynameuk.com/deed-poll/checklist/';
 
 export function buildListLink(raw) {
-  /* Only ever link to our own checklist. We keep the answers part (#a=...)
+  /* Only ever link to our own checklists. We keep the answers part (#a=...)
      from the submitted link and put our own address in front of it, so the
      form can't be used to send a link to another site. */
-  const m = String(raw || '').match(/#a=([A-Za-z0-9%]{1,6000})$/);
-  return m ? SITE + '#a=' + m[1] : SITE;
+  const s = String(raw || '');
+  const base = /\/deed-poll\/checklist\/#a=/.test(s) ? DEED_POLL_SITE : SITE;
+  const m = s.match(/#a=([A-Za-z0-9%]{1,6000})$/);
+  return m ? base + '#a=' + m[1] : base;
 }
 
 export function buildEmail(data) {

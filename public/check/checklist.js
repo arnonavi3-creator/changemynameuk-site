@@ -6,8 +6,12 @@
 (function () {
   'use strict';
 
-  var STORE = 'cmn-checklist-v1';
   var quiz = document.getElementById('quiz');
+  /* /deed-poll/checklist/ uses this same script with data-mode="deedpoll" on
+     the form: its own questions, its own saved list, and reason "deedpoll". */
+  var DEEDPOLL = quiz.getAttribute('data-mode') === 'deedpoll';
+  var STORE = DEEDPOLL ? 'cmn-deedpoll-checklist-v1' : 'cmn-checklist-v1';
+  var TITLE = document.getElementById('result-title').textContent;
   var result = document.getElementById('result');
   var intro = document.getElementById('intro');
   var steps = Array.prototype.slice.call(quiz.querySelectorAll('fieldset[data-step]'));
@@ -37,12 +41,13 @@
     var reason = radio('reason');
     return {
       reason: reason, name: reason === 'marriage' ? radio('name') : '', order: reason === 'divorce' ? radio('order') : '', nation: radio('nation'),
-      stage: radio('stage'), wedding: quiz.wedding.value, trip: radio('trip'),
+      change: reason === 'deedpoll' ? radio('change') : '', dpstatus: reason === 'deedpoll' ? radio('dpstatus') : '',
+      stage: radio('stage'), wedding: quiz.wedding ? quiz.wedding.value : '', trip: radio('trip'),
       docs: checks('docs'), life: checks('life'), accts: checks('accts')
     };
   }
   function fillForm(a) {
-    ['reason', 'name', 'order', 'nation', 'stage', 'trip'].forEach(function (n) {
+    ['reason', 'name', 'order', 'change', 'dpstatus', 'nation', 'stage', 'trip'].forEach(function (n) {
       var el = a[n] && quiz.querySelector('input[name="' + n + '"][value="' + a[n] + '"]');
       if (el) el.checked = true;
     });
@@ -52,11 +57,11 @@
         if (el) el.checked = true;
       });
     });
-    if (a.wedding) quiz.wedding.value = a.wedding;
+    if (a.wedding && quiz.wedding) quiz.wedding.value = a.wedding;
   }
 
   function needsDeedPoll(a) {
-    if (a.reason === 'other') return true;
+    if (a.reason === 'other' || a.reason === 'deedpoll') return true;
     if (a.reason === 'marriage') return a.name === 'meshed' || a.name === 'first';
     if (a.reason === 'divorce') return a.order === 'no';
     return false;
@@ -77,7 +82,8 @@
       el.hidden = !show;
       if (!show) el.querySelectorAll('input').forEach(function (i) { i.checked = false; });
     });
-    document.getElementById('date-row').hidden = radio('stage') !== 'future';
+    var dateRow = document.getElementById('date-row');
+    if (dateRow) dateRow.hidden = radio('stage') !== 'future';
   }
   function activeSteps() {
     var a = readAnswers();
@@ -145,6 +151,13 @@
     3: 'Banks accept your certificates. Once a payslip, bank letter or council tax bill shows your name, update your passport.'
   };
 
+  /* Changing your name by deed poll, HM Passport Office wants evidence that
+     you already use the new name, so the passport also comes after the money steps. */
+  var DEEDPOLL_BLURBS = {
+    2: 'Do these first. HMRC first, so your payroll and pension match. They also give you the proof of your new name that the passport office asks for.',
+    3: 'Most accept your signed deed poll. A few banks and providers only accept an enrolled one, so ask first. Once a payslip, bank letter or council tax bill shows your new name, update your passport.'
+  };
+
   /* Build the list of items. Each item: phase, id, title, text, tag, urgent. */
   function buildItems(a) {
     var items = [];
@@ -161,12 +174,41 @@
       items.push({ phase: phase, id: id, title: title, text: text, tag: tag || '', urgent: !!urgent });
     }
 
+    /* The deed poll checklist's own first steps: the document itself. */
+    function addDeedPollSteps() {
+      var signed = a.dpstatus === 'signed';
+      var scot = a.nation === 'scotland';
+      if (!signed) {
+        var nameText = 'Write out your full new name exactly as you\'ll use it: every first and middle name, in order, and your surname. This is the spelling every organisation will copy, so check it now. A new name needs at least one first name and a surname, can use letters, hyphens and apostrophes but not numbers or symbols, and mustn\'t be offensive or suggest a title you don\'t hold. A deed poll can\'t change a title (such as Mr or Dr) or just the capital letters in your name.';
+        if (a.change === 'surname-to-middle') nameText += ' Moving your surname into your middle names is fine: write it where it will go, for example Jane Smith Taylor.';
+        add(0, 'dp-name', 'Settle your new name, letter by letter', nameText, 'Decide');
+      }
+      if (signed) {
+        add(0, 'deedpoll', 'Check your deed poll',
+          'Check every name is spelt the way you\'ll use it, and that it\'s signed by you in your old and new names and by ' + (scot ? 'your witness' : 'two witnesses aged 18 or over, with their names, addresses and occupations') + '. Some organisations won\'t accept a witness who is a close relative or lives with you, or a handwritten deed poll.' + link('/guides/do-i-need-a-deed-poll/', 'Deed poll guide'), 'Check');
+      } else if (scot) {
+        add(0, 'deedpoll', 'Make your deed of change of name',
+          'Scotland doesn\'t use deed polls in the same way. You can use a deed of change of name, signed in front of one witness, or a statutory declaration, made in front of a solicitor, notary or justice of the peace. If you were born or adopted in Scotland you can also record the change with' + link('https://www.nrscotland.gov.uk/', 'National Records of Scotland') + ', which gives you an updated birth certificate.', 'First');
+      } else {
+        add(0, 'deedpoll', 'Make your deed poll',
+          'You can' + link('https://www.gov.uk/change-name-deed-poll', 'write one yourself for free') + ' using the wording on GOV.UK, or' + link('/deed-poll/', 'register interest in ours') + '. It needs three declarations: that you give up your old name, that you\'ll use your new name at all times, and that everyone should call you by it. Print it clearly rather than writing it by hand, as handwritten ones are more likely to be questioned. You don\'t have to enrol it with the court' + (a.nation === 'ni' ? ' (in Northern Ireland, the Royal Courts of Justice)' : '') + ', but a few banks and providers only accept an enrolled one, so ask your bank first if you\'re unsure.', 'First');
+        add(0, 'dp-witnesses', 'Sign it with two witnesses',
+          'Sign in your old name and your new name, in front of two adults aged 18 or over who know you. Choose people who aren\'t relatives, your partner or someone you live with, as some organisations refuse those. Each witness watches you sign, then signs and adds their full name, address and occupation.', 'Sign');
+      }
+      add(0, 'dp-copies', 'Make several signed originals',
+        'Most organisations want to see an original, not a photocopy, and post it back. Print 3 or 4 copies and sign each one with your witnesses at the same time: every signed copy is an original, so you can send to several places at once. Keep one safe at home.', 'Sign');
+      add(0, 'dp-use', 'Start using your new name everywhere',
+        'From the day you sign, use your new name for everything. HM Passport Office asks for evidence that you\'re already using it, such as a payslip or a letter from your council, so this list does HMRC, your employer, your council and your bank before your passport.', 'Important', true);
+    }
+
     /* Phase 0: before you start */
     if (a.reason === 'divorce' && a.order === 'unsure') {
       add(0, 'order-check', 'Check whether you have your final order',
         'If you have your final order (called a decree absolute before April 2022), you can usually use it with your marriage certificate instead of a deed poll. If not, you can still change your name now with a deed poll.', 'Check');
     }
-    if (dp) {
+    if (a.reason === 'deedpoll') {
+      addDeedPollSteps();
+    } else if (dp) {
       var dpText;
       if (has(a.docs, 'deedpoll')) {
         dpText = 'You already have one. Check it\'s signed by you and two witnesses aged 18 or over, and keep a few copies. Some organisations won\'t accept a witness who is a close relative or lives with you. Some organisations, including DVLA, also ask for a recent document that shows your new name, such as a bank letter or payslip.';
@@ -212,10 +254,13 @@
 
     /* Phase 1: passport. Going back to a previous surname, HM Passport Office
        wants proof you already use the name, so it moves after the money steps. */
-    var passPhase = a.reason === 'divorce' && !dp ? 3 : 1;
+    var passPhase = (a.reason === 'divorce' && !dp) || a.reason === 'deedpoll' ? 3 : 1;
     if (hasPass) {
       var pText;
-      if (a.reason === 'divorce' && !dp) {
+      if (a.reason === 'deedpoll') {
+        pText = 'Do this once a few of the steps above are done. Apply online (£102) or by post (£115.50). Send an original signed ' + (a.nation === 'scotland' ? 'deed of change of name or statutory declaration' : 'deed poll') + ', proof of any earlier name changes (such as your marriage certificate), and evidence that you\'re using your new name, such as a payslip or a letter from your council. Don\'t book travel in your new name until the new passport arrives, as its number will be different.';
+        if (has(a.life, 'visa')) pText += ' A visa in your old passport may stop being valid, so check with whoever issued it first.';
+      } else if (a.reason === 'divorce' && !dp) {
         pText = 'Do this once a few of the steps above are done. Going back to a previous surname, HM Passport Office wants a document showing you already use the name, such as a payslip, a bank letter or a council tax bill. Apply online (£102) or by post (£115.50) and send your birth certificate, your marriage certificate showing both names, a signed statement that you\'ve gone back to your previous name for all purposes, and that document.';
       } else {
         pText = 'Apply online (£102) or by post (£115.50) with ' + proof + ' and your current passport. Either way, your documents go by post and are sent back to you.';
@@ -291,7 +336,7 @@
     if (has(a.accts, 'healthins')) add(4, 'healthins', 'Private health insurance', 'In your online account or by phone. They may ask for a copy of ' + proof + '.', 'Online or phone');
     if (has(a.accts, 'homeins')) add(4, 'homeins', 'Home and contents insurance', 'Online or by phone with your policy number. Pet and gadget cover too.', 'Online or phone');
     if (has(a.accts, 'lifeins')) add(4, 'lifeins', 'Life cover', 'Usually a signed letter and a certified copy of ' + proof + ', by post or secure upload.', 'Post');
-    add(4, 'council', 'Council tax', 'Use the online form on your council\'s website. Some councils ask for a copy of ' + proof + '.', 'Online');
+    add(a.reason === 'deedpoll' ? 3 : 4, 'council', 'Council tax', 'Use the online form on your council\'s website. Some councils ask for a copy of ' + proof + '.', 'Online');
     if (has(a.life, 'rent')) add(4, 'landlord', 'Your landlord or letting agent', 'Email them a copy of ' + proof + '.', 'Email');
     if (has(a.accts, 'energy')) add(4, 'energy', 'Gas and electricity', 'Usually by chat, email or phone, not in the app. They may ask for a copy of ' + proof + '.', 'Chat or phone');
     if (has(a.accts, 'water')) add(4, 'water', 'Water', 'Online form or phone, with your account number.', 'Online or phone');
@@ -343,7 +388,7 @@
     document.querySelector('.result-meter').hidden = false;
     emailForm.hidden = emailSent();
     document.getElementById('email-list-done').hidden = !emailSent();
-    document.getElementById('result-title').textContent = 'Your checklist';
+    document.getElementById('result-title').textContent = TITLE;
 
     var items = buildItems(a);
     var post = items.filter(function (i) { return /Post|Branch/.test(i.tag); }).length;
@@ -354,7 +399,7 @@
     PHASES.forEach(function (p, idx) {
       var group = items.filter(function (i) { return i.phase === idx; });
       if (!group.length) return;
-      var blurb = (a.reason === 'divorce' && !needsDeedPoll(a) && DIVORCE_BLURBS[idx]) || p.blurb;
+      var blurb = (a.reason === 'deedpoll' && DEEDPOLL_BLURBS[idx]) || (a.reason === 'divorce' && !needsDeedPoll(a) && DIVORCE_BLURBS[idx]) || p.blurb;
       shown += 1;
       html += '<section class="phase"><h3><span class="phase-n">' + ('0' + shown).slice(-2) + '</span>' + p.title + '</h3><p class="phase-blurb">' + blurb + '</p><ul class="todo-list">';
       group.forEach(function (it) {
@@ -395,6 +440,8 @@
     var parts = ['reason: ' + a.reason];
     if (a.name) parts.push('name: ' + a.name);
     if (a.order) parts.push('final order: ' + a.order);
+    if (a.change) parts.push('changing: ' + a.change);
+    if (a.dpstatus) parts.push('deed poll: ' + a.dpstatus);
     parts.push('nation: ' + a.nation, 'stage: ' + a.stage, 'trip: ' + a.trip);
     if (a.docs.length) parts.push('has: ' + a.docs.join(' '));
     if (a.life.length) parts.push('life: ' + a.life.join(' '));
@@ -530,6 +577,11 @@
   var fromLink = null;
   var m = location.hash.match(/^#a=(.+)$/);
   if (m) { try { fromLink = JSON.parse(atob(decodeURIComponent(m[1]))); } catch (e) { fromLink = null; } }
+  if (fromLink && fromLink.reason && (fromLink.reason === 'deedpoll') !== DEEDPOLL) {
+    /* A link to the other checklist: open it there. */
+    location.replace((DEEDPOLL ? '/check/' : '/deed-poll/checklist/') + location.hash);
+    return;
+  }
   if (fromLink && fromLink.reason) {
     state.answers = fromLink; save();
     history.replaceState(null, '', location.pathname);
