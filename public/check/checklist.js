@@ -155,7 +155,7 @@
      you already use the new name, so the passport also comes after the money steps. */
   var DEEDPOLL_BLURBS = {
     2: 'Do these first. HMRC first, so your payroll and pension match. They also give you the proof of your new name that the passport office asks for.',
-    3: 'Most accept your signed deed poll. A few banks and providers only accept an enrolled one, so ask first. Once a payslip, bank letter or council tax bill shows your new name, update your passport.'
+    3: 'Most accept your signed deed poll. A few banks and providers only accept an enrolled one, so ask first. Once one letter or document shows your new name (see the proof list in step 1), update your passport.'
   };
 
   /* Build the list of items. Each item: phase, id, title, text, tag, urgent. */
@@ -197,8 +197,18 @@
       }
       add(0, 'dp-copies', 'Make several signed originals',
         'Most organisations want to see an original, not a photocopy, and post it back. Print 3 or 4 copies and sign each one with your witnesses at the same time: every signed copy is an original, so you can send to several places at once. Keep one safe at home.', 'Sign');
-      add(0, 'dp-use', 'Start using your new name everywhere',
-        'From the day you sign, use your new name for everything. HM Passport Office asks for evidence that you\'re already using it, such as a payslip or a letter from your council, so this list does HMRC, your employer, your council and your bank before your passport.', 'Important', true);
+      add(0, 'dp-use', 'Start using your new name, and keep proof that you do',
+        'Your deed poll shows you\'ve changed your name. HM Passport Office also wants to see that you\'re really using it, so with your passport application you send at least one document that shows your new name. From the day you sign, use your new name for everything, and keep each letter that arrives in it. You don\'t have to wait for your bank: any one of these usually works.</p>' +
+        '<ul class="proof-list">' +
+        '<li>A payslip, or an official letter from your employer</li>' +
+        '<li>A letter from HMRC, for example confirming your new details</li>' +
+        '<li>A letter from your council, such as a council tax bill</li>' +
+        '<li>A letter from another government department, such as DWP about benefits or your pension</li>' +
+        '<li>Your updated driving licence</li>' +
+        '<li>A letter from your school, college or university, if you\'re studying</li>' +
+        '<li>A bank statement</li>' +
+        '</ul><p>' +
+        'The steps below are in the order that gets you one of these soonest. If you\'re changing only a small part of your name, such as a spelling, the passport office may ask for two.' + link('https://www.gov.uk/changing-passport-information/names-dont-match-official-documents', 'GOV.UK: other name changes'), 'Important', true);
     }
 
     /* Phase 0: before you start */
@@ -258,7 +268,7 @@
     if (hasPass) {
       var pText;
       if (a.reason === 'deedpoll') {
-        pText = 'Do this once a few of the steps above are done. Apply online (£102) or by post (£115.50). Send an original signed ' + (a.nation === 'scotland' ? 'deed of change of name or statutory declaration' : 'deed poll') + ', proof of any earlier name changes (such as your marriage certificate), and evidence that you\'re using your new name, such as a payslip or a letter from your council. Don\'t book travel in your new name until the new passport arrives, as its number will be different.';
+        pText = 'Do this once a few of the steps above are done. Apply online (£102) or by post (£115.50). Send an original signed ' + (a.nation === 'scotland' ? 'deed of change of name or statutory declaration' : 'deed poll') + ', proof of any earlier name changes (such as your marriage certificate), and at least one document showing you\'re using your new name, such as a payslip, a letter from HMRC, your employer or your council, or your updated driving licence. Don\'t book travel in your new name until the new passport arrives, as its number will be different.';
         if (has(a.life, 'visa')) pText += ' A visa in your old passport may stop being valid, so check with whoever issued it first.';
       } else if (a.reason === 'divorce' && !dp) {
         pText = 'Do this once a few of the steps above are done. Going back to a previous surname, HM Passport Office wants a document showing you already use the name, such as a payslip, a bank letter or a council tax bill. Apply online (£102) or by post (£115.50) and send your birth certificate, your marriage certificate showing both names, a signed statement that you\'ve gone back to your previous name for all purposes, and that document.';
