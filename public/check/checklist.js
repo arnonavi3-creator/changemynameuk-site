@@ -184,9 +184,9 @@
     var ew = a.nation === 'england' || a.nation === 'wales';
     var proof;
     if (dp) proof = a.reason === 'marriage' ? 'your deed poll and marriage or civil partnership certificate' : 'your signed deed poll';
-    else if (a.reason === 'divorce') proof = 'your birth certificate, your marriage or civil partnership certificate and your final order';
+    else if (a.reason === 'divorce') proof = 'your marriage or civil partnership certificate and your final order';
     else proof = 'your marriage or civil partnership certificate';
-    var proofShort = dp ? 'deed poll' : (a.reason === 'divorce' ? 'birth certificate, marriage certificate and final order' : 'certificate');
+    var proofShort = dp ? 'deed poll' : (a.reason === 'divorce' ? 'marriage certificate and final order' : 'certificate');
     function add(phase, id, title, text, tag, urgent) {
       items.push({ phase: phase, id: id, title: title, text: text, tag: tag || '', urgent: !!urgent });
     }
@@ -237,7 +237,7 @@
         dpText = 'A deed poll is a statement that you\'ve changed your name, signed by you and two witnesses aged 18 or over (ideally not close relatives or people you live with). You can' + link('https://www.gov.uk/change-name-deed-poll', 'write one yourself for free') + ', or enrol it with the court if you want an official record' + (a.nation === 'ni' ? ' (in Northern Ireland, at the Royal Courts of Justice)' : '') + '. Make a few signed copies.';
         dpText += ' Some organisations, including DVLA, also ask for a recent document showing your new name.';
       }
-      if (a.reason === 'divorce') dpText = 'You may not need one. HM Passport Office and many other organisations let you go back to a previous surname with your birth certificate and marriage certificate, without a final order. Banks and some others may ask for a final order or a deed poll, so until your final order arrives a deed poll is the simplest way to cover everyone. ' + dpText;
+      if (a.reason === 'divorce') dpText = 'You may not need one. HM Passport Office lets you go back to a previous surname without a final order, using your birth certificate and marriage certificate. Banks and most others ask for a final order or a deed poll, so until your final order arrives a deed poll is the simplest way to cover everyone. ' + dpText;
       if (a.reason === 'marriage') dpText = (a.name === 'meshed' ? 'A new combined surname' : 'A change to your first or middle name') + ' isn\'t covered by your marriage certificate, so you\'ll need a deed poll. ' + dpText;
       add(0, 'deedpoll', has(a.docs, 'deedpoll') ? 'Check your deed poll' : 'Make your deed poll', dpText + link('/guides/do-i-need-a-deed-poll/', 'Deed poll guide'), 'First');
     } else if (a.reason === 'marriage' && a.name === 'double') {
@@ -273,6 +273,10 @@
         'Your passport is the last thing to change. Before you apply, HM Passport Office wants to see at least one letter or document that already shows the name you\'re going back to. So from today, use that name everywhere, and keep the first letters that arrive in it. Any one of these will do:</p>' +
         PROOF_LIST + '<p>' +
         'The steps below are in the order that gets you one of these quickly.' + link('https://www.gov.uk/changing-passport-information', 'GOV.UK: passport name change'), 'Important', true);
+    }
+    if (a.reason === 'divorce' && !dp && hasPass) {
+      add(0, 'birth-cert', 'Find your birth certificate',
+        'You only need it for your passport: HM Passport Office asks for it when you go back to a previous surname. Almost everywhere else, your marriage certificate and final order are enough, and we say below where it\'s also asked for. If you can\'t find it, order a copy now, as it can take a few weeks' + (a.nation === 'scotland' ? ' from' + link('https://www.nrscotland.gov.uk/', 'National Records of Scotland') : a.nation === 'ni' ? ' from' + link('https://www.nidirect.gov.uk/services/order-birth-certificate-online', 'GRO Northern Ireland') : ' from' + link('https://www.gov.uk/order-copy-birth-death-marriage-certificate', 'the General Register Office')) + '. If you\'re going back to a surname from an earlier marriage, you\'ll need that marriage certificate too.', 'Check');
     }
     add(0, 'inventory', 'Make a list of everywhere that has your name',
       'This checklist covers the main ones. To catch the rest, look through a few months of bank statements and search your email for "account", "policy" and "membership". Keep a note of what you send, where and when.', 'List');
@@ -333,7 +337,7 @@
     var banks = {
       lloyds: ['Lloyds, Halifax or Bank of Scotland', 'Fill in their change of name form, signed in your old and new names, and take it to a branch or post it by recorded delivery with your original or certified ' + proofShort + '. One change covers all their brands, including MBNA.', 'Branch or post'],
       hsbc: ['HSBC', 'Visit a branch with photo ID in your previous name and ' + proof + '.', 'Branch'],
-      natwest: ['NatWest or RBS', 'Use the change of name form in the app, then email a photo of ' + proof + '. Or phone or visit a branch. Takes 2 to 4 working days.', 'App'],
+      natwest: ['NatWest or RBS', 'Use the change of name form in the app, then email a photo of ' + proof + (a.reason === 'divorce' && !dp ? '. Going back to a previous name, they also ask for your birth certificate' : '') + '. Or phone or visit a branch. Takes 2 to 4 working days.', 'App'],
       barclays: ['Barclays', 'Visit a branch, or post their change of name form with ' + proof + '. Barclaycard is separate: send clear copies (not originals) by letter.', 'Branch or post'],
       nationwide: ['Nationwide', 'Visit a branch, or post their form with a certified copy of ' + proof + '. Don\'t post originals. Virgin Money accounts need a separate request.', 'Branch or post'],
       santander: ['Santander', 'Check their website for how they want to be told. Most high street banks want to see ' + proof + ' in a branch or by post.', 'Varies'],
@@ -376,7 +380,7 @@
       else if (a.nation === 'scotland') add(5, 'land', 'Registers of Scotland', 'Ask Registers of Scotland how to update your name on your property\'s title. It\'s optional but makes selling easier.', 'Varies');
       else add(5, 'land', 'Land and Property Services', 'Ask Land and Property Services how to update your name on your property\'s title. It\'s optional but makes selling easier.', 'Varies');
     }
-    if (has(a.life, 'regulated')) add(5, 'regulator', 'Your professional register', 'Bodies like the NMC, GMC, HCPC, SRA or Teaching Regulation Agency usually take an upload of a certified copy of ' + proof + ' in your online account.', 'Online');
+    if (has(a.life, 'regulated')) add(5, 'regulator', 'Your professional register', 'Bodies like the NMC, GMC, HCPC, SRA or Teaching Regulation Agency usually take an upload of a certified copy of ' + proof + ' in your online account.' + (a.reason === 'divorce' && !dp ? ' The Teaching Regulation Agency also asks for your birth certificate.' : ''), 'Online');
     if (has(a.life, 'selfemp')) add(5, 'selfemp', 'Clients and invoices', 'Update your invoices, email signature and the bank details your clients hold.', 'Self-service');
     if (has(a.life, 'will')) add(5, 'will', 'Your will and lasting power of attorney', (a.reason === 'marriage' && a.nation !== 'scotland' ? 'In England, Wales and Northern Ireland, getting married usually cancels an earlier will, so you may need a new one anyway. ' : '') + 'Speak to a solicitor about updating them.', 'Solicitor');
     if (has(a.accts, 'airline')) add(5, 'airline', 'Airline and rail accounts', 'Update frequent flyer accounts once your new passport arrives. Railcards may need reissuing.', 'Online');
