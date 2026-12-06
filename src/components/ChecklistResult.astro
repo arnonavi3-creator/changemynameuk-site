@@ -33,7 +33,7 @@ const { title = 'Your checklist' } = Astro.props;
           <input id="el-email" type="email" name="email" autocomplete="email" required placeholder="you@example.com">
           <button type="submit">Email my list</button>
         </div>
-        <label class="consent"><input type="checkbox" name="reminders" value="yes"> Also send me a few reminders, timed around my wedding date if I gave one, about the steps that are left.</label>
+        <label class="consent"><input type="checkbox" name="reminders" value="yes"> <span id="reminders-text">Also send me a few reminders about the steps that are left.</span></label>
         <label class="consent"><input type="checkbox" name="offers" value="yes"> Tell me about offers and our beta service.</label>
         <p class="fine">We'll email you a link to your list. Each box is optional and you can unsubscribe at any time. See our <a href="/privacy.html">privacy notice</a>.</p>
       </form>

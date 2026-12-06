@@ -74,7 +74,8 @@ import ChecklistLifeQuestions from '../../components/ChecklistLifeQuestions.astr
       <p class="hint">Tick all that apply. It's fine to tick none.</p>
       <label class="opt"><input type="checkbox" name="docs" value="passport"> A UK passport</label>
       <label class="opt"><input type="checkbox" name="docs" value="licence"> A UK driving licence</label>
-      <label class="opt" data-if="reason=marriage|divorce"><input type="checkbox" name="docs" value="copies"> More than one official copy of my <span data-if="reason=marriage">marriage or civil partnership certificate</span><span data-if="reason=divorce">certificate and final order</span></label>
+      <label class="opt" data-if="reason=marriage"><input type="checkbox" name="docs" value="copies"> More than one official copy of my marriage or civil partnership certificate</label>
+      <label class="opt" data-if="reason=divorce"><input type="checkbox" name="docs" value="copies"> More than one official copy of my marriage or civil partnership certificate, and of my final order if I have it</label>
       <label class="opt" data-if="reason=marriage"><input type="checkbox" name="docs" value="abroad"> A certificate from a marriage outside the UK</label>
       <label class="opt" data-if="needdp"><input type="checkbox" name="docs" value="deedpoll"> A signed deed poll already</label>
     </fieldset>

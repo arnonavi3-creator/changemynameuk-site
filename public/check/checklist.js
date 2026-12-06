@@ -127,7 +127,11 @@
     var s = activeSteps()[current];
     var first = s.querySelector('input:checked') || s.querySelector('input');
     if (first) first.focus({ preventScroll: true });
-    quiz.scrollIntoView({ block: 'start' });
+    /* Keep the page where it is while the question is in view. Only when the
+       visitor has scrolled past the top of the question (for example on a long
+       list of ticks) go back to the top of the page, rather than jumping down
+       past the heading under the sticky header. */
+    if (quiz.getBoundingClientRect().top < 0) window.scrollTo(0, 0);
   }
 
   /* ---------- helpers for the checklist ---------- */
@@ -244,7 +248,7 @@
       var copyText = a.reason === 'marriage'
         ? 'Order 2 or 3 extra official copies of your certificate, so you can post to several places at once and never risk your only one. ' + (a.nation === 'scotland' ? 'Order them from National Records of Scotland or your local registrar.' : a.nation === 'ni' ? 'Order them from the General Register Office for Northern Ireland.' : 'Order them from the register office where you married, or' + link('https://www.gov.uk/order-copy-birth-death-marriage-certificate', 'from the General Register Office') + ' (£12.50 each).') + ' Photocopies aren\'t accepted by DVLA or the passport office.'
         : 'Ask the court for an extra copy of your final order, and order an extra copy of your marriage certificate' + link('https://www.gov.uk/order-copy-birth-death-marriage-certificate', 'from the General Register Office') + ', so you can post to several places at once.';
-      add(0, 'copies', 'Order extra copies of your certificate', copyText, 'Online');
+      add(0, 'copies', a.reason === 'divorce' ? 'Order extra copies of your marriage certificate and final order' : 'Order extra copies of your certificate', copyText, 'Online');
     }
     if (has(a.docs, 'abroad')) {
       add(0, 'abroad', 'Check your certificate from abroad',
@@ -265,10 +269,10 @@
         'Travel on your current passport, with tickets in the same name. Send it off for a new one when you\'re back, as you won\'t have it while it\'s being processed.', 'Timing', true);
     }
     if (a.reason === 'divorce' && !dp) {
-      add(0, 'divorce-use', 'Start using your name again, and keep proof that you do',
-        'Your certificates show your right to go back to your previous surname. HM Passport Office also wants to see that you\'re really using it, so with your passport application you send at least one document that shows the name. From now on, use it for everything, and keep each letter that arrives in it. You don\'t have to wait for your bank: any one of these usually works.</p>' +
+      add(0, 'divorce-use', 'Start using the name you\'re going back to',
+        'Your passport is the last thing to change. Before you apply, HM Passport Office wants to see at least one letter or document that already shows the name you\'re going back to. So from today, use that name everywhere, and keep the first letters that arrive in it. Any one of these will do:</p>' +
         PROOF_LIST + '<p>' +
-        'The steps below are in the order that gets you one of these soonest, so your passport comes near the end.' + link('https://www.gov.uk/changing-passport-information', 'GOV.UK: passport name change'), 'Important', true);
+        'The steps below are in the order that gets you one of these quickly.' + link('https://www.gov.uk/changing-passport-information', 'GOV.UK: passport name change'), 'Important', true);
     }
     add(0, 'inventory', 'Make a list of everywhere that has your name',
       'This checklist covers the main ones. To catch the rest, look through a few months of bank statements and search your email for "account", "policy" and "membership". Keep a note of what you send, where and when.', 'List');
@@ -410,6 +414,10 @@
     emailForm.hidden = emailSent();
     document.getElementById('email-list-done').hidden = !emailSent();
     document.getElementById('result-title').textContent = TITLE;
+    var remText = document.getElementById('reminders-text');
+    if (remText) remText.textContent = a.reason === 'marriage' && a.wedding
+      ? 'Also send me a few reminders, timed around my wedding date, about the steps that are left.'
+      : 'Also send me a few reminders about the steps that are left.';
 
     var items = buildItems(a);
     var post = items.filter(function (i) { return /Post|Branch/.test(i.tag); }).length;
