@@ -3,13 +3,13 @@
 interface Props { current?: string }
 const { current } = Astro.props;
 const left = [
-  { href: '/guides/', label: 'Guides' },
-  { href: '/#how', label: 'How it works' },
   { href: '/guides/change-your-name-after-marriage/', label: 'Engaged / Wedding' },
-];
-const right = [
   { href: '/going-back-to-your-name/', label: 'Divorce / Revert' },
   { href: '/deed-poll/', label: 'Deed poll' },
+];
+const right = [
+  { href: '/#how', label: 'How it works' },
+  { href: '/guides/', label: 'Guides' },
   { href: '/about/', label: 'About' },
   { href: '/help/', label: 'Help' },
 ];
