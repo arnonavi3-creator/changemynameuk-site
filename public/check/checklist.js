@@ -40,14 +40,14 @@
   function readAnswers() {
     var reason = radio('reason');
     return {
-      reason: reason, name: reason === 'marriage' ? radio('name') : '', order: reason === 'divorce' ? radio('order') : '', nation: radio('nation'),
+      reason: reason, name: reason === 'marriage' ? radio('name') : '', order: reason === 'divorce' ? radio('order') : '', prev: reason === 'divorce' ? radio('prev') : '', nation: radio('nation'),
       change: reason === 'deedpoll' ? radio('change') : '', dpstatus: reason === 'deedpoll' ? radio('dpstatus') : '',
       stage: radio('stage'), wedding: quiz.wedding ? quiz.wedding.value : '', trip: radio('trip'),
       docs: checks('docs'), life: checks('life'), accts: checks('accts')
     };
   }
   function fillForm(a) {
-    ['reason', 'name', 'order', 'change', 'dpstatus', 'nation', 'stage', 'trip'].forEach(function (n) {
+    ['reason', 'name', 'prev', 'order', 'change', 'dpstatus', 'nation', 'stage', 'trip'].forEach(function (n) {
       var el = a[n] && quiz.querySelector('input[name="' + n + '"][value="' + a[n] + '"]');
       if (el) el.checked = true;
     });
@@ -275,8 +275,13 @@
         'The steps below are in the order that gets you one of these quickly.' + link('https://www.gov.uk/changing-passport-information', 'GOV.UK: passport name change'), 'Important', true);
     }
     if (a.reason === 'divorce' && !dp && hasPass) {
-      add(0, 'birth-cert', 'Find your birth certificate',
-        'You only need it for your passport: HM Passport Office asks for it when you go back to a previous surname. Almost everywhere else, your marriage certificate and final order are enough, and we say below where it\'s also asked for. If you can\'t find it, order a copy now, as it can take a few weeks' + (a.nation === 'scotland' ? ' from' + link('https://www.nrscotland.gov.uk/', 'National Records of Scotland') : a.nation === 'ni' ? ' from' + link('https://www.nidirect.gov.uk/services/order-birth-certificate-online', 'GRO Northern Ireland') : ' from' + link('https://www.gov.uk/order-copy-birth-death-marriage-certificate', 'the General Register Office')) + '. If you\'re going back to a surname from an earlier marriage, you\'ll need that marriage certificate too.', 'Check');
+      var earlier = a.prev === 'earlier';
+      var orderFrom = a.nation === 'scotland' ? ' from' + link('https://www.nrscotland.gov.uk/', 'National Records of Scotland') : a.nation === 'ni' ? ' from' + link('https://www.nidirect.gov.uk/services/order-birth-certificate-online', 'GRO Northern Ireland') : ' from' + link('https://www.gov.uk/order-copy-birth-death-marriage-certificate', 'the General Register Office');
+      add(0, 'birth-cert', earlier ? 'Find your birth certificate and your earlier marriage certificate' : 'Find your birth certificate',
+        (earlier
+          ? 'You need these for your passport. Going back to a surname from an earlier marriage, HM Passport Office wants to see how each name links to the next: your birth certificate, the certificate from your earlier marriage or civil partnership (which shows the name you\'re going back to), and your most recent marriage certificate. Almost everywhere else, your most recent marriage certificate and final order are enough, because that certificate shows the surname you used before. We say below where a birth certificate is also asked for. If you can\'t find one, order a copy now, as it can take a few weeks'
+          : 'You need it for your passport: HM Passport Office asks for it when you go back to a previous surname. Almost everywhere else, your marriage certificate and final order are enough, and we say below where it\'s also asked for. If you can\'t find it, order a copy now, as it can take a few weeks') +
+        orderFrom + '.', 'Check');
     }
     add(0, 'inventory', 'Make a list of everywhere that has your name',
       'This checklist covers the main ones. To catch the rest, look through a few months of bank statements and search your email for "account", "policy" and "membership". Keep a note of what you send, where and when.', 'List');
@@ -290,7 +295,7 @@
         pText = 'Do this once a few of the steps above are done. Apply online (£102) or by post (£115.50). Send an original signed ' + (a.nation === 'scotland' ? 'deed of change of name or statutory declaration' : 'deed poll') + ', proof of any earlier name changes (such as your marriage certificate), and at least one document showing you\'re using your new name, such as a payslip, a letter from HMRC, your employer or your council, or your updated driving licence. Don\'t book travel in your new name until the new passport arrives, as its number will be different.';
         if (has(a.life, 'visa')) pText += ' A visa in your old passport may stop being valid, so check with whoever issued it first.';
       } else if (a.reason === 'divorce' && !dp) {
-        pText = 'Do this once a few of the steps above are done. Going back to a previous surname, HM Passport Office wants a document showing you already use the name, such as a payslip, a letter from HMRC, your employer or your council, or your updated driving licence (see the proof list in step 1). Apply online (£102) or by post (£115.50) and send your birth certificate, your marriage certificate showing both names, a signed statement that you\'ve gone back to your previous name for all purposes, and that document.';
+        pText = 'Do this once a few of the steps above are done. Going back to a previous surname, HM Passport Office wants a document showing you already use the name, such as a payslip, a letter from HMRC, your employer or your council, or your updated driving licence (see the proof list in step 1). Apply online (£102) or by post (£115.50) and send your birth certificate, ' + (a.prev === 'earlier' ? 'the certificate from your earlier marriage (it links your birth surname to the name you\'re going back to), your most recent marriage certificate showing both names,' : 'your marriage certificate showing both names,') + ' a signed statement that you\'ve gone back to your previous name for all purposes, and that document.';
       } else {
         pText = 'Apply online (£102) or by post (£115.50) with ' + proof + ' and your current passport. Either way, your documents go by post and are sent back to you.';
       }
@@ -472,6 +477,7 @@
   function describe(a) {
     var parts = ['reason: ' + a.reason];
     if (a.name) parts.push('name: ' + a.name);
+    if (a.prev) parts.push('going back to: ' + a.prev);
     if (a.order) parts.push('final order: ' + a.order);
     if (a.change) parts.push('changing: ' + a.change);
     if (a.dpstatus) parts.push('deed poll: ' + a.dpstatus);

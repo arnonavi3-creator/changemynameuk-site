@@ -35,6 +35,12 @@ import ChecklistLifeQuestions from '../../components/ChecklistLifeQuestions.astr
       <label class="opt"><input type="radio" name="name" value="keep"> I'm keeping my name</label>
     </fieldset>
 
+    <fieldset data-step="prev" data-if="reason=divorce">
+      <legend>Which surname are you going back to?</legend>
+      <label class="opt"><input type="radio" name="prev" value="birth"> The surname I was born with</label>
+      <label class="opt"><input type="radio" name="prev" value="earlier"> A surname from an earlier marriage or civil partnership</label>
+    </fieldset>
+
     <fieldset data-step="order" data-if="reason=divorce">
       <legend>Do you have your final order (decree absolute) or dissolution order?</legend>
       <label class="opt"><input type="radio" name="order" value="yes"> Yes</label>
