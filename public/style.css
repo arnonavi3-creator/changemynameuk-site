@@ -275,6 +275,8 @@ p.hint { margin: 0 0 8px; }
 .todo-item label { cursor: pointer; }
 .todo-item b { font-weight: 600; }
 .todo-item p { margin: 6px 0 0; color: var(--muted); font-size: 15px; line-height: 1.65; }
+.todo-item .proof-list { margin: 6px 0 0; padding-left: 20px; color: var(--muted); font-size: 15px; line-height: 1.65; }
+.todo-item .proof-list li { margin: 2px 0; }
 .todo-item.done { background: var(--bg); }
 .todo-item.done label b { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--wax); text-decoration-thickness: 1.5px; }
 .todo-item.done p { opacity: .75; }
@@ -509,6 +511,18 @@ button.link-btn:hover { background: none; color: var(--ink); }
 .acct-sync { font-size: 13px; color: var(--muted); }
 @media (max-width: 520px) { .acct-row button { width: 100%; } }
 @media print { .acct-box { display: none !important; } }
+.email-list { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 14px 16px; margin: 18px 0 0; font-size: 16px; }
+.email-list[hidden], .email-list-done[hidden] { display: none; }
+.email-list-title { margin: 0 0 10px; }
+.email-list-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.email-list-row input[type="email"] { flex: 1 1 220px; min-width: 0; font: inherit; font-size: 16px; padding: 11px 13px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--bg); color: var(--ink); }
+.email-list-row input[type="email"]:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.email-list-row button { flex: 0 0 auto; }
+.email-list .consent { margin-bottom: 10px; }
+.email-list .fine { margin: 4px 0 0; }
+.email-list-done { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 14px 16px; margin: 18px 0 0; font-size: 16px; }
+@media (max-width: 520px) { .email-list-row button { width: 100%; } }
+@media print { .email-list, .email-list-done { display: none !important; } }
 .oldname-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px; align-items: start; }
 .oldname-groups { list-style: none; padding: 0; margin: 20px 0; display: grid; gap: 10px; }
 .oldname-groups li { border-left: 3px solid var(--wax); padding: 4px 0 4px 14px; }

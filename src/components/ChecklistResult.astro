@@ -1,0 +1,63 @@
+---
+/* The results area of the checklist (list, email form, call and beta cards),
+   shared by /check/ and /deed-poll/checklist/. The checklist-email Netlify form
+   must keep the same fields on both pages. */
+const { title = 'Your checklist' } = Astro.props;
+---
+  <div id="result" class="result" hidden>
+    <div class="result-head">
+      <h2 id="result-title" tabindex="-1">{title}</h2>
+      <p id="result-summary" class="lede"></p>
+      <div class="result-meter" aria-hidden="true"><span id="result-bar"></span></div>
+      <p class="fine" id="result-progress" aria-live="polite"></p>
+      <p class="result-tools">
+        <button type="button" class="ghost-btn" id="print-btn">Print or save as PDF</button>
+        <button type="button" class="ghost-btn" id="link-btn">Copy a link to this list</button>
+        <button type="button" class="ghost-btn" id="edit-btn">Change my answers</button>
+      </p>
+      <div id="acct-box" class="acct-box" hidden></div>
+      <form id="email-list" class="email-list" name="checklist-email" method="POST" action="/check/" data-netlify="true" netlify-honeypot="company">
+        <input type="hidden" name="form-name" value="checklist-email">
+        <input type="hidden" name="checklist_answers" value="">
+        <input type="hidden" name="reason" value="">
+        <input type="hidden" name="stage" value="">
+        <input type="hidden" name="nation" value="">
+        <input type="hidden" name="wedding_date" value="">
+        <input type="hidden" name="list_date" value="">
+        <input type="hidden" name="item_count" value="">
+        <input type="hidden" name="list_link" value="">
+        <p class="hidden"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
+        <p class="email-list-title"><b>Email me my list</b> so I can come back to it on any device.</p>
+        <div class="email-list-row">
+          <label class="sr" for="el-email">Email address</label>
+          <input id="el-email" type="email" name="email" autocomplete="email" required placeholder="you@example.com">
+          <button type="submit">Email my list</button>
+        </div>
+        <label class="consent"><input type="checkbox" name="reminders" value="yes"> Also send me a few reminders, timed around my wedding date if I gave one, about the steps that are left.</label>
+        <label class="consent"><input type="checkbox" name="offers" value="yes"> Tell me about offers and our beta service.</label>
+        <p class="fine">We'll email you a link to your list. Each box is optional and you can unsubscribe at any time. See our <a href="/privacy.html">privacy notice</a>.</p>
+      </form>
+      <p id="email-list-done" class="email-list-done" role="status" hidden>Thanks. We'll email you a link to your list. Your ticks are still saved on this device.</p>
+      <p class="voucher-strip"><b>Your checklist is ready.</b> Could you spare 15 minutes to tell us how your name change is going? We'll send you a £7 Amazon voucher as thanks. <a class="call-link" href="/call/">Find out more</a></p>
+      <p class="fine" id="link-note" hidden>Link copied. It holds your answers, not your name or email, and your ticks are saved on this device.</p>
+    </div>
+
+    <div id="result-list"></div>
+
+    <p class="fine">This is general information about public procedures, checked against gov.uk and organisations' own websites in October 2026. Processes change and vary between providers, so check with each organisation. It isn't legal or immigration advice.</p>
+
+    <div class="help-cards">
+      <section class="help-card voucher-card" id="talk">
+        <h2>Got 15 minutes? Get a £7 Amazon voucher</h2>
+        <p>I'm researching how people in the UK change their name: what's easy, what's a pain, and where people get stuck. I'm not selling anything. If you'll do a 15 minute call about how it's going for you, I'll send you a £7 Amazon voucher as a thank you.</p>
+        <p><a class="button call-link" href="/call/">Yes, I'll do a call</a></p>
+      </section>
+
+      <section class="help-card beta-card">
+        <h2>Want us to do it for you?</h2>
+        <p>We're opening a small beta of our done-for-you service. We find every organisation you need to tell, prepare every form and letter, contact organisations for you where they allow it, and keep track until every one is done. You just sign and post the few things the law says must come from you.</p>
+        <p><a class="button" id="beta-link" href="/beta/">Join the beta</a></p>
+        <p class="fine">We'll bring your answers across so you don't have to type them again.</p>
+      </section>
+    </div>
+  </div>

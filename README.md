@@ -26,6 +26,7 @@ To pull the latest theme and components: `npm run subframe:sync` (asks for a Sub
 ## Pages
 
 - `/` home (lead generation for research calls), `/check/` free personalised name change checklist (questionnaire and ordered checklist, logic in `check/checklist.js`, runs in the browser; answers and ticks stay in the visitor's localStorage), `/call/` research call sign-up (£7 voucher), `/beta/` beta application for the done-for-you service (`/beta/thanks/` after submit)
+- `/deed-poll/checklist/` free deed poll checklist: same script as `/check/` (`data-mode="deedpoll"` on the form), its own questions (what's changing, deed poll made or signed) and deed poll steps first (name, witnesses, copies); the passport comes after HMRC, employer, council and bank because HM Passport Office wants proof the new name is in use. Saved on the device only (no account sign-in). Shared questions and results area are in `src/components/ChecklistLifeQuestions.astro` and `ChecklistResult.astro`
 - `/admin/` customer progress for Avi (noindex, admins only). Customer accounts with emailed sign-in links save the checklist to a Supabase database when someone signs in; switched off until `js/account-config.js` has keys. Setup and data model: `supabase/README.md`
 - `/scan/` inbox scanner, private beta (not linked, not indexed, Google Testing mode). Page in `src/pages/scan/index.astro`, logic in `public/scan/` (runs in the browser), tests and the catalogue builder in `scan/`. See `scan/README.md`.
 - `/guides/` and 10 guides under it
@@ -73,6 +74,15 @@ If you plan to use an email address on the domain (like hello@changemynameuk.com
 - Add the ICO registration number to `privacy.html`.
 - Set up the hello@changemynameuk.com mailbox, or change the address.
 - Add the founder section on `/about/` and have a solicitor review `/terms/`.
+
+## Emailing checklist links (Resend)
+
+`netlify/functions/submission-created.mjs` runs on Netlify after every form submission. For the `checklist-email` form it emails the visitor a link to their list within seconds, through Resend. Nothing is sent until it's set up:
+
+1. Create a Resend account and add the domain `changemynameuk.com`. Add the DNS records Resend shows (a DKIM TXT record and the records for its `send` subdomain) in GoDaddy. Don't change the root MX records: they belong to ImprovMX.
+2. Create a Resend API key with sending access.
+3. In Netlify, go to Site configuration > Environment variables and add `RESEND_API_KEY`. Optionally add `MAIL_FROM` (default `Avi at Change My Name UK <hello@changemynameuk.com>`) and `MAIL_REPLY_TO`.
+4. Redeploy, then test the box on /check/. Logs are in Netlify > Logs > Functions.
 
 ## Search and analytics
 
