@@ -139,7 +139,9 @@
     var t = String(text || '').slice(0, 6000);
     var g = t.match(/\b(Dear|Hello|Hi|Hey|Good (?:morning|afternoon|evening))\s+([^\n,!:;.]{2,50})/i);
     var greeting = g ? (g[1] + ' ' + g[2]).trim().slice(0, 60) : '';
-    var o = names(oldSurname).map(wordRe), n = names(newSurname).map(wordRe);
+    /* Email and web addresses are left out: "sent to catryn.ogden@gmail.com" is the
+       person's own address, not the name the organisation has for them. */
+    t = t.replace(/[^\s<>()"',;:]+@[^\s<>()"',;:]+/g, ' ').replace(/\b(https?:\/\/|www\.)\S+/gi, ' ');
     function judge(s) {
       var f = surnamesIn(s, oldSurname, newSurname);
       if (f.hasNew && !f.hasOld) return 'new';
@@ -151,11 +153,10 @@
     if (status === 'unknown') {
       status = judge(t);
       if (status !== 'unknown') {
-        var re = (status === 'new' ? n : o).filter(Boolean);
         var lines = t.split(/\n/);
         for (var i = 0; i < lines.length && !line; i++) {
           var l = lines[i].replace(/\s+/g, ' ').trim();
-          if (re.some(function (r) { return r.test(fold(l)); })) line = l.length > 70 ? l.slice(0, 67) + '…' : l;
+          if (judge(l) === status) line = l.length > 70 ? l.slice(0, 67) + '…' : l;
         }
       }
     }

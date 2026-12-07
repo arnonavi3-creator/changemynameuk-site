@@ -104,7 +104,12 @@
   /* Which name does this organisation use? The latest email's text wins,
      then the To line. -> { status: 'new'|'old'|'unknown', label, date, from } */
   function nameOf(s) {
-    if (s.body && s.body.status !== 'unknown') return { status: s.body.status, label: s.body.greeting || s.body.line || '', date: s.body.date, from: 'body' };
+    if (s.body && s.body.status !== 'unknown') {
+      /* Show the words the surname was found in: the greeting if it has one ("Dear Mrs Ogden"),
+         else the line further down ("Account holder: C Ogden"), never "Hi Catryn". */
+      var g = s.body.greeting && E.nameStatus(s.body.greeting, oldNames(), state.newSurname) !== 'unknown' ? s.body.greeting : '';
+      return { status: s.body.status, label: g || s.body.line || s.body.greeting || '', date: s.body.date, from: 'body' };
+    }
     if (s.toName) {
       var st = E.nameStatus(s.toName, oldNames(), state.newSurname);
       if (st !== 'unknown' || !(s.body && s.body.greeting)) return { status: st, label: s.toName, date: s.nameDate, from: 'to' };

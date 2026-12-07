@@ -284,3 +284,13 @@ test('double-barrelled surnames: one surname inside the other counts once', () =
   // Dropping the first half: Ogden-Smith -> Smith
   assert.strictEqual(E.nameStatus('C Ogden-Smith', 'Ogden-Smith', 'Smith'), 'old');
 });
+
+test('the person\'s own email address and first-name greetings are not a surname', () => {
+  const credit = 'Hi there,\nYour score has changed.\nThis email was sent to catryn.ogden@gmail.com as part of your Credit Karma account.';
+  assert.strictEqual(E.nameInBody(credit, 'Ogden-Dawes', 'Ogden').status, 'unknown');
+  const linkedin = 'Hi Catryn,\nYou appeared in 9 searches.\nThis email was intended for Catryn (catryn.ogden@gmail.com). Unsubscribe: https://www.linkedin.com/e/ogden';
+  assert.strictEqual(E.nameInBody(linkedin, 'Ogden-Dawes', 'Ogden').status, 'unknown');
+  const r = E.nameInBody('Hi Catryn,\nYour order.\nDelivering to: Catryn Ogden-Dawes, 1 High St', 'Ogden-Dawes', 'Ogden');
+  assert.strictEqual(r.status, 'old');
+  assert.strictEqual(r.line, 'Delivering to: Catryn Ogden-Dawes, 1 High St');
+});
