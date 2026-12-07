@@ -101,6 +101,64 @@ test('reader searches only catalogue senders and finds the sample organisations'
   assert.deepStrictEqual(E.nameInBody(body, 'Taylor', 'Rivers'), { status: 'new', greeting: 'Dear Sam Rivers', line: '' });
 });
 
+function counting(now) {
+  const f = Demo.createFetch(now);
+  const fn = url => { fn.calls++; return f(url); };
+  fn.calls = 0;
+  return fn;
+}
+
+test('quick scan finds the same organisations and counts as reading every email, with fewer requests', async () => {
+  const now = Date.UTC(2026, 10, 18);
+  const since = now - 365 * 86400000;
+  const domains = Object.keys(index.byDomain);
+  const slowFetch = counting(now), quickFetch = counting(now);
+  const slow = {}, quick = {};
+  await Gmail.create({ fetch: slowFetch, getToken: () => 'x' }).readFrom(domains, since, {
+    onBatch: raw => E.matchMessages(raw.map(E.fromGmail), index, slow, 'sample.inbox@example.com')
+  });
+  const res = await Gmail.create({ fetch: quickFetch, getToken: () => 'x' }).readSenders(domains, since, {
+    identify: (m, group) => { const d = E.lookupDomain(E.parseFrom(E.fromGmail(m).from).domain, index); return group.includes(d) ? d : null; },
+    onBatch: raw => E.matchMessages(raw.map(E.fromGmail), index, quick, 'sample.inbox@example.com')
+  });
+  assert.strictEqual(res.stopped, 'end');
+  assert.deepStrictEqual(Object.keys(quick).sort(), Object.keys(slow).sort());
+  for (const id of Object.keys(slow)) {
+    assert.strictEqual(quick[id].count, slow[id].count, 'count for ' + id);
+    assert.strictEqual(quick[id].lastId, slow[id].lastId, 'latest email for ' + id);
+  }
+  assert.ok(quickFetch.calls * 2 < slowFetch.calls, quickFetch.calls + ' vs ' + slowFetch.calls);
+});
+
+test('confirmation search by subject finds the same confirmations', async () => {
+  const now = Date.UTC(2026, 10, 18);
+  const tracked = Object.fromEntries(catalogue.organisations.map(o => [o.id, now - 30 * 86400000]));
+  const conf = {};
+  await Gmail.create({ fetch: Demo.createFetch(now), getToken: () => 'x' }).readFrom(Object.keys(index.byDomain), now - 30 * 86400000, {
+    extra: Gmail.CONFIRM_SUBJECT,
+    onBatch: raw => Object.assign(conf, E.findConfirmations(raw.map(E.fromGmail), index, tracked))
+  });
+  assert.deepStrictEqual(Object.keys(conf).sort(), ['ee', 'monzo', 'nationwide']);
+});
+
+test('quick old-surname search finds the same other senders with fewer email reads', async () => {
+  const now = Date.UTC(2026, 10, 18);
+  const q = Gmail.surnameQuery('Taylor', now - 730 * 86400000);
+  const slowFetch = counting(now), quickFetch = counting(now);
+  const slow = {}, quick = {};
+  await Gmail.create({ fetch: slowFetch, getToken: () => 'x' }).readQuery(q, {
+    onBatch: raw => E.groupOthers(raw.map(E.fromGmail), index, 'sample.inbox@example.com', slow)
+  });
+  await Gmail.create({ fetch: quickFetch, getToken: () => 'x' }).readNewSenders(q, {
+    domainOf: m => E.baseDomain(E.parseFrom(E.fromGmail(m).from).domain),
+    onBatch: raw => E.groupOthers(raw.map(E.fromGmail), index, 'sample.inbox@example.com', quick)
+  });
+  assert.ok(Object.keys(slow).length > 0);
+  assert.deepStrictEqual(Object.keys(quick).sort(), Object.keys(slow).sort());
+  for (const d of Object.keys(slow)) assert.strictEqual(quick[d].lastId, slow[d].lastId, 'latest email for ' + d);
+  assert.ok(quickFetch.calls < slowFetch.calls, quickFetch.calls + ' vs ' + slowFetch.calls);
+});
+
 test('buildQuery builds a Gmail search', () => {
   assert.strictEqual(Gmail.buildQuery(['monzo.com', 'ee.co.uk'], Date.UTC(2025, 0, 5)), 'from:(monzo.com OR ee.co.uk) after:2025/1/5');
 });

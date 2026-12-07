@@ -287,7 +287,9 @@
           r = found[id] = { id: id, match: shared ? 'maybe' : 'sure', group: shared ? d : null, count: 0, firstSeen: msg.date, lastSeen: msg.date, lastId: msg.id, domains: [] };
         }
         if (!shared && r.match === 'maybe') { r.match = 'sure'; r.group = null; }
-        r.count++;
+        /* The quick scan reads one email per organisation and says how many there are. */
+        r.count += msg.count || 1;
+        if (msg.more) r.more = true;
         if (msg.date < r.firstSeen) r.firstSeen = msg.date;
         if (msg.date >= r.lastSeen) { r.lastSeen = msg.date; r.lastId = msg.id; }
         var toName = nameInTo(msg.to, ownEmail);
@@ -346,7 +348,10 @@
     var h = {};
     ((m.payload && m.payload.headers) || []).forEach(function (x) { h[x.name.toLowerCase()] = x.value; });
     var date = Number(m.internalDate) || Date.parse(h.date) || 0;
-    return { id: m.id, from: h.from || '', to: h.to || '', subject: h.subject || '', date: date };
+    var out = { id: m.id, from: h.from || '', to: h.to || '', subject: h.subject || '', date: date };
+    if (m.count) out.count = m.count;
+    if (m.more) out.more = true;
+    return out;
   }
 
   return {

@@ -72,18 +72,29 @@
     return b.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   }
 
-  /* The bit of Gmail search the scanner uses: from:(a OR b) after:Y/M/D */
+  /* The bits of Gmail search the scanner uses:
+     from:(a OR b) -from:(c OR d) subject:(x OR y) "term" after:Y/M/D */
+  function terms(q, re) {
+    var out = [], m;
+    while ((m = re.exec(q))) out = out.concat(m[1].split(/\s+OR\s+/).map(function (x) { return x.trim().toLowerCase(); }));
+    return out;
+  }
   function filter(msgs, q) {
     if (!q) return msgs;
-    var from = (q.match(/from:\(([^)]*)\)/) || [])[1];
-    var term = (q.match(/^"([^"]+)"/) || [])[1];
-    var doms = from ? from.split(/\s+OR\s+/).map(function (x) { return x.trim().toLowerCase(); }) : null;
+    var pos = (q.match(/(?:^|\s)from:\(([^)]*)\)/) || [])[1];
+    var doms = pos ? pos.split(/\s+OR\s+/).map(function (x) { return x.trim().toLowerCase(); }) : null;
+    var not = terms(q, /-from:\(([^)]*)\)/g);
+    var subj = terms(q, /subject:\(([^)]*)\)/g);
+    var term = (q.match(/"([^"]+)"/) || [])[1];
     var after = (q.match(/after:(\d+)\/(\d+)\/(\d+)/) || null);
     var afterMs = after ? Date.UTC(+after[1], +after[2] - 1, +after[3]) : 0;
+    function has(addr, d) { return addr.slice(-(d.length + 1)) === '@' + d || addr.slice(-(d.length + 1)) === '.' + d; }
     return msgs.filter(function (m) {
       var addr = ((m.from.match(/<([^>]+)>/) || [])[1] || m.from).toLowerCase();
       if (term && (m.from + ' ' + m.to + ' ' + m.subject + ' ' + m.body).toLowerCase().indexOf(term.toLowerCase()) < 0) return false;
-      return m.date >= afterMs && (!doms || doms.some(function (d) { return addr.indexOf(d) >= 0; }));
+      if (not.some(function (d) { return has(addr, d); })) return false;
+      if (subj.length && !subj.some(function (w) { return m.subject.toLowerCase().indexOf(w) >= 0; })) return false;
+      return m.date >= afterMs && (!doms || doms.some(function (d) { return has(addr, d); }));
     });
   }
 
@@ -96,7 +107,7 @@
     var msgs = build(now || Date.now());
     var byId = {};
     msgs.forEach(function (m) { byId[m.id] = m; });
-    pageSize = pageSize || 100;
+    pageSize = pageSize || 500;
     return function (url) {
       var u = new URL(url);
       var path = u.pathname.replace(/^\/gmail\/v1\/users\/me/, '');
@@ -104,8 +115,9 @@
       if (path === '/messages') {
         var start = Number(u.searchParams.get('pageToken') || 0);
         var hits = filter(msgs, u.searchParams.get('q'));
-        var page = hits.slice(start, start + pageSize).map(function (m) { return { id: m.id }; });
-        var next = start + pageSize < hits.length ? String(start + pageSize) : undefined;
+        var size = Math.min(pageSize, Number(u.searchParams.get('maxResults')) || pageSize);
+        var page = hits.slice(start, start + size).map(function (m) { return { id: m.id }; });
+        var next = start + size < hits.length ? String(start + size) : undefined;
         return json({ messages: page, nextPageToken: next });
       }
       var m = byId[decodeURIComponent(path.replace('/messages/', ''))];

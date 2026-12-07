@@ -6,7 +6,7 @@
 import Base from '../../layouts/Base.astro';
 ---
 <Base
-  title={"Name change Finder: find everyone who has your name | Change My Name UK (beta)"}
+  title={"Name change Finder: find every organisation that still uses your old name | Change My Name UK (beta)"}
   description={"Private beta: find the organisations that have your old name from your Gmail, on your own device, see which name each one uses, and tick them off as they confirm your new name."}
   path={"/scan/"}
   noindex={true}
@@ -18,7 +18,7 @@ import Base from '../../layouts/Base.astro';
   <section id="intro">
     <div class="page-head">
       <p class="badge">Name change Finder</p>
-      <h1>Find everyone who has your name</h1>
+      <h1>Find every organisation that still uses your old name</h1>
       <p class="lede">Connect your Gmail and we'll find the banks, providers and services that email you, in the order to update them, and show which name each one still uses. Each time you come back, we look for their latest emails and tick off the ones that have your new name.</p>
     </div>
 
@@ -78,11 +78,12 @@ import Base from '../../layouts/Base.astro';
       <div class="scan-progress" aria-hidden="true"><span id="done-bar"></span></div>
       <p class="name-alert" id="sum-old" hidden></p>
       <p class="hint" id="names-ask" hidden>Add your old and new surnames next time you scan, and we'll show which name each organisation uses.</p>
-      <p class="hint">From your emails since <span id="sum-period">1 year ago</span>, in the order to update them.<span id="sum-limit" hidden> We stopped after 8,000 emails, so some older ones may be missing.</span></p>
+      <p class="hint">From your emails since <span id="sum-period">1 year ago</span>, in the order to update them.<span id="sum-limit" hidden> We stopped part way, so some organisations may be missing.</span></p>
       <div class="monitor">
         <button type="button" id="check-btn">Check for confirmations</button>
         <p id="last-check"></p>
       </div>
+      <p class="hint bg-status" id="bg-status" role="status" hidden></p>
     </div>
 
     <section id="maybe" class="mt" hidden>

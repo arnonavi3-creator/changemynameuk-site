@@ -185,14 +185,18 @@
     state.others = state.others || {};
     var acc = {};
     var r = reader();
-    return r.readQuery(window.GmailReader.surnameQuery(oldNames(), sinceMs), {
-      maxMessages: 5000,
+    return r.readNewSenders(window.GmailReader.surnameQuery(oldNames(), sinceMs), {
+      maxMessages: 1500,
       signal: signal,
+      domainOf: function (m) {
+        var f = E.parseFrom(E.fromGmail(m).from);
+        return f && f.domain ? E.baseDomain(f.domain) : null;
+      },
       onBatch: function (raw) { E.groupOthers(raw.map(E.fromGmail), index, ownEmail, acc); }
     }).then(function () {
       var cands = Object.keys(acc).map(function (k) { return acc[k]; })
         .filter(function (o) { var ex = state.others[o.domain]; return !ex || o.lastSeen > ex.lastSeen; })
-        .sort(function (a, b) { return b.count - a.count; }).slice(0, 250);
+        .sort(function (a, b) { return b.lastSeen - a.lastSeen; }).slice(0, 250);
       var byMsg = {};
       cands.forEach(function (o) { (byMsg[o.lastId] = byMsg[o.lastId] || []).push(o); });
       var ids = Object.keys(byMsg);
@@ -367,30 +371,45 @@
     $('scan-bar').style.width = '2%';
     var findings = {};
     var tracked = trackAll();
-    var max = 8000;
     var r = reader();
-    return r.readFrom(allDomains(), sinceMs, {
-      maxMessages: max,
+    var conf = {};
+    var scanRes;
+    return r.readSenders(allDomains(), sinceMs, {
       signal: abort.signal,
-      onBatch: function (raw) {
-        var msgs = raw.map(E.fromGmail);
-        E.matchMessages(msgs, index, findings, ownEmail);
-        var conf = E.findConfirmations(msgs, index, tracked);
-        Object.keys(conf).forEach(function (id) { (findings[id] || {}).pendingConfirm = conf[id]; });
+      identify: function (m, group) {
+        var f = E.parseFrom(E.fromGmail(m).from);
+        var d = f ? E.lookupDomain(f.domain, index) : null;
+        return d && group.indexOf(d) >= 0 ? d : null;
       },
+      onBatch: function (raw) { E.matchMessages(raw.map(E.fromGmail), index, findings, ownEmail); },
       onProgress: function (p) {
         var n = Object.keys(findings).length;
-        $('scan-count').textContent = 'Found ' + fmtNum(p.checked) + ' emails from ' + n + ' organisation' + (n === 1 ? '' : 's') + ' so far.';
-        $('scan-bar').style.width = Math.min(70, 2 + (p.group - 1 + 0.5) / p.groups * 68) + '%';
+        $('scan-count').textContent = 'Found ' + n + ' organisation' + (n === 1 ? '' : 's') + ' so far.';
+        $('scan-bar').style.width = Math.min(60, 2 + p.group / p.groups * 58) + '%';
       }
     }).then(function (res) {
+      scanRes = res;
+      /* Confirmations: only emails whose subject could be one ("name", "details", "information"). */
+      $('scan-count').textContent = 'Looking for confirmation emails…';
+      return r.readFrom(allDomains(), state.startedOn || sinceMs, {
+        extra: window.GmailReader.CONFIRM_SUBJECT,
+        maxMessages: 1000,
+        signal: abort.signal,
+        onBatch: function (raw) {
+          var c = E.findConfirmations(raw.map(E.fromGmail), index, tracked);
+          Object.keys(c).forEach(function (id) { if (!conf[id] || c[id].date < conf[id].date) conf[id] = c[id]; });
+        }
+      });
+    }).then(function () {
+      Object.keys(conf).forEach(function (id) { if (findings[id]) findings[id].pendingConfirm = conf[id]; });
+      var res = scanRes;
       state.checked = res.checked;
       state.stopped = res.stopped;
       state.lastCheckAt = Date.now();
       Object.keys(findings).forEach(function (id) {
         var f = findings[id];
         state.orgs[id] = {
-          match: f.match, group: f.group, count: f.count, firstSeen: f.firstSeen, lastSeen: f.lastSeen,
+          match: f.match, group: f.group, count: f.count, more: !!f.more, firstSeen: f.firstSeen, lastSeen: f.lastSeen,
           kept: f.match === 'sure', hidden: false, askedOn: null, toName: f.toName || '', nameDate: f.nameDate || null,
           confirmed: f.pendingConfirm ? { date: f.pendingConfirm.date, subject: f.pendingConfirm.subject, auto: true } : null
         };
@@ -399,21 +418,37 @@
       $('scan-count').textContent = 'Checking which name each organisation uses…';
       return readNames(Object.keys(state.orgs), abort.signal, function (done, total) {
         $('scan-count').textContent = 'Checking which name each organisation uses (' + done + ' of ' + total + ')…';
-        $('scan-bar').style.width = (70 + done / total * 28) + '%';
-      });
-    }).then(function () {
-      if (!state.oldSurname) return;
-      $('scan-count').textContent = 'Looking for anyone else still using your old name…';
-      return scanOthers(sinceMs, abort.signal, function (done, total) {
-        $('scan-count').textContent = 'Looking for anyone else still using your old name (' + done + ' of ' + total + ')…';
+        $('scan-bar').style.width = (65 + done / total * 33) + '%';
       });
     }).then(function () {
       Object.keys(state.orgs).forEach(confirmByName);
-      busy = false;
       save();
       render();
       show('tracker');
+      if (!state.oldSurname) { busy = false; return; }
+      /* The tracker is ready to use; other senders still using the old name are added as they're found. */
+      bgStatus('Still looking for anyone else using your old name…');
+      return scanOthers(sinceMs, abort.signal, function (done, total) {
+        bgStatus('Still looking for anyone else using your old name (checking ' + done + ' of ' + total + ')…');
+      }).then(function () {
+        bgStatus('');
+      }, function (err) {
+        bgStatus('');
+        setError(err.message);
+      }).then(function () {
+        busy = false;
+        save();
+        render();
+      });
     });
+  }
+
+  function bgStatus(text) {
+    var el = $('bg-status');
+    if (!el) return;
+    el.textContent = text;
+    el.hidden = !text;
+    $('check-btn').disabled = !!text;
   }
 
   /* Before a check, every catalogue organisation counts from the start date. */
@@ -500,7 +535,7 @@
     var s = state.orgs[id];
     var o = org(id);
     var cat = catalogue.categories[o.category] || '';
-    var meta = fmtNum(s.count) + ' email' + (s.count === 1 ? '' : 's') + ', latest ' + fmtDate(s.lastSeen);
+    var meta = fmtNum(s.count) + (s.more ? '+' : '') + ' email' + (s.count === 1 && !s.more ? '' : 's') + ', latest ' + fmtDate(s.lastSeen);
     var nm = nameOf(s);
     var ns = nm.status;
     var nameLine = nm.label
@@ -633,12 +668,12 @@
     /* Senders not on our list still using the old surname. */
     var others = state.others || {};
     var ok = Object.keys(others).filter(function (k) { var o = others[k]; return o.status === 'old' && !o.hidden && !o.added; })
-      .sort(function (a, b) { return others[b].count - others[a].count; });
+      .sort(function (a, b) { return others[b].lastSeen - others[a].lastSeen; });
     $('others').hidden = !ok.length;
     $('others-list').innerHTML = ok.map(function (k) {
       var o = others[k];
       return '<li class="org-item other-item"><div class="org-head"><h4>' + esc(o.name) + '</h4><span class="tag">' + esc(o.domain) + '</span></div>' +
-        '<p class="org-meta">' + fmtNum(o.count) + ' email' + (o.count === 1 ? '' : 's') + ', latest ' + esc(fmtDate(o.lastSeen)) + '</p>' +
+        '<p class="org-meta">Latest email ' + esc(fmtDate(o.lastSeen)) + '</p>' +
         (o.greeting ? '<p class="org-name">Their latest email says <q>' + esc(o.greeting) + '</q> <span class="tag name-old">Old name</span></p>' : '') +
         '<div class="org-actions"><button type="button" class="small" data-act="add-other" data-domain="' + esc(k) + '">Add to my tracker</button>' +
         '<button type="button" class="link-btn" data-act="hide-other" data-domain="' + esc(k) + '">Not an organisation</button>' +
