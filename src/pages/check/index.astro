@@ -35,6 +35,13 @@ import ChecklistLifeQuestions from '../../components/ChecklistLifeQuestions.astr
       <label class="opt"><input type="radio" name="name" value="keep"> I'm keeping my name</label>
     </fieldset>
 
+    <fieldset data-step="postcode">
+      <legend>What's your postcode?</legend>
+      <p class="hint">So we can show your own council's steps and the companies that serve your area. Your browser looks it up with a free public postcode service. We don't receive or keep your postcode. Leave it blank to skip.</p>
+      <label class="sr" for="postcode">Postcode</label>
+      <input id="postcode" name="postcode" type="text" class="postcode-input" autocomplete="postal-code" autocapitalize="characters" spellcheck="false" maxlength="9" placeholder="For example SW1A 1AA">
+    </fieldset>
+
     <fieldset data-step="prev" data-if="reason=divorce">
       <legend>Which surname are you going back to?</legend>
       <label class="opt"><input type="radio" name="prev" value="birth"> The surname I was born with</label>
@@ -48,7 +55,7 @@ import ChecklistLifeQuestions from '../../components/ChecklistLifeQuestions.astr
       <label class="opt"><input type="radio" name="order" value="unsure"> I'm not sure</label>
     </fieldset>
 
-    <fieldset data-step="nation">
+    <fieldset data-step="nation" data-if="noplace">
       <legend>Where in the UK do you live?</legend>
       <label class="opt"><input type="radio" name="nation" value="england"> England</label>
       <label class="opt"><input type="radio" name="nation" value="wales"> Wales</label>
