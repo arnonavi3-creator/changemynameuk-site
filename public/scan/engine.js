@@ -80,6 +80,15 @@
     return out;
   }
 
+  /* The email's text and its To line can disagree ("Dear Ms Ogden" in the text, but
+     To: "Catryn Ogden-Dawes"). Either one showing the old name means the organisation
+     still has it somewhere, so the old name wins; otherwise the text wins, then the To line. */
+  function combineStatus(bodyStatus, toStatus) {
+    if (bodyStatus === 'old' || toStatus === 'old') return 'old';
+    if (bodyStatus === 'new' || toStatus === 'new') return 'new';
+    return 'unknown';
+  }
+
   /* ---------- Reading the name in an email's text ---------- */
 
   function b64(data) {
@@ -383,6 +392,7 @@
     textFromPayload: textFromPayload,
     nameInBody: nameInBody,
     nameStatus: nameStatus,
+    combineStatus: combineStatus,
     nearNames: nearNames,
     fold: fold,
     buildIndex: buildIndex,

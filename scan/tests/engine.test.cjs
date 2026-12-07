@@ -294,3 +294,30 @@ test('the person\'s own email address and first-name greetings are not a surname
   assert.strictEqual(r.status, 'old');
   assert.strictEqual(r.line, 'Delivering to: Catryn Ogden-Dawes, 1 High St');
 });
+
+test('the To line counts, and the old name wins when text and To line disagree', () => {
+  assert.strictEqual(E.combineStatus('unknown', 'old'), 'old');
+  assert.strictEqual(E.combineStatus('new', 'old'), 'old');
+  assert.strictEqual(E.combineStatus('old', 'new'), 'old');
+  assert.strictEqual(E.combineStatus('new', 'unknown'), 'new');
+  assert.strictEqual(E.combineStatus('unknown', 'new'), 'new');
+  assert.strictEqual(E.combineStatus('unknown', 'unknown'), 'unknown');
+  assert.strictEqual(E.nameStatus(E.nameInTo('"Catryn Ogden-Dawes" <catryn.ogden@gmail.com>', 'catryn.ogden@gmail.com'), 'Ogden-Dawes', 'Ogden'), 'old');
+});
+
+test('a shop that only shows the old surname in the To line is found by the old-surname search', async () => {
+  const now = Date.UTC(2026, 10, 18);
+  const r = Gmail.create({ fetch: Demo.createFetch(now), getToken: () => 'x' });
+  const acc = {};
+  await r.readNewSenders(Gmail.surnameQuery('Taylor', now - 365 * 86400000), {
+    domainOf: m => E.baseDomain(E.parseFrom(E.fromGmail(m).from).domain),
+    onBatch: raw => E.groupOthers(raw.map(E.fromGmail), index, 'sample.inbox@example.com', acc)
+  });
+  const shop = acc['cornercellar.co.uk'];
+  assert.ok(shop, 'shop not found');
+  let body;
+  await r.readFull([shop.lastId], m => { body = E.textFromPayload(m.payload); });
+  const res = E.nameInBody(body, 'Taylor', 'Rivers');
+  assert.strictEqual(res.status, 'unknown');
+  assert.strictEqual(E.combineStatus(res.status, E.nameStatus(shop.toName, 'Taylor', 'Rivers')), 'old');
+});

@@ -104,6 +104,10 @@
   /* Which name does this organisation use? The latest email's text wins,
      then the To line. -> { status: 'new'|'old'|'unknown', label, date, from } */
   function nameOf(s) {
+    /* The To line (for example "Catryn Ogden-Dawes" on a shop's emails) counts too, and
+       if it shows the old name it wins over the text. */
+    var toSt = s.toName ? E.nameStatus(s.toName, oldNames(), state.newSurname) : 'unknown';
+    if (toSt === 'old' && !(s.body && s.body.status === 'old')) return { status: 'old', label: s.toName, date: s.nameDate, from: 'to' };
     if (s.body && s.body.status !== 'unknown') {
       /* Show the words the surname was found in: the greeting if it has one ("Dear Mrs Ogden"),
          else the line further down ("Account holder: C Ogden"), never "Hi Catryn". */
@@ -210,13 +214,13 @@
         var res = E.nameInBody(E.textFromPayload(m.payload), oldNames(), state.newSurname);
         (byMsg[m.id] || []).forEach(function (o) {
           var toSt = o.toName ? E.nameStatus(o.toName, oldNames(), state.newSurname) : 'unknown';
-          var st = res.status !== 'unknown' ? res.status : toSt;
+          var st = E.combineStatus(res.status, toSt);
           var ex = state.others[o.domain];
           if (st !== 'old') { if (ex && st === 'new') ex.status = 'new'; return; }
           if (!ex) added++;
           state.others[o.domain] = {
             domain: o.domain, name: o.name, count: (ex ? ex.count : 0) + o.count, lastSeen: o.lastSeen,
-            greeting: res.greeting || o.toName || '', status: 'old',
+            greeting: (res.status === 'old' && (res.greeting || res.line)) || o.toName || res.greeting || '', status: 'old',
             hidden: ex ? ex.hidden : false, suggested: ex ? ex.suggested : false
           };
         });

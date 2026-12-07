@@ -36,6 +36,8 @@
     ['Hackney Libraries', 'noreply@libraries.hackney.gov.uk', 'Your loans are due soon', 60],
     ['Lumen Yoga', 'hello@lumenyoga.co.uk', 'Class timetable', 21, ME],
     ['Garden Weekly', 'news@gardenweekly.example', 'This week in the garden', 7],
+    /* A shop that greets you by first name only; the old surname is only in the To line. */
+    ['The Corner Cellar', 'hello@cornercellar.co.uk', 'What\'s new this week', 7, OLD, 'Hello Sam'],
     ['Mum', 'mum1960@hotmail.co.uk', 'Sunday lunch?', 9]
   ];
 
@@ -53,7 +55,7 @@
     var n = 0;
     SENDERS.forEach(function (s) {
       for (var t = now - 3 * DAY - (n % 5) * DAY; t > now - 800 * DAY; t -= s[3] * DAY) {
-        msgs.push({ id: 'd' + (n++), from: s[0] + ' <' + s[1] + '>', to: s[4] || OLD, subject: s[2], date: t });
+        msgs.push({ id: 'd' + (n++), from: s[0] + ' <' + s[1] + '>', to: s[4] || OLD, subject: s[2], date: t, hello: s[5] });
       }
     });
     CONFIRMATIONS.forEach(function (s) {
@@ -61,7 +63,7 @@
     });
     msgs.forEach(function (m) {
       var nm = (m.to.match(/"([^"]+)"/) || [])[1] || (m.from.indexOf('lumenyoga') >= 0 ? 'Sam' : 'Sam Taylor');
-      m.body = 'Dear ' + nm + ',\n\n' + m.subject + '.\n\nKind regards,\n' + m.from.replace(/\s*<.*$/, '');
+      m.body = (m.hello || 'Dear ' + nm) + ',\n\n' + m.subject + '.\n\nKind regards,\n' + m.from.replace(/\s*<.*$/, '');
     });
     msgs.sort(function (a, b) { return b.date - a.date; });
     return msgs;
