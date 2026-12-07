@@ -19,6 +19,13 @@
   var nextBtn = document.getElementById('quiz-next');
   var errBox = document.getElementById('quiz-error');
   var current = 0;
+  var ERR_TEXT = errBox.textContent;
+  /* Council, nation and region found from the postcode (the postcode itself
+     stays on this device only, in state.postcode). */
+  var place = null;
+  /* Named organisations' steps (public/check/guidance.json, built from our
+     organisation database). Loaded after the page, so lists still work without it. */
+  var G = null;
   var state = load() || { answers: null, ticks: {} };
 
   /* ---------- storage (optional, never required) ---------- */
@@ -40,14 +47,15 @@
   function readAnswers() {
     var reason = radio('reason');
     return {
-      reason: reason, name: reason === 'marriage' ? radio('name') : '', order: reason === 'divorce' ? radio('order') : '', nation: radio('nation'),
+      reason: reason, name: reason === 'marriage' ? radio('name') : '', order: reason === 'divorce' ? radio('order') : '', prev: reason === 'divorce' ? radio('prev') : '', nation: radio('nation'),
       change: reason === 'deedpoll' ? radio('change') : '', dpstatus: reason === 'deedpoll' ? radio('dpstatus') : '',
+      place: place, picks: (state.answers && state.answers.picks) || {},
       stage: radio('stage'), wedding: quiz.wedding ? quiz.wedding.value : '', trip: radio('trip'),
       docs: checks('docs'), life: checks('life'), accts: checks('accts')
     };
   }
   function fillForm(a) {
-    ['reason', 'name', 'order', 'change', 'dpstatus', 'nation', 'stage', 'trip'].forEach(function (n) {
+    ['reason', 'name', 'prev', 'order', 'change', 'dpstatus', 'nation', 'stage', 'trip'].forEach(function (n) {
       var el = a[n] && quiz.querySelector('input[name="' + n + '"][value="' + a[n] + '"]');
       if (el) el.checked = true;
     });
@@ -58,6 +66,8 @@
       });
     });
     if (a.wedding && quiz.wedding) quiz.wedding.value = a.wedding;
+    place = a.place || null;
+    if (quiz.postcode) quiz.postcode.value = state.postcode || '';
   }
 
   function needsDeedPoll(a) {
@@ -71,6 +81,7 @@
   function test(cond, a) {
     if (!cond) return true;
     if (cond === 'needdp') return needsDeedPoll(a);
+    if (cond === 'noplace') return !a.place;
     var parts = cond.split('=');
     return parts[1].split('|').indexOf(a[parts[0]]) !== -1;
   }
@@ -98,6 +109,7 @@
     steps.forEach(function (s) { s.hidden = true; });
     list[current].hidden = false;
     errBox.hidden = true;
+    errBox.textContent = ERR_TEXT;
     backBtn.hidden = current === 0;
     var last = current === list.length - 1 || isKeep();
     nextBtn.textContent = last ? 'Show my checklist' : 'Next';
@@ -118,22 +130,134 @@
     var list = activeSteps();
     var step = list[current];
     if (!stepValid(step)) { errBox.hidden = false; errBox.focus(); return; }
+    if (step.getAttribute('data-step') === 'postcode') {
+      lookupPostcode(function () { show(current + 1); focusStep(); });
+      return;
+    }
     if (current < list.length - 1 && !isKeep()) { show(current + 1); focusStep(); return; }
     state.answers = readAnswers();
     save();
     render(state.answers, true);
   });
+  /* Find the council, nation and region for a postcode with postcodes.io
+     (free, open data, called from the visitor's browser). Blank skips it. If
+     the service can't be reached we carry on and ask where in the UK instead. */
+  var NATIONS = { 'England': 'england', 'Wales': 'wales', 'Scotland': 'scotland', 'Northern Ireland': 'ni' };
+  function postcodeError(msg) { errBox.textContent = msg; errBox.hidden = false; errBox.focus(); }
+  function lookupPostcode(done) {
+    var raw = (quiz.postcode.value || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (!raw) { place = null; state.postcode = ''; done(); return; }
+    if (!/^[A-Z]{1,2}[0-9][A-Z0-9]?[0-9][A-Z]{2}$/.test(raw)) {
+      postcodeError('That doesn\'t look like a UK postcode. Check it, or leave the box blank to skip.'); return;
+    }
+    var label = nextBtn.textContent;
+    nextBtn.disabled = true; nextBtn.textContent = 'Looking it up';
+    function finish() { nextBtn.disabled = false; nextBtn.textContent = label; }
+    fetch('https://api.postcodes.io/postcodes/' + encodeURIComponent(raw)).then(function (r) {
+      if (r.status === 404) return { notFound: true };
+      if (!r.ok) throw new Error('lookup failed');
+      return r.json();
+    }).then(function (j) {
+      finish();
+      if (j.notFound || !j.result) { postcodeError('We couldn\'t find that postcode. Check it, or leave the box blank to skip.'); return; }
+      var res = j.result;
+      place = { district: res.admin_district || '', code: (res.codes && res.codes.admin_district) || '', country: res.country || '', region: res.region || '' };
+      state.postcode = res.postcode || raw;
+      var nat = NATIONS[place.country];
+      var el = nat && quiz.querySelector('input[name="nation"][value="' + nat + '"]');
+      if (el) el.checked = true; else place = null;
+      done();
+    }).catch(function () { finish(); place = null; done(); });
+  }
+
   function focusStep() {
     var s = activeSteps()[current];
     var first = s.querySelector('input:checked') || s.querySelector('input');
     if (first) first.focus({ preventScroll: true });
-    quiz.scrollIntoView({ block: 'start' });
+    /* Keep the page where it is while the question is in view. Only when the
+       visitor has scrolled past the top of the question (for example on a long
+       list of ticks) go back to the top of the page, rather than jumping down
+       past the heading under the sticky header. */
+    if (quiz.getBoundingClientRect().top < 0) window.scrollTo(0, 0);
   }
 
   /* ---------- helpers for the checklist ---------- */
   function has(list, v) { return (list || []).indexOf(v) !== -1; }
   function fmt(d) { return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); }
   function link(href, text) { return ' <a href="' + href + '" rel="noopener">' + text + '</a>'; }
+  function councilKey(name) {
+    return String(name).toLowerCase().replace(/^(royal borough of|london borough of)\s+/, '').replace(/\b(borough|district|city|corporation|council)\b/g, '').replace(/[^a-z]/g, '');
+  }
+  function councilName(d) { return /council|corporation/i.test(d) ? d : (d === 'City of London' ? 'City of London Corporation' : d + ' council'); }
+  function councilFor(a) {
+    var cid = a.place && G && G.councils[councilKey(a.place.district)];
+    return cid && G.orgs[cid] ? G.orgs[cid].n : councilName(a.place.district);
+  }
+  var NATION_CODE = { england: 'E', wales: 'W', scotland: 'S', ni: 'NI' };
+  /* Water companies that usually serve each region, shown first in the picker.
+     A guide only: water areas don't follow council boundaries. */
+  var WATER_BY_REGION = {
+    'London': ['thames-water', 'affinity-water', 'ses-water', 'northumbrian-water'],
+    'South East': ['southern-water', 'south-east-water', 'thames-water', 'affinity-water', 'ses-water', 'portsmouth-water'],
+    'East of England': ['anglian-water', 'affinity-water', 'northumbrian-water', 'south-staffs-water', 'thames-water'],
+    'South West': ['south-west-water', 'wessex-water', 'bristol-water'],
+    'West Midlands': ['severn-trent', 'south-staffs-water'],
+    'East Midlands': ['severn-trent', 'anglian-water'],
+    'North West': ['united-utilities'],
+    'North East': ['northumbrian-water', 'anglian-water'],
+    'Yorkshire and The Humber': ['yorkshire-water'],
+    'Wales': ['welsh-water', 'hafren-dyfrdwy']
+  };
+  function monthYear(d) {
+    var dt = d ? new Date(d + 'T00:00:00') : null;
+    return dt && !isNaN(dt) ? dt.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }) : '';
+  }
+  function extLink(href, text) { return '<a href="' + esc(href) + '" rel="noopener">' + text + '</a>'; }
+  /* One organisation's own steps, from the guidance file. */
+  function orgBlock(id) {
+    var o = G && G.orgs[id];
+    if (!o) return '';
+    var h = '<div class="org-guide"><p class="org-name"><b>' + esc(o.n) + '</b> ' +
+      (o.v ? '<span class="tag">Checked ' + monthYear(o.d) + '</span>' : '<span class="tag">Not confirmed yet</span>') + '</p>';
+    if (o.m && o.m.length) {
+      o.m.forEach(function (m, i) {
+        var rows = [];
+        if (m.c && m.c.length) rows.push(['How', m.c.join(', ').replace(/, ([^,]*)$/, ' or $1')]);
+        if (m.u) rows.push(['Where', extLink(m.u, 'Their name change page')]);
+        if (m.p) rows.push(['Phone', esc(m.p)]);
+        if (m.e) rows.push(['Email', '<a href="mailto:' + esc(m.e) + '">' + esc(m.e) + '</a>']);
+        if (m.f) rows.push(['Form', /^https?:\/\/\S+$/.test(m.f) ? extLink(m.f, 'Their form') : esc(m.f)]);
+        if (m.a) rows.push(['Address', esc(m.a)]);
+        if (m.pr) rows.push(['What they accept', esc(m.pr) + (m.orig ? ' (originals)' : m.cert ? ' (certified copies are fine)' : '')]);
+        if (m.fee) rows.push(['Fee', esc(m.fee)]);
+        if (m.t) rows.push(['How long', esc(m.t)]);
+        h += (i ? '<p class="org-or">Or</p>' : '') + '<dl class="org-facts">' + rows.map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('') + '</dl>';
+      });
+    } else {
+      h += '<p>We haven\'t confirmed how ' + esc(o.n) + ' handles a name change yet. Most organisations like this do it by chat, phone or an online form after security checks.' + (o.h ? ' ' + extLink(o.h, esc(o.n) + ' website') : '') + '</p>';
+    }
+    return h + '</div>';
+  }
+  /* The "Which one?" picker under a general step. */
+  function pickerBlock(itemId, a) {
+    var pk = G && G.pickers[itemId];
+    if (!pk) return '';
+    if (itemId === 'water' && (a.nation === 'scotland' || a.nation === 'ni')) return '';
+    var nat = NATION_CODE[a.nation];
+    var ids = pk.o.filter(function (id) { var o = G.orgs[id]; return o && (!o.nat || !nat || o.nat.indexOf(nat) !== -1); });
+    var chosen = (a.picks || {})[itemId] || '';
+    function opt(id) { return '<option value="' + id + '"' + (id === chosen ? ' selected' : '') + '>' + esc(G.orgs[id].n) + '</option>'; }
+    var opts = '<option value="">Choose to see their exact steps</option>';
+    var near = itemId === 'water' && a.place ? (WATER_BY_REGION[a.place.country === 'Wales' ? 'Wales' : a.place.region] || []).filter(function (id) { return ids.indexOf(id) !== -1; }) : [];
+    if (near.length) {
+      opts += '<optgroup label="Usually in your area">' + near.map(opt).join('') + '</optgroup><optgroup label="All">' + ids.filter(function (id) { return near.indexOf(id) === -1; }).map(opt).join('') + '</optgroup>';
+    } else {
+      opts += ids.map(opt).join('');
+    }
+    return '<div class="which"><label class="which-label" for="pick-' + itemId + '">' + esc(pk.q) + '</label>' +
+      '<select id="pick-' + itemId + '" data-pick="' + itemId + '">' + opts + '</select>' +
+      '<div class="which-out" id="pick-out-' + itemId + '">' + (chosen ? orgBlock(chosen) : '') + '</div></div>';
+  }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   var PHASES = [
@@ -180,11 +304,11 @@
     var ew = a.nation === 'england' || a.nation === 'wales';
     var proof;
     if (dp) proof = a.reason === 'marriage' ? 'your deed poll and marriage or civil partnership certificate' : 'your signed deed poll';
-    else if (a.reason === 'divorce') proof = 'your birth certificate, your marriage or civil partnership certificate and your final order';
+    else if (a.reason === 'divorce') proof = 'your marriage or civil partnership certificate and your final order';
     else proof = 'your marriage or civil partnership certificate';
-    var proofShort = dp ? 'deed poll' : (a.reason === 'divorce' ? 'birth certificate, marriage certificate and final order' : 'certificate');
-    function add(phase, id, title, text, tag, urgent) {
-      items.push({ phase: phase, id: id, title: title, text: text, tag: tag || '', urgent: !!urgent });
+    var proofShort = dp ? 'deed poll' : (a.reason === 'divorce' ? 'marriage certificate and final order' : 'certificate');
+    function add(phase, id, title, text, tag, urgent, org) {
+      items.push({ phase: phase, id: id, title: title, text: text, tag: tag || '', urgent: !!urgent, org: org || '' });
     }
 
     /* The deed poll checklist's own first steps: the document itself. */
@@ -210,10 +334,10 @@
       }
       add(0, 'dp-copies', 'Make several signed originals',
         'Most organisations want to see an original, not a photocopy, and post it back. Print 3 or 4 copies and sign each one with your witnesses at the same time: every signed copy is an original, so you can send to several places at once. Keep one safe at home.', 'Sign');
-      add(0, 'dp-use', 'Start using your new name, and keep proof that you do',
-        'Your deed poll shows you\'ve changed your name. HM Passport Office also wants to see that you\'re really using it, so with your passport application you send at least one document that shows your new name. From the day you sign, use your new name for everything, and keep each letter that arrives in it. You don\'t have to wait for your bank: any one of these usually works.</p>' +
+      add(0, 'dp-use', 'Start using your new name straight away',
+        'Your passport comes after the other steps. Before you apply, HM Passport Office wants to see at least one letter or document that already shows your new name, as well as your deed poll. So from the day you sign, use your new name everywhere, and keep the first letters that arrive in it. Any one of these will do:</p>' +
         PROOF_LIST + '<p>' +
-        'The steps below are in the order that gets you one of these soonest. If you\'re changing only a small part of your name, such as a spelling, the passport office may ask for two.' + link('https://www.gov.uk/changing-passport-information/names-dont-match-official-documents', 'GOV.UK: other name changes'), 'Important', true);
+        'The steps below are in the order that gets you one of these quickly. If you\'re changing only a small part of your name, such as a spelling, the passport office may ask for two.' + link('https://www.gov.uk/changing-passport-information/names-dont-match-official-documents', 'GOV.UK: other name changes'), 'Important', true);
     }
 
     /* Phase 0: before you start */
@@ -233,7 +357,7 @@
         dpText = 'A deed poll is a statement that you\'ve changed your name, signed by you and two witnesses aged 18 or over (ideally not close relatives or people you live with). You can' + link('https://www.gov.uk/change-name-deed-poll', 'write one yourself for free') + ', or enrol it with the court if you want an official record' + (a.nation === 'ni' ? ' (in Northern Ireland, at the Royal Courts of Justice)' : '') + '. Make a few signed copies.';
         dpText += ' Some organisations, including DVLA, also ask for a recent document showing your new name.';
       }
-      if (a.reason === 'divorce') dpText = 'You may not need one. HM Passport Office and many other organisations let you go back to a previous surname with your birth certificate and marriage certificate, without a final order. Banks and some others may ask for a final order or a deed poll, so until your final order arrives a deed poll is the simplest way to cover everyone. ' + dpText;
+      if (a.reason === 'divorce') dpText = 'You may not need one. HM Passport Office lets you go back to a previous surname without a final order, using your birth certificate and marriage certificate. Banks and most others ask for a final order or a deed poll, so until your final order arrives a deed poll is the simplest way to cover everyone. ' + dpText;
       if (a.reason === 'marriage') dpText = (a.name === 'meshed' ? 'A new combined surname' : 'A change to your first or middle name') + ' isn\'t covered by your marriage certificate, so you\'ll need a deed poll. ' + dpText;
       add(0, 'deedpoll', has(a.docs, 'deedpoll') ? 'Check your deed poll' : 'Make your deed poll', dpText + link('/guides/do-i-need-a-deed-poll/', 'Deed poll guide'), 'First');
     } else if (a.reason === 'marriage' && a.name === 'double') {
@@ -244,7 +368,7 @@
       var copyText = a.reason === 'marriage'
         ? 'Order 2 or 3 extra official copies of your certificate, so you can post to several places at once and never risk your only one. ' + (a.nation === 'scotland' ? 'Order them from National Records of Scotland or your local registrar.' : a.nation === 'ni' ? 'Order them from the General Register Office for Northern Ireland.' : 'Order them from the register office where you married, or' + link('https://www.gov.uk/order-copy-birth-death-marriage-certificate', 'from the General Register Office') + ' (£12.50 each).') + ' Photocopies aren\'t accepted by DVLA or the passport office.'
         : 'Ask the court for an extra copy of your final order, and order an extra copy of your marriage certificate' + link('https://www.gov.uk/order-copy-birth-death-marriage-certificate', 'from the General Register Office') + ', so you can post to several places at once.';
-      add(0, 'copies', 'Order extra copies of your certificate', copyText, 'Online');
+      add(0, 'copies', a.reason === 'divorce' ? 'Order extra copies of your marriage certificate and final order' : 'Order extra copies of your certificate', copyText, 'Online');
     }
     if (has(a.docs, 'abroad')) {
       add(0, 'abroad', 'Check your certificate from abroad',
@@ -265,10 +389,19 @@
         'Travel on your current passport, with tickets in the same name. Send it off for a new one when you\'re back, as you won\'t have it while it\'s being processed.', 'Timing', true);
     }
     if (a.reason === 'divorce' && !dp) {
-      add(0, 'divorce-use', 'Start using your name again, and keep proof that you do',
-        'Your certificates show your right to go back to your previous surname. HM Passport Office also wants to see that you\'re really using it, so with your passport application you send at least one document that shows the name. From now on, use it for everything, and keep each letter that arrives in it. You don\'t have to wait for your bank: any one of these usually works.</p>' +
+      add(0, 'divorce-use', 'Start using the name you\'re going back to',
+        'Your passport is the last thing to change. Before you apply, HM Passport Office wants to see at least one letter or document that already shows the name you\'re going back to. So from today, use that name everywhere, and keep the first letters that arrive in it. Any one of these will do:</p>' +
         PROOF_LIST + '<p>' +
-        'The steps below are in the order that gets you one of these soonest, so your passport comes near the end.' + link('https://www.gov.uk/changing-passport-information', 'GOV.UK: passport name change'), 'Important', true);
+        'The steps below are in the order that gets you one of these quickly.' + link('https://www.gov.uk/changing-passport-information', 'GOV.UK: passport name change'), 'Important', true);
+    }
+    if (a.reason === 'divorce' && !dp && hasPass) {
+      var earlier = a.prev === 'earlier';
+      var orderFrom = a.nation === 'scotland' ? ' from' + link('https://www.nrscotland.gov.uk/', 'National Records of Scotland') : a.nation === 'ni' ? ' from' + link('https://www.nidirect.gov.uk/services/order-birth-certificate-online', 'GRO Northern Ireland') : ' from' + link('https://www.gov.uk/order-copy-birth-death-marriage-certificate', 'the General Register Office');
+      add(0, 'birth-cert', earlier ? 'Find your birth certificate and your earlier marriage certificate' : 'Find your birth certificate',
+        (earlier
+          ? 'You need these for your passport. Going back to a surname from an earlier marriage, HM Passport Office wants to see how each name links to the next: your birth certificate, the certificate from your earlier marriage or civil partnership (which shows the name you\'re going back to), and your most recent marriage certificate. Almost everywhere else, your most recent marriage certificate and final order are enough, because that certificate shows the surname you used before. We say below where a birth certificate is also asked for. If you can\'t find one, order a copy now, as it can take a few weeks'
+          : 'You need it for your passport: HM Passport Office asks for it when you go back to a previous surname. Almost everywhere else, your marriage certificate and final order are enough, and we say below where it\'s also asked for. If you can\'t find it, order a copy now, as it can take a few weeks') +
+        orderFrom + '.', 'Check');
     }
     add(0, 'inventory', 'Make a list of everywhere that has your name',
       'This checklist covers the main ones. To catch the rest, look through a few months of bank statements and search your email for "account", "policy" and "membership". Keep a note of what you send, where and when.', 'List');
@@ -282,7 +415,7 @@
         pText = 'Do this once a few of the steps above are done. Apply online (£102) or by post (£115.50). Send an original signed ' + (a.nation === 'scotland' ? 'deed of change of name or statutory declaration' : 'deed poll') + ', proof of any earlier name changes (such as your marriage certificate), and at least one document showing you\'re using your new name, such as a payslip, a letter from HMRC, your employer or your council, or your updated driving licence. Don\'t book travel in your new name until the new passport arrives, as its number will be different.';
         if (has(a.life, 'visa')) pText += ' A visa in your old passport may stop being valid, so check with whoever issued it first.';
       } else if (a.reason === 'divorce' && !dp) {
-        pText = 'Do this once a few of the steps above are done. Going back to a previous surname, HM Passport Office wants a document showing you already use the name, such as a payslip, a letter from HMRC, your employer or your council, or your updated driving licence (see the proof list in step 1). Apply online (£102) or by post (£115.50) and send your birth certificate, your marriage certificate showing both names, a signed statement that you\'ve gone back to your previous name for all purposes, and that document.';
+        pText = 'Do this once a few of the steps above are done. Going back to a previous surname, HM Passport Office wants a document showing you already use the name, such as a payslip, a letter from HMRC, your employer or your council, or your updated driving licence (see the proof list in step 1). Apply online (£102) or by post (£115.50) and send your birth certificate, ' + (a.prev === 'earlier' ? 'the certificate from your earlier marriage (it links your birth surname to the name you\'re going back to), your most recent marriage certificate showing both names,' : 'your marriage certificate showing both names,') + ' a signed statement that you\'ve gone back to your previous name for all purposes, and that document.';
       } else {
         pText = 'Apply online (£102) or by post (£115.50) with ' + proof + ' and your current passport. Either way, your documents go by post and are sent back to you.';
       }
@@ -310,15 +443,20 @@
       add(2, 'v5c', 'Update your car\'s log book (V5C)',
         'Free, by post. Write your new name in the change of details section of your V5C and post it to DVLA, Swansea SA99 1BA, with a short covering letter. You can be fined up to £1,000 if it\'s out of date.' + link('/guides/driving-licence-name-change/', 'How to do it'), 'Post', true);
     }
-    add(2, 'vote', 'Update the electoral register',
-      'Register to vote again with your new name. It takes about 5 minutes and you\'ll need your National Insurance number.' + link('https://www.gov.uk/register-to-vote', 'GOV.UK: register to vote'), 'Online');
+    if (a.nation === 'ni') {
+      add(2, 'vote', 'Update the electoral register', 'In Northern Ireland the electoral register is run by the Electoral Office.', 'Online', false, 'eoni');
+    } else {
+      add(2, 'vote', 'Update the electoral register',
+        'Register to vote again with your new name. It takes about 5 minutes and you\'ll need your National Insurance number.' + (a.place && a.place.district ? ' Your application goes to ' + esc(councilFor(a)) + '\'s electoral services team, who may write to you to confirm.' : '') + link('https://www.gov.uk/register-to-vote', 'GOV.UK: register to vote'), 'Online');
+    }
     if (has(a.life, 'benefits')) {
       add(2, 'benefits', 'Tell the benefits you get',
         'Universal Credit: report it in your online journal. Child Benefit: online, by phone or letter. State Pension: call or write to the Pension Service. Some may ask to see ' + proof + '.' + link('https://www.gov.uk/report-benefits-change-circumstances', 'GOV.UK: report a change'), 'Online or phone');
     }
     if (has(a.life, 'studentloan')) {
-      add(2, 'slc', 'Tell the Student Loans Company',
-        'Update your details in your online account or call them. They may ask for a copy of ' + proof + '.', 'Online or phone');
+      var sf = { england: ['Student Finance England', 'student-finance-england'], wales: ['Student Finance Wales', ''], scotland: ['SAAS (Student Awards Agency Scotland)', 'saas'], ni: ['Student Finance NI', ''] }[a.nation] || ['the Student Loans Company', 'slc'];
+      add(2, 'slc', 'Tell ' + sf[0],
+        'Your loan is repaid through the Student Loans Company. Update your details in your online account or call them. They may ask for a copy of ' + proof + '.', 'Online or phone', false, sf[1] || 'slc');
     }
     if (has(a.life, 'visa')) {
       add(2, 'ukvi', 'Update your UKVI account',
@@ -329,7 +467,7 @@
     var banks = {
       lloyds: ['Lloyds, Halifax or Bank of Scotland', 'Fill in their change of name form, signed in your old and new names, and take it to a branch or post it by recorded delivery with your original or certified ' + proofShort + '. One change covers all their brands, including MBNA.', 'Branch or post'],
       hsbc: ['HSBC', 'Visit a branch with photo ID in your previous name and ' + proof + '.', 'Branch'],
-      natwest: ['NatWest or RBS', 'Use the change of name form in the app, then email a photo of ' + proof + '. Or phone or visit a branch. Takes 2 to 4 working days.', 'App'],
+      natwest: ['NatWest or RBS', 'Use the change of name form in the app, then email a photo of ' + proof + (a.reason === 'divorce' && !dp ? '. Going back to a previous name, they also ask for your birth certificate' : '') + '. Or phone or visit a branch. Takes 2 to 4 working days.', 'App'],
       barclays: ['Barclays', 'Visit a branch, or post their change of name form with ' + proof + '. Barclaycard is separate: send clear copies (not originals) by letter.', 'Branch or post'],
       nationwide: ['Nationwide', 'Visit a branch, or post their form with a certified copy of ' + proof + '. Don\'t post originals. Virgin Money accounts need a separate request.', 'Branch or post'],
       santander: ['Santander', 'Check their website for how they want to be told. Most high street banks want to see ' + proof + ' in a branch or by post.', 'Varies'],
@@ -344,7 +482,7 @@
     if (has(a.life, 'employed')) add(3, 'employer', 'Your employer and payroll', 'Email HR with a copy of ' + proof + ', after you\'ve told HMRC. Ask them to update workplace benefits like health and life cover too.', 'Email');
     if (has(a.life, 'director')) add(3, 'companies-house', 'Tell Companies House', 'Directors must report a name change within 14 days. It\'s free online, or by post with form CH01. Update the company\'s own records too.' + link('https://www.gov.uk/file-changes-to-a-company-with-companies-house', 'GOV.UK: Companies House'), 'Online', true);
     if (has(a.accts, 'wpension')) add(3, 'wpension', 'Your workplace pension', 'Often updated through payroll. If not, use the provider\'s online account, which may ask for a certified copy of ' + proof + '.', 'Online');
-    if (has(a.accts, 'ppension')) add(3, 'ppension', 'Personal and old workplace pensions', 'Mostly by post, with a signed letter or form and a certified copy of ' + proof + '. Old pensions are easy to forget, so check old payslips.', 'Post');
+    if (has(a.accts, 'ppension')) add(3, 'ppension', 'Personal and old workplace pensions', 'Mostly by post, with a signed letter or form and a certified copy of ' + proof + '. Old pensions are easy to forget, so check old payslips. To find the contact details of a pension from an old job, use the free government Pension Tracing Service.' + link('https://www.gov.uk/find-pension-contact-details', 'GOV.UK: find pension contact details'), 'Post');
     if (has(a.accts, 'invest')) add(3, 'invest', 'ISAs and investments', 'Usually an online upload or post with a certified copy of ' + proof + '.', 'Online or post');
     if (has(a.accts, 'bonds')) add(3, 'bonds', 'Premium Bonds (NS&I)', 'In your NS&I online account or by post, with ' + proof + '.', 'Online or post');
     if (has(a.accts, 'paypal')) add(3, 'paypal', 'PayPal, Wise and similar', 'In your account settings, usually with an upload of your new ID or ' + proof + '.', 'Online');
@@ -357,10 +495,26 @@
     if (has(a.accts, 'healthins')) add(4, 'healthins', 'Private health insurance', 'In your online account or by phone. They may ask for a copy of ' + proof + '.', 'Online or phone');
     if (has(a.accts, 'homeins')) add(4, 'homeins', 'Home and contents insurance', 'Online or by phone with your policy number. Pet and gadget cover too.', 'Online or phone');
     if (has(a.accts, 'lifeins')) add(4, 'lifeins', 'Life cover', 'Usually a signed letter and a certified copy of ' + proof + ', by post or secure upload.', 'Post');
-    add(passPhase === 3 ? 3 : 4, 'council', 'Council tax', 'Use the online form on your council\'s website. Some councils ask for a copy of ' + proof + '.', 'Online');
+    var cPhase = passPhase === 3 ? 3 : 4;
+    var scotWater = a.nation === 'scotland' ? ' In Scotland your water charges are on the same bill, so this covers water too.' : '';
+    if (a.nation === 'ni') {
+      add(cPhase, 'council', 'Rates', 'Northern Ireland has rates instead of council tax, collected by Land and Property Services.', 'Online', false, 'ni-rates');
+    } else if (a.place && a.place.district) {
+      var cName = councilName(a.place.district);
+      var cid = G && G.councils[councilKey(a.place.district)];
+      var co = cid && G.orgs[cid];
+      if (co && co.v) add(cPhase, 'council', 'Council tax: ' + co.n, 'Your council\'s own steps:' + scotWater, 'Online', false, cid);
+      else add(cPhase, 'council', 'Council tax: ' + cName, 'We haven\'t checked ' + esc(cName) + '\'s process yet. Most councils have a change of details or change of name form on their website, in the council tax section. Some ask for a copy of ' + proof + '.' + scotWater + (co && co.h ? ' ' + extLink(co.h, esc(cName) + ' website') : link('https://www.gov.uk/find-local-council', 'Find your council\'s website')), 'Online');
+    } else {
+      add(cPhase, 'council', 'Council tax', 'Use the online form on your council\'s website. Some councils ask for a copy of ' + proof + '.' + scotWater + link('https://www.gov.uk/find-local-council', 'Find your council\'s website'), 'Online');
+    }
     if (has(a.life, 'rent')) add(4, 'landlord', 'Your landlord or letting agent', 'Email them a copy of ' + proof + '.', 'Email');
     if (has(a.accts, 'energy')) add(4, 'energy', 'Gas and electricity', 'Usually by chat, email or phone, not in the app. They may ask for a copy of ' + proof + '.', 'Chat or phone');
-    if (has(a.accts, 'water')) add(4, 'water', 'Water', 'Online form or phone, with your account number.', 'Online or phone');
+    if (has(a.accts, 'water')) {
+      if (a.nation === 'scotland') add(4, 'water', 'Water', 'Your water charges are on your council tax bill, so updating your council tax covers it.', 'Covered');
+      else if (a.nation === 'ni') add(4, 'water', 'Water', 'Homes in Northern Ireland don\'t get water bills, so there\'s usually nothing to update.', 'Skip');
+      else add(4, 'water', 'Water', 'Online form or phone, with your account number.', 'Online or phone');
+    }
     if (has(a.accts, 'broadband')) add(4, 'broadband', 'Broadband and TV', 'By chat or phone after security checks.', 'Chat or phone');
     if (has(a.accts, 'mobile')) add(4, 'mobile', 'Mobile phone', 'By chat, phone or in store. Some ask to see your new ID.', 'Chat or phone');
     if (has(a.accts, 'tv')) add(4, 'tv', 'TV Licence', 'Online with your licence number, your old surname and postcode. No documents needed.' + link('https://www.tvlicensing.co.uk/', 'TV Licensing'), 'Online');
@@ -372,7 +526,7 @@
       else if (a.nation === 'scotland') add(5, 'land', 'Registers of Scotland', 'Ask Registers of Scotland how to update your name on your property\'s title. It\'s optional but makes selling easier.', 'Varies');
       else add(5, 'land', 'Land and Property Services', 'Ask Land and Property Services how to update your name on your property\'s title. It\'s optional but makes selling easier.', 'Varies');
     }
-    if (has(a.life, 'regulated')) add(5, 'regulator', 'Your professional register', 'Bodies like the NMC, GMC, HCPC, SRA or Teaching Regulation Agency usually take an upload of a certified copy of ' + proof + ' in your online account.', 'Online');
+    if (has(a.life, 'regulated')) add(5, 'regulator', 'Your professional register', 'Bodies like the NMC, GMC, HCPC, SRA or Teaching Regulation Agency usually take an upload of a certified copy of ' + proof + ' in your online account.' + (a.reason === 'divorce' && !dp ? ' The Teaching Regulation Agency also asks for your birth certificate.' : ''), 'Online');
     if (has(a.life, 'selfemp')) add(5, 'selfemp', 'Clients and invoices', 'Update your invoices, email signature and the bank details your clients hold.', 'Self-service');
     if (has(a.life, 'will')) add(5, 'will', 'Your will and lasting power of attorney', (a.reason === 'marriage' && a.nation !== 'scotland' ? 'In England, Wales and Northern Ireland, getting married usually cancels an earlier will, so you may need a new one anyway. ' : '') + 'Speak to a solicitor about updating them.', 'Solicitor');
     if (has(a.accts, 'airline')) add(5, 'airline', 'Airline and rail accounts', 'Update frequent flyer accounts once your new passport arrives. Railcards may need reissuing.', 'Online');
@@ -410,6 +564,10 @@
     emailForm.hidden = emailSent();
     document.getElementById('email-list-done').hidden = !emailSent();
     document.getElementById('result-title').textContent = TITLE;
+    var remText = document.getElementById('reminders-text');
+    if (remText) remText.textContent = a.reason === 'marriage' && a.wedding
+      ? 'Also send me a few reminders, timed around my wedding date, about the steps that are left.'
+      : 'Also send me a few reminders about the steps that are left.';
 
     var items = buildItems(a);
     var post = items.filter(function (i) { return /Post|Branch/.test(i.tag); }).length;
@@ -430,7 +588,7 @@
           '<div><label for="t-' + it.id + '"><b>' + esc(it.title) + '</b></label>' +
           (it.tag ? ' <span class="tag">' + esc(it.tag) + '</span>' : '') +
           (it.urgent ? ' <span class="tag urgent">Do soon</span>' : '') +
-          '<p>' + it.text + '</p></div></li>';
+          '<p>' + it.text + '</p>' + (it.org ? orgBlock(it.org) : '') + pickerBlock(it.id, a) + '</div></li>';
       });
       html += '</ul></section>';
     });
@@ -441,6 +599,15 @@
   }
 
   document.getElementById('result-list').addEventListener('change', function (e) {
+    var pick = e.target.getAttribute('data-pick');
+    if (pick && state.answers) {
+      state.answers.picks = state.answers.picks || {};
+      if (e.target.value) state.answers.picks[pick] = e.target.value; else delete state.answers.picks[pick];
+      document.getElementById('pick-out-' + pick).innerHTML = e.target.value ? orgBlock(e.target.value) : '';
+      save();
+      pushSoon();
+      return;
+    }
     var id = e.target.getAttribute('data-id');
     if (!id) return;
     if (e.target.checked) state.ticks[id] = 1; else delete state.ticks[id];
@@ -460,10 +627,14 @@
   function describe(a) {
     var parts = ['reason: ' + a.reason];
     if (a.name) parts.push('name: ' + a.name);
+    if (a.prev) parts.push('going back to: ' + a.prev);
     if (a.order) parts.push('final order: ' + a.order);
     if (a.change) parts.push('changing: ' + a.change);
     if (a.dpstatus) parts.push('deed poll: ' + a.dpstatus);
     parts.push('nation: ' + a.nation, 'stage: ' + a.stage, 'trip: ' + a.trip);
+    if (a.place && a.place.district) parts.push('council: ' + a.place.district);
+    var pk = Object.keys(a.picks || {}).map(function (k) { return a.picks[k]; });
+    if (pk.length) parts.push('providers: ' + pk.join(' '));
     if (a.docs.length) parts.push('has: ' + a.docs.join(' '));
     if (a.life.length) parts.push('life: ' + a.life.join(' '));
     if (a.accts.length) parts.push('accounts: ' + a.accts.join(' '));
@@ -593,6 +764,13 @@
     acct.ready.then(pull);
     acct.onChange(pull);
   }
+
+  /* ---------- named organisations' steps ---------- */
+  fetch('/check/guidance.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (g) {
+    if (!g) return;
+    G = g;
+    if (!result.hidden && state.answers && state.answers.reason) render(state.answers, false);
+  }).catch(function () { /* the general steps still show */ });
 
   /* ---------- start ---------- */
   var fromLink = null;
