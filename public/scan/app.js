@@ -333,7 +333,7 @@
     if (busy) return;
     setError('');
     var sinceMs = $('since').value ? Date.parse($('since').value) : NaN;
-    if (!isFinite(sinceMs)) sinceMs = Date.now() - 730 * DAY;
+    if (!isFinite(sinceMs)) sinceMs = Date.now() - 365 * DAY;
     if (sinceMs > Date.now() - DAY) { setError('Please pick a date in the past.'); return; }
     /* Confirmations count from the same date. The sample inbox uses 30 days ago so it shows some. */
     var started = demo ? Date.now() - 30 * DAY : sinceMs;
@@ -735,7 +735,7 @@
       var d = new Date(); d.setFullYear(d.getFullYear() - y);
       $('since').value = d.toISOString().slice(0, 10);
     };
-    setYears(2);
+    setYears(1);
     $('since').max = new Date().toISOString().slice(0, 10);
     Array.prototype.forEach.call(document.querySelectorAll('[data-years]'), function (b) {
       b.addEventListener('click', function () { setYears(Number(b.getAttribute('data-years'))); });
