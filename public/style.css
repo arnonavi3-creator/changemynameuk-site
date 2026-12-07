@@ -683,3 +683,23 @@ header.site-centered .main-nav { font-size: 18px; }
 .inbox-st.old { color: var(--wax); }
 .inbox-st.ok { color: var(--muted); }
 .inbox-rest .inbox-orgs { padding: 0 4px; }
+
+/* Checklist: postcode question and "Which one?" pickers (Dec 2026) */
+.quiz .postcode-input { display: block; width: 100%; max-width: 260px; margin-top: 12px; padding: 12px 14px; font: inherit; font-size: 17px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.quiz .postcode-input::placeholder { text-transform: none; letter-spacing: 0; color: var(--muted); }
+.todo-item .which { margin-top: 12px; }
+.todo-item .which-label { display: block; font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 6px; cursor: default; }
+.todo-item .which select { width: 100%; max-width: 420px; padding: 10px 12px; font: inherit; font-size: 15px; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.todo-item .org-guide { margin-top: 12px; padding: 14px 16px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.todo-item .org-guide .org-name { margin: 0 0 8px; color: var(--ink); }
+.todo-item .org-guide .org-or { margin: 10px 0 6px; font-size: 13px; font-weight: 600; color: var(--wax); }
+.todo-item .org-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 14px; margin: 0; font-size: 14px; line-height: 1.55; }
+.todo-item .org-facts dt { font-weight: 600; color: var(--ink); }
+.todo-item .org-facts dd { margin: 0; color: var(--muted); overflow-wrap: anywhere; }
+@media (max-width: 767px) {
+  .todo-item .org-facts { grid-template-columns: 1fr; gap: 0; }
+  .todo-item .org-facts dd { margin-bottom: 6px; }
+}
+@media print {
+  .todo-item .which select, .todo-item .which-label { display: none; }
+}
