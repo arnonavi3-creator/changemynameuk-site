@@ -189,6 +189,10 @@
     return String(name).toLowerCase().replace(/^(royal borough of|london borough of)\s+/, '').replace(/\b(borough|district|city|corporation|council)\b/g, '').replace(/[^a-z]/g, '');
   }
   function councilName(d) { return /council|corporation/i.test(d) ? d : (d === 'City of London' ? 'City of London Corporation' : d + ' council'); }
+  function councilFor(a) {
+    var cid = a.place && G && G.councils[councilKey(a.place.district)];
+    return cid && G.orgs[cid] ? G.orgs[cid].n : councilName(a.place.district);
+  }
   var NATION_CODE = { england: 'E', wales: 'W', scotland: 'S', ni: 'NI' };
   /* Water companies that usually serve each region, shown first in the picker.
      A guide only: water areas don't follow council boundaries. */
@@ -330,10 +334,10 @@
       }
       add(0, 'dp-copies', 'Make several signed originals',
         'Most organisations want to see an original, not a photocopy, and post it back. Print 3 or 4 copies and sign each one with your witnesses at the same time: every signed copy is an original, so you can send to several places at once. Keep one safe at home.', 'Sign');
-      add(0, 'dp-use', 'Start using your new name, and keep proof that you do',
-        'Your deed poll shows you\'ve changed your name. HM Passport Office also wants to see that you\'re really using it, so with your passport application you send at least one document that shows your new name. From the day you sign, use your new name for everything, and keep each letter that arrives in it. You don\'t have to wait for your bank: any one of these usually works.</p>' +
+      add(0, 'dp-use', 'Start using your new name straight away',
+        'Your passport comes after the other steps. Before you apply, HM Passport Office wants to see at least one letter or document that already shows your new name, as well as your deed poll. So from the day you sign, use your new name everywhere, and keep the first letters that arrive in it. Any one of these will do:</p>' +
         PROOF_LIST + '<p>' +
-        'The steps below are in the order that gets you one of these soonest. If you\'re changing only a small part of your name, such as a spelling, the passport office may ask for two.' + link('https://www.gov.uk/changing-passport-information/names-dont-match-official-documents', 'GOV.UK: other name changes'), 'Important', true);
+        'The steps below are in the order that gets you one of these quickly. If you\'re changing only a small part of your name, such as a spelling, the passport office may ask for two.' + link('https://www.gov.uk/changing-passport-information/names-dont-match-official-documents', 'GOV.UK: other name changes'), 'Important', true);
     }
 
     /* Phase 0: before you start */
@@ -443,7 +447,7 @@
       add(2, 'vote', 'Update the electoral register', 'In Northern Ireland the electoral register is run by the Electoral Office.', 'Online', false, 'eoni');
     } else {
       add(2, 'vote', 'Update the electoral register',
-        'Register to vote again with your new name. It takes about 5 minutes and you\'ll need your National Insurance number.' + (a.place && a.place.district ? ' Your application goes to ' + esc(councilName(a.place.district)) + '\'s electoral services team, who may write to you to confirm.' : '') + link('https://www.gov.uk/register-to-vote', 'GOV.UK: register to vote'), 'Online');
+        'Register to vote again with your new name. It takes about 5 minutes and you\'ll need your National Insurance number.' + (a.place && a.place.district ? ' Your application goes to ' + esc(councilFor(a)) + '\'s electoral services team, who may write to you to confirm.' : '') + link('https://www.gov.uk/register-to-vote', 'GOV.UK: register to vote'), 'Online');
     }
     if (has(a.life, 'benefits')) {
       add(2, 'benefits', 'Tell the benefits you get',
