@@ -267,3 +267,20 @@ test('nameInBody shows where the surname was found when there is no greeting', (
   const r = E.nameInBody('Your statement is ready.\nAccount holder: Ms S Taylor\nThanks', 'Taylor', 'Rivers');
   assert.deepStrictEqual(r, { status: 'old', greeting: '', line: 'Account holder: Ms S Taylor' });
 });
+
+test('double-barrelled surnames: one surname inside the other counts once', () => {
+  // Going back: Smith-Ogden -> Ogden
+  assert.strictEqual(E.nameStatus('Ms C Smith-Ogden', 'Smith-Ogden', 'Ogden'), 'old');
+  assert.strictEqual(E.nameStatus('Ms C Smith Ogden', 'Smith-Ogden', 'Ogden'), 'old');
+  assert.strictEqual(E.nameStatus('Ms C Ogden', 'Smith-Ogden', 'Ogden'), 'new');
+  assert.strictEqual(E.nameInBody('Dear Ms Smith-Ogden,\nYour bill.', 'Smith-Ogden', 'Ogden').status, 'old');
+  assert.strictEqual(E.nameInBody('Dear Ms Ogden,\nYour bill.', 'Smith-Ogden', 'Ogden').status, 'new');
+  assert.strictEqual(E.nameInBody('Your bill.\nAccount holder: Catryn Smith-Ogden', 'Smith-Ogden', 'Ogden').status, 'old');
+  // Adding a name: Ogden -> Smith-Ogden
+  assert.strictEqual(E.nameStatus('Mrs Smith-Ogden', 'Ogden', 'Smith-Ogden'), 'new');
+  assert.strictEqual(E.nameStatus('Mrs Ogden', 'Ogden', 'Smith-Ogden'), 'old');
+  assert.strictEqual(E.nameInBody('Dear Mrs Smith-Ogden,\nYour bill.', 'Ogden', 'Smith-Ogden').status, 'new');
+  assert.strictEqual(E.nameInBody('Dear Mrs Ogden,\nYour bill.', 'Ogden', 'Smith-Ogden').status, 'old');
+  // Dropping the first half: Ogden-Smith -> Smith
+  assert.strictEqual(E.nameStatus('C Ogden-Smith', 'Ogden-Smith', 'Smith'), 'old');
+});

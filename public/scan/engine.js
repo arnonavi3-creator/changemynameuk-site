@@ -52,12 +52,32 @@
   /* Which surname does a name use? -> 'new' | 'old' | 'unknown'.
      Double-barrelled new names count as new when the full new surname is there. */
   function nameStatus(name, oldSurname, newSurname) {
-    var n = ' ' + norm(name).replace(/-/g, ' ') + ' ';
-    if (!n.trim()) return 'unknown';
-    function has(x) { var v = norm(x).replace(/-/g, ' '); return v && n.indexOf(' ' + v + ' ') >= 0; }
-    if (names(newSurname).some(has)) return 'new';
-    if (names(oldSurname).some(has)) return 'old';
+    if (!norm(name)) return 'unknown';
+    var f = surnamesIn(name, oldSurname, newSurname);
+    if (f.hasNew) return 'new';
+    if (f.hasOld) return 'old';
     return 'unknown';
+  }
+
+  /* Which of the surnames appear in a piece of text? The longest surname is looked for
+     first and taken out before the shorter ones, so with double-barrelled names one
+     surname inside the other doesn't count twice: going from "Smith-Ogden" back to "Ogden",
+     "Ms Smith-Ogden" is the old name only; going from "Ogden" to "Smith-Ogden",
+     "Mrs Smith-Ogden" is the new name only. */
+  function surnamesIn(text, oldSurname, newSurname) {
+    var list = names(oldSurname).map(function (x) { return { s: x, old: true }; })
+      .concat(names(newSurname).map(function (x) { return { s: x, old: false }; }));
+    list.forEach(function (x) { x.parts = fold(x.s).trim().split(/[- ]+/).length; x.len = fold(x.s).replace(/'/g, '').trim().length; });
+    list.sort(function (a, b) { return (b.parts - a.parts) || (b.len - a.len); });
+    var t = fold(text);
+    var out = { hasOld: false, hasNew: false };
+    list.forEach(function (x) {
+      var re = wordRe(x.s);
+      if (!re || !re.test(t)) return;
+      if (x.old) out.hasOld = true; else out.hasNew = true;
+      t = t.replace(new RegExp(re.source, 'gi'), '$1 ');
+    });
+    return out;
   }
 
   /* ---------- Reading the name in an email's text ---------- */
@@ -121,10 +141,9 @@
     var greeting = g ? (g[1] + ' ' + g[2]).trim().slice(0, 60) : '';
     var o = names(oldSurname).map(wordRe), n = names(newSurname).map(wordRe);
     function judge(s) {
-      s = fold(s);
-      var hasNew = n.some(function (r) { return r && r.test(s); }), hasOld = o.some(function (r) { return r && r.test(s); });
-      if (hasNew && !hasOld) return 'new';
-      if (hasOld && !hasNew) return 'old';
+      var f = surnamesIn(s, oldSurname, newSurname);
+      if (f.hasNew && !f.hasOld) return 'new';
+      if (f.hasOld && !f.hasNew) return 'old';
       return 'unknown';
     }
     var status = greeting ? judge(greeting) : 'unknown';
