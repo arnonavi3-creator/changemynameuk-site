@@ -675,6 +675,15 @@ header.site-centered .main-nav { font-size: 18px; }
 .eyebrow, .path-tag, .inst-h, .foot-h { font-size: 14px; letter-spacing: .12em; }
 .story .eyebrow { font-size: 18px; }
 
+/* Organisations found by the inbox scanner, shown inside the checklist */
+.inbox-found { margin-top: 10px; padding: 10px 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; }
+.inbox-label { margin: 0 0 4px !important; font-size: 13px !important; font-weight: 600; color: var(--ink) !important; }
+.inbox-orgs { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.8; }
+.inbox-st { font-size: 12px; margin-left: 6px; white-space: nowrap; }
+.inbox-st.old { color: var(--wax); }
+.inbox-st.ok { color: var(--muted); }
+.inbox-rest .inbox-orgs { padding: 0 4px; }
+
 /* Checklist: postcode question and "Which one?" pickers (Dec 2026) */
 .quiz .postcode-input { display: block; width: 100%; max-width: 260px; margin-top: 12px; padding: 12px 14px; font: inherit; font-size: 17px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm); }
 .quiz .postcode-input::placeholder { text-transform: none; letter-spacing: 0; color: var(--muted); }
