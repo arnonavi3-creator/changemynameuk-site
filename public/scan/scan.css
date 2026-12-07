@@ -72,3 +72,22 @@ button:disabled:hover { background: var(--accent); border-color: var(--accent); 
 .check-line { display: block; padding-left: 28px; text-indent: -28px; }
 .check-line input { margin: 0 10px 0 0; vertical-align: -2px; }
 .bg-status { margin: 10px 0 0; }
+/* Scanning animation: envelopes slide past a magnifying glass; ones from organisations are rose. */
+.scan-anim { position: relative; height: 110px; overflow: hidden; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-sm); margin: 16px 0 4px; }
+.scan-env { position: absolute; top: 39px; left: 0; opacity: 0; animation: scan-slide 5.6s linear infinite; }
+.scan-env rect { fill: #FFFFFF; stroke: var(--ink); stroke-width: 2; }
+.scan-env path { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.scan-env.is-org rect { fill: var(--blush); stroke: var(--cta); }
+.scan-env.is-org path { stroke: var(--cta); }
+.scan-env.e2 { animation-delay: 1.4s; }
+.scan-env.e3 { animation-delay: 2.8s; }
+.scan-env.e4 { animation-delay: 4.2s; }
+.scan-lens { position: absolute; left: calc(50% - 36px); top: 14px; animation: scan-lens 2.2s ease-in-out infinite; }
+.scan-lens circle { fill: rgba(250, 249, 246, .55); stroke: var(--ink); stroke-width: 4; }
+.scan-lens path { stroke: var(--ink); stroke-width: 6; stroke-linecap: round; }
+@keyframes scan-slide { 0% { left: -50px; opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+@keyframes scan-lens { 0%, 100% { transform: translateX(-6px); } 50% { transform: translateX(6px); } }
+@media (prefers-reduced-motion: reduce) {
+  .scan-env, .scan-lens { animation: none; }
+  .scan-env.e2 { opacity: 1; left: calc(50% - 110px); }
+}
