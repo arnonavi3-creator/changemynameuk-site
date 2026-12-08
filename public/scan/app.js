@@ -821,6 +821,7 @@
     token = null;
     tokenExpires = 0;
     state = null;
+    $('back-wrap').hidden = true;
     try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ }
     setError('');
     show('intro');
@@ -839,6 +840,17 @@
     $('cancel-btn').addEventListener('click', function () { if (abort) abort.abort(); });
     $('check-btn').addEventListener('click', checkNow);
     $('forget-btn').addEventListener('click', forget);
+    $('rescan-btn').addEventListener('click', function () {
+      if (busy) return;
+      if (state) {
+        $('old-surname').value = state.oldSurname || '';
+        $('new-surname').value = state.newSurname || '';
+      }
+      setError('');
+      $('back-wrap').hidden = !state;
+      show('intro');
+    });
+    $('back-btn').addEventListener('click', function () { if (state) { render(); show('tracker'); } });
     $('tracker').addEventListener('click', act);
     $('help-consent').addEventListener('change', function () { $('help-send').disabled = !this.checked || !helpItems().length; });
     $('help-send').addEventListener('click', sendHelp);
