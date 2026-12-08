@@ -12,7 +12,7 @@ const SITE = 'https://changemynameuk.com/check/';
 const DEED_POLL_SITE = 'https://changemynameuk.com/deed-poll/checklist/';
 
 // Company details every business email must show (Companies Act 2006).
-const COMPANY_LINE = 'Change My Name UK is a trading name of Paperlight Ltd, registered in England and Wales, company number 17621521. Registered office: Flat 3 The Nautilus Building, 3 Myddelton Passage, London EC1R 1XW, UK.';
+const COMPANY_LINE = 'Change My Name UK is a trading name of Paperlight Ltd, registered in England and Wales, company number 17621521.';
 
 export function buildListLink(raw) {
   /* Only ever link to our own checklists. We keep the answers part (#a=...)

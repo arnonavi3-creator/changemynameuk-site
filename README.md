@@ -70,7 +70,7 @@ If you plan to use an email address on the domain (like hello@changemynameuk.com
 
 ## Before going live
 
-- Company details (Paperlight Ltd, company number 17621521, registered office) appear in the footer, about page, privacy notice and the checklist email (`netlify/functions/submission-created.mjs`). Change all four together if the registered office moves.
+- Company details (Paperlight Ltd, company number 17621521; no address, at Avi's request) appear in the footer, about page, privacy notice and the checklist email (`netlify/functions/submission-created.mjs`). Change all four together.
 - Add the ICO registration number to `privacy.html`.
 - Set up the hello@changemynameuk.com mailbox, or change the address.
 - Add the founder section on `/about/` and have a solicitor review `/terms/`.
