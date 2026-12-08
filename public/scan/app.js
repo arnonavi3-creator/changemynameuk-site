@@ -190,10 +190,11 @@
   /* ---------- Senders not on our list that still use the old surname ---------- */
 
   function scanOthers(sinceMs, signal, onProgress) {
-    if (!state.oldSurname) return Promise.resolve(0);
+    if (!state.oldSurname) { state.othersInfo = { skipped: 'no-surname', at: Date.now() }; return Promise.resolve(0); }
     state.others = state.others || {};
     var acc = {};
     var r = reader();
+    var info = state.othersInfo = { read: 0, senders: 0, old: 0, at: Date.now(), error: '' };
     return r.readNewSenders(window.GmailReader.surnameQuery(oldNames(), sinceMs), {
       maxMessages: 1500,
       signal: signal,
@@ -201,8 +202,9 @@
         var f = E.parseFrom(E.fromGmail(m).from);
         return f && f.domain ? E.baseDomain(f.domain) : null;
       },
-      onBatch: function (raw) { E.groupOthers(raw.map(E.fromGmail), index, ownEmail, acc); }
+      onBatch: function (raw) { info.read += raw.length; E.groupOthers(raw.map(E.fromGmail), index, ownEmail, acc); }
     }).then(function () {
+      info.senders = Object.keys(acc).length;
       var cands = Object.keys(acc).map(function (k) { return acc[k]; })
         .filter(function (o) { var ex = state.others[o.domain]; return !ex || o.lastSeen > ex.lastSeen; })
         .sort(function (a, b) { return b.lastSeen - a.lastSeen; }).slice(0, 250);
@@ -226,8 +228,28 @@
         });
         done++;
         if (onProgress) onProgress(done, ids.length);
-      }, signal).then(function () { return added; });
+      }, signal).then(function () {
+        /* Companies still using the old surname go straight onto the tracker, like the ones
+           on our list; "Not mine" takes off anything that isn't an organisation. */
+        Object.keys(state.others).forEach(function (k) {
+          var o = state.others[k];
+          if (o.status === 'old' && !o.hidden && !o.added) addOther(k);
+          if (o.status === 'old') info.old++;
+        });
+        shareNewOrgs();
+        return added;
+      });
+    }).catch(function (err) {
+      info.error = (err && err.message) || 'Something went wrong';
+      throw err;
     });
+  }
+
+  /* "Not mine" on a company found by the old surname also stops it being added again. */
+  function markOther(id, hidden) {
+    var c = state.custom && state.custom[id];
+    var o = c && state.others && state.others[c.domains[0]];
+    if (o) o.hidden = hidden;
   }
 
   function addOther(domain) {
@@ -239,7 +261,7 @@
     rebuildIndex();
     state.orgs[id] = {
       match: 'sure', group: null, count: o.count, firstSeen: o.lastSeen, lastSeen: o.lastSeen, kept: true, hidden: false,
-      askedOn: null, confirmed: null, toName: '', nameDate: null,
+      askedOn: null, confirmed: null, toName: '', nameDate: null, bySurname: true,
       body: { status: 'old', greeting: o.greeting, date: o.lastSeen, msgId: null }
     };
     o.added = true;
@@ -254,6 +276,32 @@
     return fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body })
       .then(function (r) { if (r.ok) o.suggested = true; else throw new Error(); })
       .catch(function () { setError('Sorry, that didn\'t send. Please try again.'); });
+  }
+
+  /* ---------- Growing our list of organisations ----------
+     Companies we don't know yet that write to the person by name (old or new) are sent to
+     us, so the scanner finds them for everyone: only each company's name and web address,
+     never the person's name, email address or anything from their emails. On by default;
+     the box on the start screen turns it off. Each company is sent once per browser. */
+  var SHARED_KEY = 'cmn-scan-shared-v1';
+  function shareOn() { try { return localStorage.getItem('cmn-scan-share') !== 'off'; } catch (e) { return true; } }
+  function shareNewOrgs() {
+    if (state.demo || !shareOn()) return;
+    var sent;
+    try { sent = JSON.parse(localStorage.getItem(SHARED_KEY)) || {}; } catch (e) { sent = {}; }
+    var lines = Object.keys(state.others || {}).filter(function (k) {
+      var o = state.others[k];
+      return (o.status === 'old' || o.status === 'new') && !sent[k] && /^[a-z0-9.-]+\.[a-z]{2,}$/.test(k);
+    }).slice(0, 300);
+    if (!lines.length) return;
+    var text = lines.map(function (k) { return k + ' | ' + String(state.others[k].name || '').replace(/[|\r\n]+/g, ' ').slice(0, 80); }).join('\n');
+    fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: 'form-name=new-organisations&count=' + lines.length + '&new_organisations=' + encodeURIComponent(text) })
+      .then(function (r) {
+        if (!r.ok) return;
+        lines.forEach(function (k) { sent[k] = Date.now(); });
+        try { localStorage.setItem(SHARED_KEY, JSON.stringify(sent)); } catch (e) { /* storage full or off */ }
+      }).catch(function () { /* try again next time */ });
   }
 
   /* ---------- Asking us for help (only when the person chooses to send) ---------- */
@@ -441,15 +489,33 @@
         bgStatus('Still looking for anyone else using your old name (checking ' + done + ' of ' + total + ')…');
       }).then(function () {
         bgStatus('');
-      }, function (err) {
+      }, function () {
         bgStatus('');
-        setError(err.message);
       }).then(function () {
         busy = false;
         save();
         render();
       });
     });
+  }
+
+  /* One line saying what the old-surname search did, so a short list can be explained. */
+  function renderOthersInfo() {
+    var el = $('others-info');
+    if (!el) return;
+    var i = state.othersInfo;
+    var text = '', err = false;
+    if (!i) text = '';
+    else if (i.skipped === 'no-surname') text = 'Add your old surname next time you scan, and we\'ll also find companies we don\'t know yet that still use it.';
+    else if (i.error) { err = true; text = 'The search for your old surname stopped early: ' + i.error + ' Scan again to finish it.'; }
+    else if (!busy || !$('bg-status') || $('bg-status').hidden) {
+      text = 'We also searched your emails for "' + oldNames().join('" or "') + '": ' + fmtNum(i.read) + ' email' + (i.read === 1 ? '' : 's') + ' from ' +
+        fmtNum(i.senders) + ' sender' + (i.senders === 1 ? '' : 's') + ' not on our list. ' +
+        (i.old ? fmtNum(i.old) + (i.old === 1 ? ' still uses' : ' still use') + ' your old name and ' + (i.old === 1 ? 'is' : 'are') + ' in your list, marked "Found by your old surname".' : 'None of them still use your old name.');
+    }
+    el.textContent = text;
+    el.hidden = !text;
+    el.classList.toggle('scan-error', err);
   }
 
   function bgStatus(text) {
@@ -544,7 +610,7 @@
     var s = state.orgs[id];
     var o = org(id);
     var cat = catalogue.categories[o.category] || '';
-    var meta = fmtNum(s.count) + (s.more ? '+' : '') + ' email' + (s.count === 1 && !s.more ? '' : 's') + ', latest ' + fmtDate(s.lastSeen);
+    var meta = s.bySurname ? 'Latest email ' + fmtDate(s.lastSeen) : fmtNum(s.count) + (s.more ? '+' : '') + ' email' + (s.count === 1 && !s.more ? '' : 's') + ', latest ' + fmtDate(s.lastSeen);
     var nm = nameOf(s);
     var ns = nm.status;
     var nameLine = nm.label
@@ -573,7 +639,7 @@
     }
     return '<li class="org-item' + (s.confirmed ? ' is-done' : '') + '">' +
       '<div class="org-head"><h4>' + esc(o.name) + (s.isNew ? ' <span class="tag">New</span>' : '') + '</h4>' +
-      (cat ? '<span class="tag">' + esc(cat) + '</span>' : '') + '</div>' +
+      (cat ? '<span class="tag">' + esc(cat) + '</span>' : '') + (s.bySurname ? '<span class="tag">Found by your old surname</span>' : '') + '</div>' +
       '<p class="org-meta">' + esc(meta) + '</p>' + nameLine + status +
       '<div class="org-actions">' + actions + '</div></li>';
   }
@@ -591,6 +657,7 @@
     $('sum-old').hidden = !oldCount;
     $('sum-old').textContent = oldCount + ' still email you using your old name.';
     $('names-ask').hidden = !!(state.oldSurname || state.newSurname);
+    renderOthersInfo();
 
     $('demo-banner').hidden = !state.demo;
     $('sum-found').textContent = visible.length;
@@ -737,8 +804,8 @@
       case 'unask': s.askedOn = null; break;
       case 'done': s.confirmed = { date: Date.now(), auto: false }; break;
       case 'undo-done': s.confirmed = null; break;
-      case 'hide': s.hidden = true; break;
-      case 'unhide': s.hidden = false; break;
+      case 'hide': s.hidden = true; markOther(b.getAttribute('data-id'), true); break;
+      case 'unhide': s.hidden = false; markOther(b.getAttribute('data-id'), false); break;
       case 'keep': s.kept = true; break;
       case 'remind': remindMe(b.getAttribute('data-id')); break;
     }
@@ -768,6 +835,11 @@
       $('no-client').hidden = false;
     }
     connect.addEventListener('click', function () { startScan(false); });
+    var shareBox = $('share-new');
+    if (shareBox) {
+      shareBox.checked = shareOn();
+      shareBox.addEventListener('change', function () { try { localStorage.setItem('cmn-scan-share', shareBox.checked ? 'on' : 'off'); } catch (e) { /* ignore */ } });
+    }
     $('demo-btn').addEventListener('click', function () { startScan(true); });
     $('cancel-btn').addEventListener('click', function () { if (abort) abort.abort(); });
     $('check-btn').addEventListener('click', checkNow);
