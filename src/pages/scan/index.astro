@@ -50,6 +50,7 @@ import Base from '../../layouts/Base.astro';
         <button type="button" class="ghost-btn" id="demo-btn">Try a sample inbox</button>
       </div>
       <p class="hint share-line">By connecting, you agree that we receive the names and web addresses of companies we don't know yet that write to you by name, so the scanner finds them for everyone. Nothing about you is sent. <a href="/privacy.html#gmail">How we use it</a></p>
+      <p class="hint" id="back-wrap" hidden><button type="button" class="link-btn" id="back-btn">Back to my saved tracker</button></p>
       <p class="hint" id="no-client" hidden>Gmail connection isn't switched on yet. You can try the sample inbox, which is made up.</p>
       <p class="scan-error" id="scan-error" role="alert" hidden></p>
     </div>
@@ -90,6 +91,7 @@ import Base from '../../layouts/Base.astro';
       <p class="hint">From your emails since <span id="sum-period">1 year ago</span>, in the order to update them.<span id="sum-limit" hidden> We stopped part way, so some organisations may be missing.</span></p>
       <div class="monitor">
         <button type="button" id="check-btn">Check for confirmations</button>
+        <button type="button" class="ghost-btn" id="rescan-btn">Start a new scan</button>
         <p id="last-check"></p>
       </div>
       <p class="hint bg-status" id="bg-status" role="status" hidden></p>

@@ -200,33 +200,38 @@
       signal: signal,
       domainOf: function (m) {
         var f = E.parseFrom(E.fromGmail(m).from);
-        return f && f.domain ? E.baseDomain(f.domain) : null;
+        /* Never leave out a sending service: other shops use it too. */
+        return f && f.domain && !E.isPlatform(f.domain) ? E.baseDomain(f.domain) : null;
       },
       onBatch: function (raw) { info.read += raw.length; E.groupOthers(raw.map(E.fromGmail), index, ownEmail, acc); }
     }).then(function () {
       info.senders = Object.keys(acc).length;
       var cands = Object.keys(acc).map(function (k) { return acc[k]; })
-        .filter(function (o) { var ex = state.others[o.domain]; return !ex || o.lastSeen > ex.lastSeen; })
+        .filter(function (o) { var ex = state.others[o.key]; return !ex || o.lastSeen > ex.lastSeen; })
         .sort(function (a, b) { return b.lastSeen - a.lastSeen; }).slice(0, 250);
       var byMsg = {};
       cands.forEach(function (o) { (byMsg[o.lastId] = byMsg[o.lastId] || []).push(o); });
       var ids = Object.keys(byMsg);
-      var done = 0, added = 0;
+      var done = 0, added = 0, dirty = false;
       return r.readFull(ids, function (m) {
         var res = E.nameInBody(E.textFromPayload(m.payload), oldNames(), state.newSurname);
         (byMsg[m.id] || []).forEach(function (o) {
           var toSt = o.toName ? E.nameStatus(o.toName, oldNames(), state.newSurname) : 'unknown';
           var st = E.combineStatus(res.status, toSt);
-          var ex = state.others[o.domain];
+          var ex = state.others[o.key];
           if (st !== 'old') { if (ex && st === 'new') ex.status = 'new'; return; }
           if (!ex) added++;
-          state.others[o.domain] = {
-            domain: o.domain, name: o.name, count: (ex ? ex.count : 0) + o.count, lastSeen: o.lastSeen,
+          state.others[o.key] = {
+            domain: o.domain, platform: o.platform, name: o.name, count: (ex ? ex.count : 0) + o.count, lastSeen: o.lastSeen,
             greeting: (res.status === 'old' && (res.greeting || res.line)) || o.toName || res.greeting || '', status: 'old',
-            hidden: ex ? ex.hidden : false, suggested: ex ? ex.suggested : false
+            hidden: ex ? ex.hidden : false, suggested: ex ? ex.suggested : false, added: ex ? ex.added : false
           };
+          /* Onto the tracker straight away, so the list and the count grow as we go. */
+          var cur = state.others[o.key];
+          if (!cur.hidden && !cur.added) { addOther(o.key); dirty = true; }
         });
         done++;
+        if (dirty && (done % 10 === 0 || done === ids.length)) { dirty = false; save(); render(); }
         if (onProgress) onProgress(done, ids.length);
       }, signal).then(function () {
         /* Companies still using the old surname go straight onto the tracker, like the ones
@@ -248,7 +253,7 @@
   /* "Not mine" on a company found by the old surname also stops it being added again. */
   function markOther(id, hidden) {
     var c = state.custom && state.custom[id];
-    var o = c && state.others && state.others[c.domains[0]];
+    var o = c && state.others && state.others[c.key || c.domains[0]];
     if (o) o.hidden = hidden;
   }
 
@@ -257,7 +262,7 @@
     if (!o) return;
     state.custom = state.custom || {};
     var id = 'x-' + domain.replace(/[^a-z0-9]+/g, '-');
-    state.custom[id] = { id: id, name: o.name, category: 'other', phase: 6, domains: [domain] };
+    state.custom[id] = { id: id, name: o.name, category: 'other', phase: 6, domains: [o.domain || domain], key: domain, platform: !!o.platform };
     rebuildIndex();
     state.orgs[id] = {
       match: 'sure', group: null, count: o.count, firstSeen: o.lastSeen, lastSeen: o.lastSeen, kept: true, hidden: false,
@@ -291,10 +296,14 @@
     try { sent = JSON.parse(localStorage.getItem(SHARED_KEY)) || {}; } catch (e) { sent = {}; }
     var lines = Object.keys(state.others || {}).filter(function (k) {
       var o = state.others[k];
-      return (o.status === 'old' || o.status === 'new') && !sent[k] && /^[a-z0-9.-]+\.[a-z]{2,}$/.test(k);
+      return (o.status === 'old' || o.status === 'new') && !sent[k] && /^[a-z0-9.-]+\.[a-z]{2,}$/.test(o.domain || k);
     }).slice(0, 300);
     if (!lines.length) return;
-    var text = lines.map(function (k) { return k + ' | ' + String(state.others[k].name || '').replace(/[|\r\n]+/g, ' ').slice(0, 80); }).join('\n');
+    /* A shop on a sending service is sent as "shopifyemail.com | Think Vintage (via platform)". */
+    var text = lines.map(function (k) {
+      var o = state.others[k];
+      return (o.domain || k) + ' | ' + String(o.name || '').replace(/[|\r\n]+/g, ' ').slice(0, 80) + (o.platform ? ' (via platform)' : '');
+    }).join('\n');
     fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: 'form-name=new-organisations&count=' + lines.length + '&new_organisations=' + encodeURIComponent(text) })
       .then(function (r) {
@@ -318,6 +327,7 @@
         id: id,
         name: o.name,
         domain: (o.domains || [])[0] || '',
+        platform: !!o.platform,
         nameUsed: nm.status === 'old' ? 'old name' : nm.status === 'new' ? 'new name' : 'not sure',
         greeting: nm.label || ''
       };
@@ -329,7 +339,7 @@
      box says so); nothing personal is attached to them there. */
   function newOrgLines(items) {
     return items.filter(function (it) { return it.id.indexOf('x-') === 0 && it.domain; })
-      .map(function (it) { return it.domain + ' | ' + it.name; }).join('\n');
+      .map(function (it) { return it.domain + ' | ' + it.name + (it.platform ? ' (via platform)' : ''); }).join('\n');
   }
 
   function helpLine(it) {
@@ -338,21 +348,27 @@
 
   function helpError(msg) { $('help-error').textContent = msg || ''; $('help-error').hidden = !msg; }
 
+  var helpSending = false;
+  function helpSig(items) { return items.map(helpLine).join('\n'); }
   function sendHelp() {
+    if (helpSending) return;
     var items = helpItems();
     var email = $('help-email').value.trim();
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { helpError('Please enter your email so we can reply.'); return; }
     if (!$('help-consent').checked || !items.length) return;
-    var done = function () { state.helpSentAt = Date.now(); state.helpSentCount = items.length; save(); render(); };
+    if (state.helpSentAt && state.helpSentSig === helpSig(items)) return; // nothing new since the last send
+    var done = function () { helpSending = false; state.helpSentAt = Date.now(); state.helpSentCount = items.length; state.helpSentSig = helpSig(items); save(); render(); };
     if (state.demo) { done(); return; }
+    helpSending = true;
     $('help-send').disabled = true;
+    $('help-send').textContent = 'Sending…';
     var body = ['form-name=scan-results', 'email=' + encodeURIComponent(email),
       'old_surname=' + encodeURIComponent(oldNames().join(', ')), 'new_surname=' + encodeURIComponent(state.newSurname || ''),
       'count=' + items.length, 'organisations=' + encodeURIComponent(items.map(helpLine).join('\n')),
       'new_organisations=' + encodeURIComponent(newOrgLines(items))].join('&');
     fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body })
       .then(function (r) { if (!r.ok) throw new Error(); helpError(''); done(); })
-      .catch(function () { $('help-send').disabled = false; helpError('Sorry, that didn\'t send. Please try again.'); });
+      .catch(function () { helpSending = false; renderHelp(); helpError('Sorry, that didn\'t send. Please try again.'); });
   }
 
   function renderHelp() {
@@ -360,8 +376,13 @@
     $('help').hidden = !items.length && !state.helpSentAt;
     $('help-list').innerHTML = items.map(function (it) { return '<li>' + esc(helpLine(it)) + '</li>'; }).join('');
     if (!$('help-email').value && ownEmail) $('help-email').value = ownEmail;
-    $('help-send').disabled = !$('help-consent').checked || !items.length;
-    $('help-send').textContent = state.helpSentAt ? 'Send my updated list' : 'Send my list (' + items.length + ')';
+    if (helpSending) return;
+    /* Wait for the old-surname search, so the list we receive is complete. */
+    var searching = !$('bg-status').hidden;
+    var unchanged = state.helpSentAt && state.helpSentSig === helpSig(items);
+    $('help-send').disabled = !$('help-consent').checked || !items.length || searching || unchanged;
+    $('help-send').textContent = searching ? 'Finishing the search…' : unchanged ? 'List sent' :
+      state.helpSentAt ? 'Send my updated list (' + items.length + ')' : 'Send my list (' + items.length + ')';
     $('help-sent').hidden = !state.helpSentAt;
     if (state.helpSentAt) $('help-sent').textContent = (state.demo ? 'Sample only, nothing was sent. ' : '') + 'Sent ' + state.helpSentCount + ' organisations on ' + fmtDate(state.helpSentAt) + '. We\'ll be in touch by email.';
   }
@@ -521,9 +542,11 @@
   function bgStatus(text) {
     var el = $('bg-status');
     if (!el) return;
+    var was = el.hidden;
     el.textContent = text;
     el.hidden = !text;
     $('check-btn').disabled = !!text;
+    if (state) { if (was !== el.hidden) render(); else renderHelp(); }
   }
 
   /* Before a check, every catalogue organisation counts from the start date. */
@@ -654,8 +677,12 @@
       var s = state.orgs[id];
       return !s.confirmed && nameOf(s).status === 'old';
     }).length;
-    $('sum-old').hidden = !oldCount;
-    $('sum-old').textContent = oldCount + ' still email you using your old name.';
+    /* While the old-surname search runs, the number is still growing: say so. */
+    var searching = $('bg-status') && !$('bg-status').hidden;
+    $('sum-old').hidden = !oldCount && !searching;
+    $('sum-old').textContent = searching
+      ? (oldCount ? 'So far ' + oldCount + (oldCount === 1 ? ' still emails' : ' still email') + ' you using your old name. We\'re still searching your inbox, so this number will go up.' : 'Searching your inbox for organisations that still use your old name…')
+      : oldCount + (oldCount === 1 ? ' still emails' : ' still email') + ' you using your old name.';
     $('names-ask').hidden = !!(state.oldSurname || state.newSurname);
     renderOthersInfo();
 
@@ -668,7 +695,7 @@
     $('done-bar').style.width = (visible.length ? Math.round(done / visible.length * 100) : 0) + '%';
     $('last-check').textContent = state.lastCheckAt ? 'Last checked ' + new Date(state.lastCheckAt).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + '. ' + (state.lastResult || '') : '';
     var btn = $('check-btn');
-    btn.disabled = false;
+    btn.disabled = !!searching;
     btn.textContent = 'Check for confirmations';
 
     /* Shared senders: ask which ones apply. */
@@ -821,6 +848,7 @@
     token = null;
     tokenExpires = 0;
     state = null;
+    $('back-wrap').hidden = true;
     try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ }
     setError('');
     show('intro');
@@ -839,8 +867,19 @@
     $('cancel-btn').addEventListener('click', function () { if (abort) abort.abort(); });
     $('check-btn').addEventListener('click', checkNow);
     $('forget-btn').addEventListener('click', forget);
+    $('rescan-btn').addEventListener('click', function () {
+      if (busy) return;
+      if (state) {
+        $('old-surname').value = state.oldSurname || '';
+        $('new-surname').value = state.newSurname || '';
+      }
+      setError('');
+      $('back-wrap').hidden = !state;
+      show('intro');
+    });
+    $('back-btn').addEventListener('click', function () { if (state) { render(); show('tracker'); } });
     $('tracker').addEventListener('click', act);
-    $('help-consent').addEventListener('change', function () { $('help-send').disabled = !this.checked || !helpItems().length; });
+    $('help-consent').addEventListener('change', renderHelp);
     $('help-send').addEventListener('click', sendHelp);
     var setYears = function (y) {
       var d = new Date(); d.setFullYear(d.getFullYear() - y);

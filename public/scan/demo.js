@@ -38,6 +38,9 @@
     ['Garden Weekly', 'news@gardenweekly.example', 'This week in the garden', 7],
     /* A shop that greets you by first name only; the old surname is only in the To line. */
     ['The Corner Cellar', 'hello@cornercellar.co.uk', 'What\'s new this week', 7, OLD, 'Hello Sam'],
+    /* Two shops that send through the same service (Shopify). */
+    ['Hollow Oak Candles', 'store+11@t.shopifyemail.com', 'Your order has shipped', 25, OLD, 'Hi Sam'],
+    ['Little Fern Prints', 'store+22@t.shopifyemail.com', 'Thanks for your order', 50, OLD, 'Hi Sam'],
     ['Mum', 'mum1960@hotmail.co.uk', 'Sunday lunch?', 9]
   ];
 
