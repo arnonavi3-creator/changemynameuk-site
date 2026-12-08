@@ -159,6 +159,19 @@ test('quick old-surname search finds the same other senders with fewer email rea
   assert.ok(quickFetch.calls < slowFetch.calls, quickFetch.calls + ' vs ' + slowFetch.calls);
 });
 
+test('groupOthers keeps shops on a sending service apart', () => {
+  const t = Date.UTC(2026, 9, 1);
+  const g = E.groupOthers([
+    { id: 'a', from: 'Think Vintage <store+123@t.shopifyemail.com>', to: 'me@x.com', subject: 's', date: t },
+    { id: 'b', from: 'Gather Glass <store+456@t.shopifyemail.com>', to: 'me@x.com', subject: 's', date: t },
+    { id: 'c', from: '<store+789@t.shopifyemail.com>', to: 'me@x.com', subject: 's', date: t }
+  ], index, 'me@x.com');
+  assert.deepStrictEqual(Object.keys(g).sort(), ['shopifyemail.com/gather-glass', 'shopifyemail.com/think-vintage']);
+  assert.strictEqual(g['shopifyemail.com/think-vintage'].domain, 'shopifyemail.com');
+  assert.strictEqual(g['shopifyemail.com/think-vintage'].platform, true);
+  assert.ok(E.isPlatform('mail.squarespace.info') && !E.isPlatform('waterstones.com'));
+});
+
 test('buildQuery builds a Gmail search', () => {
   assert.strictEqual(Gmail.buildQuery(['monzo.com', 'ee.co.uk'], Date.UTC(2025, 0, 5)), 'from:(monzo.com OR ee.co.uk) after:2025/1/5');
 });

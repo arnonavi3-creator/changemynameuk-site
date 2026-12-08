@@ -226,6 +226,19 @@
     'msn.com yahoo.com yahoo.co.uk ymail.com icloud.com me.com mac.com aol.com aol.co.uk btinternet.com sky.com ' +
     'virginmedia.com blueyonder.co.uk talktalk.net ntlworld.com protonmail.com proton.me pm.me gmx.com gmx.co.uk ' +
     'mail.com zoho.com fastmail.com hey.com tutanota.com yandex.com').split(' ');
+  /* Sending services used by many different companies. Mail from these is told apart by the
+     sender's name, and the domain isn't the company's own. */
+  var PLATFORM = ('shopifyemail.com shopify.com squarespace.info squarespace.com wixemails.com wix.com zendesk.com ' +
+    'service.gov.uk notifications.service.gov.uk mcsv.net mcdlv.net mailchimpapp.net campaign-archive.com ' +
+    'sendgrid.net klaviyomail.com klaviyo.com hubspotemail.net hubspot.com mailerlite.com sendinblue.com brevosend.com ' +
+    'mailgun.org amazonses.com constantcontact.com ctctcdn.com substack.com bigcartel.com stripe.com squareup.com ' +
+    'pabau.com dojo.app collinsbookings.com resdiary.com sevenrooms.com fresha.com mindbodyonline.com ' +
+    'acuityscheduling.com calendly.com typeform.com jotform.com freshdesk.com intercom-mail.com maruhub.com').split(' ');
+  function isPlatform(domain) {
+    var d = String(domain || '').toLowerCase();
+    return PLATFORM.some(function (p) { return d === p || d.slice(-(p.length + 1)) === '.' + p; });
+  }
+  function slug(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40); }
   var SECOND_LEVEL = ['co.uk', 'org.uk', 'gov.uk', 'ac.uk', 'me.uk', 'ltd.uk', 'plc.uk', 'nhs.uk', 'police.uk', 'sch.uk',
     'com.au', 'co.nz', 'co.za', 'co.il', 'org.il', 'com.br', 'co.in', 'co.jp'];
 
@@ -257,9 +270,13 @@
       var f = parseFrom(msg.from);
       if (!f || lookupDomain(f.domain, index) || isPersonalSender(f, ownEmail)) return;
       var bd = baseDomain(f.domain);
-      var r = out[bd] || (out[bd] = { domain: bd, names: {}, count: 0, lastSeen: 0, lastId: null, toName: '' });
-      r.count++;
       var nm = f.name.replace(/\s+/g, ' ').trim().slice(0, 60);
+      /* A sending service (Shopify, Squarespace...): each shop is a different company. */
+      var plat = isPlatform(f.domain);
+      if (plat && (!nm || nm.indexOf('@') >= 0)) return;
+      var key = plat ? bd + '/' + slug(nm) : bd;
+      var r = out[key] || (out[key] = { key: key, domain: bd, platform: plat, names: {}, count: 0, lastSeen: 0, lastId: null, toName: '' });
+      r.count++;
       if (nm) r.names[nm] = (r.names[nm] || 0) + 1;
       if (msg.date >= r.lastSeen) {
         r.lastSeen = msg.date; r.lastId = msg.id;
@@ -387,6 +404,7 @@
     parseFrom: parseFrom,
     nameInTo: nameInTo,
     baseDomain: baseDomain,
+    isPlatform: isPlatform,
     isPersonalSender: isPersonalSender,
     groupOthers: groupOthers,
     textFromPayload: textFromPayload,
