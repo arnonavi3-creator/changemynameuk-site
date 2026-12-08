@@ -835,11 +835,6 @@
       $('no-client').hidden = false;
     }
     connect.addEventListener('click', function () { startScan(false); });
-    var shareBox = $('share-new');
-    if (shareBox) {
-      shareBox.checked = shareOn();
-      shareBox.addEventListener('change', function () { try { localStorage.setItem('cmn-scan-share', shareBox.checked ? 'on' : 'off'); } catch (e) { /* ignore */ } });
-    }
     $('demo-btn').addEventListener('click', function () { startScan(true); });
     $('cancel-btn').addEventListener('click', function () { if (abort) abort.abort(); });
     $('check-btn').addEventListener('click', checkNow);

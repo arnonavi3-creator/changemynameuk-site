@@ -45,11 +45,11 @@ import Base from '../../layouts/Base.astro';
         <input type="text" id="new-surname" autocomplete="off" spellcheck="false">
         <p class="hint">So we can tell which name each organisation uses, and find companies we don't know about yet that still use your old surname. Saved only on this device.</p>
       </div>
-      <label class="check-line share-line"><input type="checkbox" id="share-new" checked> Help us find more organisations: send us the names and web addresses of companies we don't know yet that write to you by name, so the scanner finds them for everyone. Nothing about you is sent.</label>
       <div class="scan-actions">
         <button type="button" id="connect-btn">Connect Gmail and scan</button>
         <button type="button" class="ghost-btn" id="demo-btn">Try a sample inbox</button>
       </div>
+      <p class="hint share-line">By connecting, you agree that we receive the names and web addresses of companies we don't know yet that write to you by name, so the scanner finds them for everyone. Nothing about you is sent. <a href="/privacy.html#gmail">How we use it</a></p>
       <p class="hint" id="no-client" hidden>Gmail connection isn't switched on yet. You can try the sample inbox, which is made up.</p>
       <p class="scan-error" id="scan-error" role="alert" hidden></p>
     </div>
@@ -167,7 +167,7 @@ import Base from '../../layouts/Base.astro';
      someone ticks the consent box and clicks "Send my list", and to org-suggestion only when
      someone clicks "Suggest it for everyone's list" (an organisation's name and web address).
      new-organisations gets the names and web addresses of companies not on our list that write
-     to the person by name, after each scan, unless the person unticks the box. -->
+     to the person by name, after each scan; agreeing to it is part of connecting Gmail. -->
 <form name="scan-results" data-netlify="true" hidden>
   <input type="email" name="email">
   <input type="text" name="old_surname">
