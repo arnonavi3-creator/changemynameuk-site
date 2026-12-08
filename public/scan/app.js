@@ -236,6 +236,7 @@
           if (o.status === 'old' && !o.hidden && !o.added) addOther(k);
           if (o.status === 'old') info.old++;
         });
+        shareNewOrgs();
         return added;
       });
     }).catch(function (err) {
@@ -275,6 +276,32 @@
     return fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body })
       .then(function (r) { if (r.ok) o.suggested = true; else throw new Error(); })
       .catch(function () { setError('Sorry, that didn\'t send. Please try again.'); });
+  }
+
+  /* ---------- Growing our list of organisations ----------
+     Companies we don't know yet that write to the person by name (old or new) are sent to
+     us, so the scanner finds them for everyone: only each company's name and web address,
+     never the person's name, email address or anything from their emails. On by default;
+     the box on the start screen turns it off. Each company is sent once per browser. */
+  var SHARED_KEY = 'cmn-scan-shared-v1';
+  function shareOn() { try { return localStorage.getItem('cmn-scan-share') !== 'off'; } catch (e) { return true; } }
+  function shareNewOrgs() {
+    if (state.demo || !shareOn()) return;
+    var sent;
+    try { sent = JSON.parse(localStorage.getItem(SHARED_KEY)) || {}; } catch (e) { sent = {}; }
+    var lines = Object.keys(state.others || {}).filter(function (k) {
+      var o = state.others[k];
+      return (o.status === 'old' || o.status === 'new') && !sent[k] && /^[a-z0-9.-]+\.[a-z]{2,}$/.test(k);
+    }).slice(0, 300);
+    if (!lines.length) return;
+    var text = lines.map(function (k) { return k + ' | ' + String(state.others[k].name || '').replace(/[|\r\n]+/g, ' ').slice(0, 80); }).join('\n');
+    fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: 'form-name=new-organisations&count=' + lines.length + '&new_organisations=' + encodeURIComponent(text) })
+      .then(function (r) {
+        if (!r.ok) return;
+        lines.forEach(function (k) { sent[k] = Date.now(); });
+        try { localStorage.setItem(SHARED_KEY, JSON.stringify(sent)); } catch (e) { /* storage full or off */ }
+      }).catch(function () { /* try again next time */ });
   }
 
   /* ---------- Asking us for help (only when the person chooses to send) ---------- */
@@ -808,6 +835,11 @@
       $('no-client').hidden = false;
     }
     connect.addEventListener('click', function () { startScan(false); });
+    var shareBox = $('share-new');
+    if (shareBox) {
+      shareBox.checked = shareOn();
+      shareBox.addEventListener('change', function () { try { localStorage.setItem('cmn-scan-share', shareBox.checked ? 'on' : 'off'); } catch (e) { /* ignore */ } });
+    }
     $('demo-btn').addEventListener('click', function () { startScan(true); });
     $('cancel-btn').addEventListener('click', function () { if (abort) abort.abort(); });
     $('check-btn').addEventListener('click', checkNow);
