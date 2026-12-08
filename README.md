@@ -1,6 +1,6 @@
 # changemynameuk.com
 
-Website for Change My Name UK (run by Avi Arnon as a sole trader until the company is set up). Built with [Astro](https://astro.build), which turns the files in `src/` into plain HTML pages in `dist/`. No JavaScript framework runs in the visitor's browser. Signups are collected with Netlify Forms.
+Website for Change My Name UK (run by Paperlight Ltd, company number 17621521). Built with [Astro](https://astro.build), which turns the files in `src/` into plain HTML pages in `dist/`. No JavaScript framework runs in the visitor's browser. Signups are collected with Netlify Forms.
 
 ## Where things live
 
@@ -70,7 +70,7 @@ If you plan to use an email address on the domain (like hello@changemynameuk.com
 
 ## Before going live
 
-- Once the limited company exists, replace "Avi Arnon, a sole trader" in the footers, terms, about page and privacy notice with the company name, number and registered office.
+- Company details (Paperlight Ltd, company number 17621521, registered office) appear in the footer, about page, privacy notice and the checklist email (`netlify/functions/submission-created.mjs`). Change all four together if the registered office moves.
 - Add the ICO registration number to `privacy.html`.
 - Set up the hello@changemynameuk.com mailbox, or change the address.
 - Add the founder section on `/about/` and have a solicitor review `/terms/`.

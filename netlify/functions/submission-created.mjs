@@ -11,6 +11,9 @@
 const SITE = 'https://changemynameuk.com/check/';
 const DEED_POLL_SITE = 'https://changemynameuk.com/deed-poll/checklist/';
 
+// Company details every business email must show (Companies Act 2006).
+const COMPANY_LINE = 'Change My Name UK is a trading name of Paperlight Ltd, registered in England and Wales, company number 17621521. Registered office: Flat 3 The Nautilus Building, 3 Myddelton Passage, London EC1R 1XW, UK.';
+
 export function buildListLink(raw) {
   /* Only ever link to our own checklists. We keep the answers part (#a=...)
      from the submitted link and put our own address in front of it, so the
@@ -40,7 +43,8 @@ export function buildEmail(data) {
     'Avi',
     'Change My Name UK',
     '',
-    'You\'re getting this because you asked for your list at changemynameuk.com. Reply "unsubscribe" and we\'ll stop.'
+    'You\'re getting this because you asked for your list at changemynameuk.com. Reply "unsubscribe" and we\'ll stop.',
+    COMPANY_LINE
   ].filter((l, i, a) => !(l === '' && a[i - 1] === '')).join('\n');
   const html = `<div style="font-family:Georgia,serif;font-size:16px;line-height:1.5;color:#1B2A4A;max-width:560px">
 <p>Hello,</p>
@@ -51,6 +55,7 @@ ${reminders ? '<p>You asked for reminders, so we\'ll send you a few short nudges
 <p>If you get stuck, just reply to this email.</p>
 <p>Avi<br>Change My Name UK</p>
 <p style="font-size:13px;color:#6b6b6b">You're getting this because you asked for your list at changemynameuk.com. Reply "unsubscribe" and we'll stop.</p>
+<p style="font-size:12px;color:#6b6b6b">${COMPANY_LINE}</p>
 </div>`;
   return { subject: 'Your name change checklist', text, html };
 }
