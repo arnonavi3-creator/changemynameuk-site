@@ -212,7 +212,7 @@
       var byMsg = {};
       cands.forEach(function (o) { (byMsg[o.lastId] = byMsg[o.lastId] || []).push(o); });
       var ids = Object.keys(byMsg);
-      var done = 0, added = 0;
+      var done = 0, added = 0, dirty = false;
       return r.readFull(ids, function (m) {
         var res = E.nameInBody(E.textFromPayload(m.payload), oldNames(), state.newSurname);
         (byMsg[m.id] || []).forEach(function (o) {
@@ -224,10 +224,14 @@
           state.others[o.key] = {
             domain: o.domain, platform: o.platform, name: o.name, count: (ex ? ex.count : 0) + o.count, lastSeen: o.lastSeen,
             greeting: (res.status === 'old' && (res.greeting || res.line)) || o.toName || res.greeting || '', status: 'old',
-            hidden: ex ? ex.hidden : false, suggested: ex ? ex.suggested : false
+            hidden: ex ? ex.hidden : false, suggested: ex ? ex.suggested : false, added: ex ? ex.added : false
           };
+          /* Onto the tracker straight away, so the list and the count grow as we go. */
+          var cur = state.others[o.key];
+          if (!cur.hidden && !cur.added) { addOther(o.key); dirty = true; }
         });
         done++;
+        if (dirty && (done % 10 === 0 || done === ids.length)) { dirty = false; save(); render(); }
         if (onProgress) onProgress(done, ids.length);
       }, signal).then(function () {
         /* Companies still using the old surname go straight onto the tracker, like the ones
@@ -538,10 +542,11 @@
   function bgStatus(text) {
     var el = $('bg-status');
     if (!el) return;
+    var was = el.hidden;
     el.textContent = text;
     el.hidden = !text;
     $('check-btn').disabled = !!text;
-    if (state) renderHelp();
+    if (state) { if (was !== el.hidden) render(); else renderHelp(); }
   }
 
   /* Before a check, every catalogue organisation counts from the start date. */
@@ -672,8 +677,12 @@
       var s = state.orgs[id];
       return !s.confirmed && nameOf(s).status === 'old';
     }).length;
-    $('sum-old').hidden = !oldCount;
-    $('sum-old').textContent = oldCount + ' still email you using your old name.';
+    /* While the old-surname search runs, the number is still growing: say so. */
+    var searching = $('bg-status') && !$('bg-status').hidden;
+    $('sum-old').hidden = !oldCount && !searching;
+    $('sum-old').textContent = searching
+      ? (oldCount ? 'So far ' + oldCount + (oldCount === 1 ? ' still emails' : ' still email') + ' you using your old name. We\'re still searching your inbox, so this number will go up.' : 'Searching your inbox for organisations that still use your old name…')
+      : oldCount + (oldCount === 1 ? ' still emails' : ' still email') + ' you using your old name.';
     $('names-ask').hidden = !!(state.oldSurname || state.newSurname);
     renderOthersInfo();
 
@@ -686,7 +695,7 @@
     $('done-bar').style.width = (visible.length ? Math.round(done / visible.length * 100) : 0) + '%';
     $('last-check').textContent = state.lastCheckAt ? 'Last checked ' + new Date(state.lastCheckAt).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + '. ' + (state.lastResult || '') : '';
     var btn = $('check-btn');
-    btn.disabled = false;
+    btn.disabled = !!searching;
     btn.textContent = 'Check for confirmations';
 
     /* Shared senders: ask which ones apply. */
