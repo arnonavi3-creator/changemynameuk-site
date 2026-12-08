@@ -576,6 +576,23 @@
 
     var html = '';
     var shown = 0;
+    /* "Do soon" round-up at the top. Each item also stays in its own step below;
+       both boxes share data-id, so ticking either one ticks both. */
+    var soon = items.filter(function (i) { return i.urgent; });
+    var stepNo = {}, n = 0;
+    PHASES.forEach(function (p, idx) { if (items.some(function (i) { return i.phase === idx; })) stepNo[idx] = ++n; });
+    if (soon.length) {
+      html += '<section class="phase soon-phase" aria-labelledby="soon-h"><h3 id="soon-h"><span class="tag urgent">Do soon</span> Start with these</h3>' +
+        '<p class="phase-blurb">These ' + (soon.length === 1 ? 'step is' : soon.length + ' steps are') + ' time-sensitive. ' + (soon.length === 1 ? 'It also sits' : 'Each one also sits') + ' in its step below, with the details, and ticking it here ticks it there too.</p><ul class="soon-list">';
+      soon.forEach(function (it) {
+        var done = !!state.ticks[it.id];
+        html += '<li class="soon-item' + (done ? ' done' : '') + '">' +
+          '<input type="checkbox" id="s-' + it.id + '" data-id="' + it.id + '"' + (done ? ' checked' : '') + '>' +
+          '<label for="s-' + it.id + '"><b>' + esc(it.title) + '</b></label>' +
+          '<a class="soon-jump" href="#item-' + it.id + '">Details in step ' + ('0' + stepNo[it.phase]).slice(-2) + '</a></li>';
+      });
+      html += '</ul></section>';
+    }
     PHASES.forEach(function (p, idx) {
       var group = items.filter(function (i) { return i.phase === idx; });
       if (!group.length) return;
@@ -584,7 +601,7 @@
       html += '<section class="phase"><h3><span class="phase-n">' + ('0' + shown).slice(-2) + '</span>' + p.title + '</h3><p class="phase-blurb">' + blurb + '</p><ul class="todo-list">';
       group.forEach(function (it) {
         var done = !!state.ticks[it.id];
-        html += '<li class="todo-item' + (done ? ' done' : '') + '">' +
+        html += '<li class="todo-item' + (done ? ' done' : '') + '" id="item-' + it.id + '">' +
           '<input type="checkbox" id="t-' + it.id + '" data-id="' + it.id + '"' + (done ? ' checked' : '') + '>' +
           '<div><label for="t-' + it.id + '"><b>' + esc(it.title) + '</b></label>' +
           (it.tag ? ' <span class="tag">' + esc(it.tag) + '</span>' : '') +
@@ -664,14 +681,18 @@
     }
     var id = e.target.getAttribute('data-id');
     if (!id) return;
-    if (e.target.checked) state.ticks[id] = 1; else delete state.ticks[id];
-    e.target.closest('.todo-item').classList.toggle('done', e.target.checked);
+    var on = e.target.checked;
+    if (on) state.ticks[id] = 1; else delete state.ticks[id];
+    Array.prototype.forEach.call(document.querySelectorAll('#result-list input[data-id="' + id + '"]'), function (b) {
+      b.checked = on;
+      b.closest('.todo-item, .soon-item').classList.toggle('done', on);
+    });
     save();
     updateProgress();
     pushSoon();
   });
   function updateProgress() {
-    var boxes = document.querySelectorAll('#result-list input[type="checkbox"]');
+    var boxes = document.querySelectorAll('#result-list .todo-item > input[type="checkbox"]');
     var done = Array.prototype.filter.call(boxes, function (b) { return b.checked; }).length;
     document.getElementById('result-progress').textContent = done + ' of ' + boxes.length + ' done';
     document.getElementById('result-bar').style.width = (boxes.length ? Math.round(done / boxes.length * 100) : 0) + '%';

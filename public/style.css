@@ -113,7 +113,7 @@ button:hover, .button:hover { background: var(--ink); border-color: var(--ink); 
 .hidden { position: absolute; left: -9999px; }
 
 /* Tactile checkboxes and radios */
-.quiz input[type="checkbox"], .consent input[type="checkbox"], .todo-item input[type="checkbox"],
+.quiz input[type="checkbox"], .consent input[type="checkbox"], .todo-item input[type="checkbox"], .soon-item input[type="checkbox"],
 .signup .opt input[type="checkbox"], .checker input[type="checkbox"] {
   -webkit-appearance: none; appearance: none; flex: none;
   width: 22px; height: 22px; margin: 1px 0 0;
@@ -121,7 +121,7 @@ button:hover, .button:hover { background: var(--ink); border-color: var(--ink); 
   display: inline-grid; place-content: center; cursor: pointer;
   transition: background-color .12s ease;
 }
-.quiz input[type="checkbox"]:checked, .consent input[type="checkbox"]:checked, .todo-item input[type="checkbox"]:checked,
+.quiz input[type="checkbox"]:checked, .consent input[type="checkbox"]:checked, .todo-item input[type="checkbox"]:checked, .soon-item input[type="checkbox"]:checked,
 .signup .opt input[type="checkbox"]:checked, .checker input[type="checkbox"]:checked {
   background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.4l2.9 2.9 6.1-6.6' fill='none' stroke='%23FBF9F5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 15px 15px no-repeat;
 }
@@ -703,3 +703,39 @@ header.site-centered .main-nav { font-size: 18px; }
 @media print {
   .todo-item .which select, .todo-item .which-label { display: none; }
 }
+
+/* Home, Dec 2026 (Chris's feedback): calmer desktop hero and a section that shows
+   each company's own process before people reach the checklist. */
+.hero-actions-calm { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 0; }
+.hero2 .reassure { justify-content: flex-start; gap: 8px 28px; }
+.process { background: var(--surface); }
+.process h2 { max-width: 22em; }
+.process-lede { max-width: 44em; font-size: 18px; color: var(--muted); margin: 0 0 28px; }
+.process-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 0 0 22px; }
+.process-card { background: var(--bg); border-radius: var(--radius); padding: 22px 24px; box-shadow: var(--shadow); }
+.process-org { font-family: var(--display); font-size: 20px; font-weight: 600; margin: 0 0 12px; color: var(--ink); }
+.process-card dl { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; font-size: 15px; }
+.process-card dt { font-family: var(--mono); text-transform: uppercase; letter-spacing: .06em; font-size: 11px; color: var(--wax); margin-top: 10px; }
+.process-card dt:first-child { margin-top: 0; }
+.process-card dd { margin: 0; color: var(--ink); line-height: 1.45; }
+.process-note { font-size: 14px; color: var(--muted); max-width: 52em; margin: 0 0 22px; }
+.help-links { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.help-links li { background: var(--surface); border-radius: var(--radius-sm); padding: 18px 20px; font-size: 16px; color: var(--muted); }
+.help-links b { color: var(--ink); }
+.help-links a { font-weight: 600; white-space: nowrap; }
+@media (max-width: 900px) { .process-grid, .help-links { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 767px) { .hero-actions-calm .button { flex: 1 1 100%; text-align: center; } }
+.home .how { background: var(--bg); border-top: 0 !important; border-bottom: 0; }
+
+/* Checklist "Do soon" round-up (Dec 2026). Items also stay in their own step. */
+.soon-phase { padding-top: 28px; }
+.soon-phase h3 .tag { font-size: 13px; }
+.soon-list { list-style: none; padding: 6px; margin: 12px 0 0; background: var(--wax-soft); border: 1px solid var(--wax); border-radius: var(--radius); }
+.soon-item { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 14px 16px; background: var(--bg); border-radius: var(--radius-sm); margin: 0 0 6px; }
+.soon-item:last-child { margin-bottom: 0; }
+.soon-item label { cursor: pointer; }
+.soon-item b { font-weight: 600; }
+.soon-item.done label b { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--wax); text-decoration-thickness: 1.5px; }
+.soon-jump { font-size: 14px; white-space: nowrap; }
+.todo-item { scroll-margin-top: 110px; }
+@media (max-width: 600px) { .soon-item { grid-template-columns: 22px minmax(0, 1fr); align-items: start; } .soon-jump { grid-column: 2; } }
