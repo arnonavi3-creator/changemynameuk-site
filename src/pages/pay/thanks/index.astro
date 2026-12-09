@@ -1,0 +1,20 @@
+---
+// Stripe sends people here after paying (see create-checkout.mjs success_url).
+// The order itself is recorded by the stripe-webhook function, not by this page.
+import Base from '../../../layouts/Base.astro';
+---
+<Base
+  title={"Thank you | Change My Name UK"}
+  description={"Thanks for your payment."}
+  path={"/pay/thanks/"}
+  ogTitle={"Thank you"}
+  noindex
+  analytics={false}
+>
+<main id="main" class="wrap narrow">
+  <h1>Thank you, you're all set</h1>
+  <p class="lede">Your payment has gone through. Stripe will email you a receipt, and we'll be in touch within one working day with your next steps.</p>
+  <p>If you have any questions in the meantime, email <a href="mailto:hello@changemynameuk.com">hello@changemynameuk.com</a>.</p>
+  <p><a href="/check/">Open your name change checklist</a></p>
+</main>
+</Base>

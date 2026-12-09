@@ -97,3 +97,52 @@ Set up on 16 Nov 2026 in Avi's Cloudflare account (Analytics > Web analytics). T
 ### Link previews
 
 Every page has Open Graph and Twitter card tags, using `img/og-image.png` (1200x630). After deploying, check a link at https://www.opengraph.xyz or Facebook's Sharing Debugger (https://developers.facebook.com/tools/debug/) and press **Scrape again** if Facebook cached an old preview.
+
+## Taking payments (Stripe)
+
+Payments use Stripe Checkout: Stripe's own secure payment page. We never see card details.
+
+| File | What it does |
+|---|---|
+| `src/pages/pay/` | Hidden page `/pay/` (not linked, not indexed, not in the sitemap) to choose a plan (after your wedding £25, going back to your name £39) and/or the Deed Poll (£19). On the live site it says "Not open yet" until `PAYMENTS_OPEN=true` is set and the site rebuilt; deploy previews always show it. `/pay/thanks/` is where Stripe sends people after paying |
+| `src/pages/pay/terms/` | Terms for the plans and Deed Poll (14-day cancellation, refunds, model cancellation form). Hidden the same way as `/pay/` |
+| `src/lib/payments.ts` | The one switch (`paymentsOpen`) for `/pay/`, the terms, the "If you buy from us" part of the privacy notice, Stripe in its provider table, and the footer's Terms link. Also `TERMS_VERSION`, saved with each payment |
+| `public/js/pay.js` | Sends the choice to `create-checkout` and goes to Stripe |
+| `netlify/functions/create-checkout.mjs` | Starts the Stripe payment. Finds prices by lookup key, applies a code from the link (`/pay/?code=FOUNDER`), asks for a UK postal address when the Deed Poll is in the basket |
+| `netlify/functions/stripe-webhook.mjs` | Stripe calls it after each payment; it checks Stripe's signature and saves the order in Supabase |
+| `supabase/payments.sql` | The `payments` table. Each order is linked to the customer account with the same email |
+| `netlify/tests/payments.test.mjs` | Tests: `node --test netlify/tests/payments.test.mjs` |
+
+Before paying, people tick a box agreeing to the terms and asking us to start straight away (needed so the 14-day cancellation rules work as the terms say). The function refuses a payment without it, and Stripe's page repeats the terms link above the Pay button.
+
+Live secret keys refuse to take payments until `PAYMENTS_OPEN=true`. Test keys (`sk_test_`) always work, so everything can be tried safely with Stripe's test card `4242 4242 4242 4242`.
+
+### Setting it up (Avi)
+
+Never paste a secret key into a chat, email or this repository. Keys only go into Netlify.
+
+**1. Products, in Stripe test mode first.** Turn on **Test mode** (or open a sandbox), then **Product catalogue > + Add product**, one-off prices in GBP, each with a **Lookup key** (under the price's **Advanced** / **More pricing options**):
+- *After your wedding*: £25.00, lookup key `guided_wedding`. Then on the product page **+ Add another price**: £20.00, lookup key `guided_wedding_founder`.
+- *Going back to your name*: £39.00, lookup key `guided_divorce`. Then **+ Add another price**: £20.00, lookup key `guided_divorce_founder`.
+- *Deed poll (England and Wales)*: £19.00, lookup key `deed_poll`.
+If you can't find the lookup key box, copy each price's id (`price_...`) instead; in step 4 it goes in `STRIPE_PRICE_` + the lookup key in capitals (for example `STRIPE_PRICE_GUIDED_WEDDING_FOUNDER`).
+
+**2. Founder price (£20 for either plan, until 31 January 2027).** Nothing to set up in Stripe: the code `FOUNDER` on `/pay/` swaps in the £20 founder prices and stops working after 31 January (change with `FOUNDER_CODE` / `FOUNDER_UNTIL` in Netlify). Send interviewees and the waitlist `https://changemynameuk.com/pay/?code=FOUNDER`. Other discount codes can still be made as Stripe promotion codes (**Product catalogue > Coupons**).
+
+**3. Keys and webhook.**
+- **Developers > API keys**: reveal the **Secret key** (`sk_test_...`). Copy it straight into Netlify (step 4).
+- **Developers > Webhooks > Create an event destination** (Workbench: *Webhooks > + Add destination*), Your account, Webhook endpoint. URL: `https://changemynameuk.com/.netlify/functions/stripe-webhook` (to test before the pull request is merged, use the deploy preview address instead, like `https://deploy-preview-33--neon-dragon-1ac41e.netlify.app/.netlify/functions/stripe-webhook`). Events: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `charge.refunded`. Save, then reveal the **Signing secret** (`whsec_...`).
+- **Supabase > Project Settings > API Keys**: the **Secret key** (`sb_secret_...`; on older screens `service_role`).
+
+**4. Netlify > Site configuration > Environment variables > Add a variable**, tick *Contains secret values* for the first three:
+- `STRIPE_SECRET_KEY` = the Stripe secret key
+- `STRIPE_WEBHOOK_SECRET` = the signing secret
+- `SUPABASE_SERVICE_ROLE_KEY` = the Supabase secret key
+- only if you used price ids: `STRIPE_PRICE_GUIDED`, `STRIPE_PRICE_DEED_POLL`
+Then **Deploys > Trigger deploy**.
+
+**5. Database.** **Supabase > SQL Editor > New query**, paste all of `supabase/payments.sql`, **Run**.
+
+**6. Test.** Open `/pay/` on the deploy preview, pay with `4242 4242 4242 4242` (any future date, any CVC). You land on `/pay/thanks/`; the payment shows in Stripe, and a row appears in Supabase **Table editor > payments** with status `paid`. Try `/pay/?code=FOUNDER` too.
+
+**7. Going live** (only when Avi decides): in Stripe live mode repeat steps 1 to 3 (on a product page, **Copy to live mode** copies the product and price; check the lookup keys), swap the three Netlify values for the live ones, add `PAYMENTS_OPEN` = `true`, and trigger a deploy. Before that: fill in `[REGISTERED OFFICE ADDRESS]` in `src/pages/pay/terms/index.astro` (the law requires a geographic address for online sales), add the ICO number to `privacy.astro`, and have a solicitor read the terms. In Stripe **Settings > Customer emails** turn on receipts for successful payments.

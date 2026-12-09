@@ -2,6 +2,8 @@
 // Site footer. `seals` adds the three privacy promises (home page).
 // `goingBack` adds the "Going back to your name" guide link.
 interface Props { seals?: boolean; goingBack?: boolean }
+// The Terms link only shows once payments open (src/lib/payments.ts).
+import { paymentsOpen } from '../lib/payments';
 const { seals = false, goingBack = false } = Astro.props;
 ---
 <footer>
@@ -31,6 +33,7 @@ const { seals = false, goingBack = false } = Astro.props;
         <a href="/about/">About me</a>
         <a href="/help/">Help and contact</a>
         <a href="/privacy.html">Privacy notice</a>
+        {paymentsOpen && <a href="/pay/terms/">Terms</a>}
       </div>
     </div>
     {seals && (

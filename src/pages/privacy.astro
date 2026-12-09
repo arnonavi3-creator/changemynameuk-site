@@ -1,5 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+// The "If you buy from us" parts only show once payments open (src/lib/payments.ts).
+import { paymentsOpen } from '../lib/payments';
 ---
 <Base
   title={"Privacy notice | Change My Name UK"}
@@ -9,11 +11,11 @@ import Base from '../layouts/Base.astro';
 >
 <main id="main" class="wrap narrow doc">
   <h1>Privacy notice</h1>
-  <p>Last updated: 8 December 2026</p>
-  <p>This notice explains how we use your information when you use our free checklist or the inbox scanner beta, joined our waitlist, offer to talk to us, apply for our beta, or register interest in our deed poll. We'll publish a full privacy notice for customers before the paid service launches.</p>
+  <p>Last updated: 9 December 2026</p>
+  <p>This notice explains how we use your information when you use our free checklist or the inbox scanner beta, joined our waitlist, offer to talk to us, apply for our beta, or register interest in our deed poll. {paymentsOpen ? 'It also covers what happens when you buy from us.' : "We'll publish a full privacy notice for customers before the paid service launches."}</p>
 
   <h2>Who we are</h2>
-  <p>Change My Name UK is a trading name of Paperlight Ltd, a company registered in England and Wales (company number 17621521). Paperlight Ltd is the data controller for your information. ICO registration number: to be added. You can contact us at <a href="mailto:hello@changemynameuk.com">hello@changemynameuk.com</a>.</p>
+  <p>Change My Name UK is a trading name of Paperlight Ltd, a company registered in England and Wales (company number 17621521). Paperlight Ltd is the data controller for your information. ICO registration number: applied for in December 2026, to be added here when issued. You can contact us at <a href="mailto:hello@changemynameuk.com">hello@changemynameuk.com</a>.</p>
 
   <h2>The free checklist</h2>
   <p>The checklist runs in your web browser. Your answers, and the items you tick off, are saved only on your own device (in your browser's local storage) so the list is still there when you come back. They are not sent to us unless you choose to have your list emailed to you, sign in to save them to an account (see "If you create an account" below) or submit one of the forms below. You can clear them at any time by clearing your browser's site data. If you copy a link to your list, the link contains your answers (not your name or email), so only share it with people you're happy to see them.</p>
@@ -63,6 +65,20 @@ import Base from '../layouts/Base.astro';
     <li><strong>Deleting it:</strong> email <a href="mailto:hello@changemynameuk.com">hello@changemynameuk.com</a> from the address you signed in with and we'll delete your account and everything saved in it within one month. Signing out doesn't delete anything, and the copy in your browser stays until you clear your browser's site data.</li>
   </ul>
 
+  {paymentsOpen && (
+    <>
+      <h2 id="buying">If you buy from us</h2>
+      <p>When you buy one of our plans or a Deed Poll, you pay on a secure page run by Stripe, our payment provider.</p>
+      <ul>
+        <li><strong>What we receive:</strong> your name, email address, what you bought, the amount, any discount code, the date, and for a Deed Poll the postal address you give for delivery. Stripe also tells us the type of card and its last four digits. We never see or keep your full card details: Stripe handles them.</li>
+        <li><strong>What Stripe does:</strong> takes the payment, emails your receipt, and checks payments for fraud. For fraud checks Stripe acts as a separate data controller under its own <a href="https://stripe.com/gb/privacy" rel="noopener">privacy notice</a>.</li>
+        <li><strong>What we keep:</strong> a record of your order in our customer database (with Supabase, in London), linked to your account if you have one with the same email address. To deliver what you bought we also use the details you give us afterwards, such as your old and new names and the organisations on your list.</li>
+        <li><strong>Lawful basis:</strong> to carry out our contract with you, and to meet our legal duties, such as keeping tax and accounting records.</li>
+        <li><strong>How long:</strong> order and payment records for 6 years after the end of the financial year they belong to, as UK tax law requires. Your names and documents for your plan or Deed Poll for 12 months after we finish your order, unless you ask us to delete them sooner (where the law lets us).</li>
+      </ul>
+    </>
+  )}
+
   <h2>Visitor statistics</h2>
   <p>We count visits with Cloudflare Web Analytics so we can see which pages are useful and how people find us. It doesn't use cookies, doesn't store anything on your device and doesn't follow you to other sites. It records things like the page you viewed, the site that sent you, and your browser and country. We only see totals, not individual visitors. Our lawful basis is our legitimate interest in understanding how the site is used.</p>
   <p>Please don't include health information or other sensitive details in the notes box. We don't need them.</p>
@@ -82,6 +98,7 @@ import Base from '../layouts/Base.astro';
       <tr><td>Cloudflare, Inc.</td><td>Counts visits to the website (no cookies)</td><td>United States</td></tr>
       <tr><td>Google LLC</td><td>Runs Gmail and the Google sign-in the inbox scanner uses. Your emails stay with Google and in your browser; we don't receive them</td><td>United States</td></tr>
       <tr><td>Supabase, Inc.</td><td>Stores customer accounts and saved progress, and sends sign-in emails</td><td>United Kingdom (London data centre); Supabase is a US company</td></tr>
+      {paymentsOpen && <tr><td>Stripe (Stripe Payments UK, Ltd. and its group companies)</td><td>Takes payments, sends receipts and checks for fraud</td><td>United Kingdom, Ireland and United States</td></tr>}
     </tbody>
   </table></div>
   <p>Where your data is processed outside the UK, it's protected by the UK Extension to the EU-US Data Privacy Framework or by the UK International Data Transfer Addendum to standard contractual clauses.</p>
@@ -91,6 +108,7 @@ import Base from '../layouts/Base.astro';
     <li>Waitlist and launch updates: until you unsubscribe, or for up to 12 months after the service launches if you haven't become a customer, whichever is sooner.</li>
     <li>Accounts and saved progress: until you ask us to delete them, or 12 months after you last signed in, whichever is sooner.</li>
     <li>Lists sent from the inbox scanner: up to 12 months. Organisation names and web addresses added to our list are kept, because they contain nothing about you.</li>
+    {paymentsOpen && <li>Orders and payments: 6 years after the end of the financial year they belong to (tax law). Names and documents for your order: 12 months after we finish it.</li>}
     <li>Research call contacts, call notes, beta applications and deed poll interest: up to 12 months after we collect them, unless you become a customer, when our customer privacy notice will apply. Anonymised notes may be kept longer.</li>
   </ul>
 
