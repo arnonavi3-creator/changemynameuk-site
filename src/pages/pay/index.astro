@@ -26,14 +26,27 @@ import { paymentsOpen as open, TERMS_VERSION } from '../../lib/payments';
       </div>
 
       <form id="pay-form" class="signup" novalidate>
-        <div class="offer">
+        <fieldset>
+          <legend>Choose your plan</legend>
+          <div class="offer">
+            <label class="price-card">
+              <p class="name"><input type="radio" name="plan" value="wedding"> After your wedding</p>
+              <p class="price">£25 <small>one-off</small></p>
+              <p>Change your name after marriage or a civil partnership. Your full list of every place to update, in the right order, with the forms and letters prepared for you and help until every record shows your new name.</p>
+            </label>
+            <label class="price-card">
+              <p class="name"><input type="radio" name="plan" value="divorce"> Going back to your name</p>
+              <p class="price">£39 <small>one-off</small></p>
+              <p>Go back to your name after divorce or dissolution. The same help, plus the extra steps going back needs, such as which documents prove your old name.</p>
+            </label>
+          </div>
+          <label class="opt"><input type="radio" name="plan" value="none"> No plan, just the Deed Poll</label>
+        </fieldset>
+        <p id="founder-note" hidden><strong>Founder price:</strong> either plan is £20 with your code, until 31 January 2027.</p>
+
+        <div class="offer mt">
           <label class="price-card">
-            <p class="name"><input type="checkbox" name="guided" checked> Guided plan</p>
-            <p class="price">£49 <small>one-off</small></p>
-            <p>Your full list of every place to update, in the right order, with the forms and letters prepared for you and help until every record shows your new name.</p>
-          </label>
-          <label class="price-card">
-            <p class="name"><input type="checkbox" name="deed_poll"> Deed poll (England and Wales)</p>
+            <p class="name"><input type="checkbox" name="deed_poll"> Add a Deed Poll (England and Wales)</p>
             <p class="price">£19 <small>including postage</small></p>
             <p>A personalised adult Deed Poll, checked by a person and posted to you ready to sign. We'll ask for your names after you pay.</p>
           </label>
@@ -45,7 +58,7 @@ import { paymentsOpen as open, TERMS_VERSION } from '../../lib/payments';
         </p>
 
         <label class="consent mt"><input type="checkbox" name="consent" value="yes" required>
-            <span>I agree to the <a href="/pay/terms/" target="_blank">terms</a>, and I'd like you to start straight away. I understand that if I cancel the Guided plan within 14 days I'll pay for the work already done, and that once you've started making my Deed Poll I can't cancel it.</span></label>
+            <span>I agree to the <a href="/pay/terms/" target="_blank">terms</a>, and I'd like you to start straight away. I understand that if I cancel my plan within 14 days I'll pay for the work already done, and that once you've started making my Deed Poll I can't cancel it.</span></label>
         <input type="hidden" name="terms_version" value={TERMS_VERSION}>
 
         <p id="pay-error" class="error" role="alert" hidden></p>

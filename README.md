@@ -104,8 +104,8 @@ Payments use Stripe Checkout: Stripe's own secure payment page. We never see car
 
 | File | What it does |
 |---|---|
-| `src/pages/pay/` | Hidden page `/pay/` (not linked, not indexed, not in the sitemap) to choose the Guided plan, the Deed Poll, or both. On the live site it says "Not open yet" until `PAYMENTS_OPEN=true` is set and the site rebuilt; deploy previews always show it. `/pay/thanks/` is where Stripe sends people after paying |
-| `src/pages/pay/terms/` | Terms for the Guided plan and Deed Poll (14-day cancellation, refunds, model cancellation form). Hidden the same way as `/pay/` |
+| `src/pages/pay/` | Hidden page `/pay/` (not linked, not indexed, not in the sitemap) to choose a plan (after your wedding £25, going back to your name £39) and/or the Deed Poll (£19). On the live site it says "Not open yet" until `PAYMENTS_OPEN=true` is set and the site rebuilt; deploy previews always show it. `/pay/thanks/` is where Stripe sends people after paying |
+| `src/pages/pay/terms/` | Terms for the plans and Deed Poll (14-day cancellation, refunds, model cancellation form). Hidden the same way as `/pay/` |
 | `src/lib/payments.ts` | The one switch (`paymentsOpen`) for `/pay/`, the terms, the "If you buy from us" part of the privacy notice, Stripe in its provider table, and the footer's Terms link. Also `TERMS_VERSION`, saved with each payment |
 | `public/js/pay.js` | Sends the choice to `create-checkout` and goes to Stripe |
 | `netlify/functions/create-checkout.mjs` | Starts the Stripe payment. Finds prices by lookup key, applies a code from the link (`/pay/?code=FOUNDER`), asks for a UK postal address when the Deed Poll is in the basket |
@@ -121,12 +121,13 @@ Live secret keys refuse to take payments until `PAYMENTS_OPEN=true`. Test keys (
 
 Never paste a secret key into a chat, email or this repository. Keys only go into Netlify.
 
-**1. Products, in Stripe test mode first.** Turn on **Test mode** (or open a sandbox), then **Product catalogue > + Add product**:
-- *Guided plan*: one-off, £49.00 GBP. Open the price's **Advanced** / **More options** and set **Lookup key** to `guided_plan`.
-- *Deed poll (England and Wales)*: one-off, £19.00 GBP, lookup key `deed_poll`.
-If you can't find the lookup key box, copy each price's id (`price_...`) instead; it goes in Netlify in step 4.
+**1. Products, in Stripe test mode first.** Turn on **Test mode** (or open a sandbox), then **Product catalogue > + Add product**, one-off prices in GBP, each with a **Lookup key** (under the price's **Advanced** / **More pricing options**):
+- *After your wedding*: £25.00, lookup key `guided_wedding`. Then on the product page **+ Add another price**: £20.00, lookup key `guided_wedding_founder`.
+- *Going back to your name*: £39.00, lookup key `guided_divorce`. Then **+ Add another price**: £20.00, lookup key `guided_divorce_founder`.
+- *Deed poll (England and Wales)*: £19.00, lookup key `deed_poll`.
+If you can't find the lookup key box, copy each price's id (`price_...`) instead; in step 4 it goes in `STRIPE_PRICE_` + the lookup key in capitals (for example `STRIPE_PRICE_GUIDED_WEDDING_FOUNDER`).
 
-**2. Founder price (£25).** **Product catalogue > Coupons > + New**: amount off £24.00 GBP, *Apply to specific products*: Guided plan, duration *Once*, redeem by 11 Jan 2027. Then **+ Add promotion code**, code `FOUNDER` (add a limit if you like). Send interviewees and the waitlist `https://changemynameuk.com/pay/?code=FOUNDER`.
+**2. Founder price (£20 for either plan, until 31 January 2027).** Nothing to set up in Stripe: the code `FOUNDER` on `/pay/` swaps in the £20 founder prices and stops working after 31 January (change with `FOUNDER_CODE` / `FOUNDER_UNTIL` in Netlify). Send interviewees and the waitlist `https://changemynameuk.com/pay/?code=FOUNDER`. Other discount codes can still be made as Stripe promotion codes (**Product catalogue > Coupons**).
 
 **3. Keys and webhook.**
 - **Developers > API keys**: reveal the **Secret key** (`sk_test_...`). Copy it straight into Netlify (step 4).

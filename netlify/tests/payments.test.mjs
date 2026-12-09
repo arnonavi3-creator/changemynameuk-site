@@ -26,7 +26,10 @@ test('formEncode nests like Stripe expects', () => {
 });
 
 test('basket and origin', () => {
-  assert.deepStrictEqual(checkout.basketFrom({ plan: 'guided', deedPoll: true }), ['guided', 'deed_poll']);
+  assert.deepStrictEqual(checkout.basketFrom({ plan: 'divorce', deedPoll: true }), ['divorce', 'deed_poll']);
+  assert.deepStrictEqual(checkout.basketFrom({ plan: 'wedding' }), ['wedding']);
+  assert.deepStrictEqual(checkout.lookupKeysFor(['divorce', 'deed_poll'], true), ['guided_divorce_founder', 'deed_poll']);
+  assert.deepStrictEqual(checkout.lookupKeysFor(['wedding'], false), ['guided_wedding']);
   assert.deepStrictEqual(checkout.basketFrom({ plan: 'deed_poll' }), ['deed_poll']);
   assert.deepStrictEqual(checkout.basketFrom({ plan: 'other' }), []);
   assert.strictEqual(checkout.siteOrigin({ origin: 'https://deploy-preview-33--neon-dragon-1ac41e.netlify.app' }), 'https://deploy-preview-33--neon-dragon-1ac41e.netlify.app');
@@ -46,18 +49,44 @@ function mockFetch(routes) {
 test('create-checkout: live key refused until PAYMENTS_OPEN', async () => {
   process.env.STRIPE_SECRET_KEY = 'sk_live_x';
   delete process.env.PAYMENTS_OPEN;
-  const r = await checkout.handler({ httpMethod: 'POST', body: '{"plan":"guided"}', headers: {} });
+  const r = await checkout.handler({ httpMethod: 'POST', body: '{"plan":"wedding"}', headers: {} });
   assert.strictEqual(r.statusCode, 503);
 });
 
-test('create-checkout: builds a session with prices, code and UK shipping', async () => {
+test('founder price window ends after 31 Jan 2027, UK time', () => {
+  assert.ok(checkout.founderOpen(Date.parse('2027-01-31T23:59:00Z'), '2027-01-31'));
+  assert.ok(!checkout.founderOpen(Date.parse('2027-02-01T00:00:01Z'), '2027-01-31'));
+});
+
+test('create-checkout: founder code swaps in the founder price, no promotion lookup', async () => {
+  process.env.STRIPE_SECRET_KEY = 'sk_test_x';
+  process.env.FOUNDER_UNTIL = '2099-01-31';
+  const calls = mockFetch([
+    ['/prices', { data: [{ id: 'price_wf', lookup_key: 'guided_wedding_founder' }] }],
+    ['/checkout/sessions', { url: 'https://checkout.stripe.com/c/pay/cs_test_2' }],
+  ]);
+  const r = await checkout.handler({ httpMethod: 'POST', body: JSON.stringify({ plan: 'wedding', code: 'founder', consent: true }), headers: {} });
+  assert.strictEqual(r.statusCode, 200);
+  assert.ok(calls[0].url.includes('lookup_keys%5B0%5D=guided_wedding_founder'));
+  assert.ok(!calls.some(c => c.url.includes('/promotion_codes')));
+  const sess = new URLSearchParams(calls.at(-1).init.body);
+  assert.strictEqual(sess.get('line_items[0][price]'), 'price_wf');
+  assert.strictEqual(sess.get('metadata[founder]'), 'yes');
+  assert.strictEqual(sess.get('allow_promotion_codes'), null);
+  process.env.FOUNDER_UNTIL = '2020-01-31';
+  const ended = await checkout.handler({ httpMethod: 'POST', body: JSON.stringify({ plan: 'wedding', code: 'FOUNDER', consent: true }), headers: {} });
+  assert.strictEqual(ended.statusCode, 400);
+  delete process.env.FOUNDER_UNTIL;
+});
+
+test('create-checkout: builds a session with prices, a promotion code and UK shipping', async () => {
   process.env.STRIPE_SECRET_KEY = 'sk_test_x';
   const calls = mockFetch([
-    ['/prices', { data: [{ id: 'price_g', lookup_key: 'guided_plan' }, { id: 'price_d', lookup_key: 'deed_poll' }] }],
+    ['/prices', { data: [{ id: 'price_g', lookup_key: 'guided_divorce' }, { id: 'price_d', lookup_key: 'deed_poll' }] }],
     ['/promotion_codes', { data: [{ id: 'promo_1' }] }],
     ['/checkout/sessions', { url: 'https://checkout.stripe.com/c/pay/cs_test_1' }],
   ]);
-  const r = await checkout.handler({ httpMethod: 'POST', body: JSON.stringify({ plan: 'guided', deedPoll: true, code: 'founder', consent: true, termsVersion: '2026-12-09' }), headers: { origin: 'https://changemynameuk.com' } });
+  const r = await checkout.handler({ httpMethod: 'POST', body: JSON.stringify({ plan: 'divorce', deedPoll: true, code: 'friend10', consent: true, termsVersion: '2026-12-09' }), headers: { origin: 'https://changemynameuk.com' } });
   assert.strictEqual(r.statusCode, 200);
   assert.strictEqual(JSON.parse(r.body).url, 'https://checkout.stripe.com/c/pay/cs_test_1');
   const sess = new URLSearchParams(calls.find(c => c.url.includes('/checkout/sessions')).init.body);
@@ -67,27 +96,27 @@ test('create-checkout: builds a session with prices, code and UK shipping', asyn
   assert.strictEqual(sess.get('allow_promotion_codes'), null);
   assert.strictEqual(sess.get('shipping_address_collection[allowed_countries][0]'), 'GB');
   assert.strictEqual(sess.get('success_url'), 'https://changemynameuk.com/pay/thanks/?session_id={CHECKOUT_SESSION_ID}');
-  assert.ok(calls.find(c => c.url.includes('/promotion_codes')).url.includes('code=FOUNDER'));
+  assert.ok(calls.find(c => c.url.includes('/promotion_codes')).url.includes('code=FRIEND10'));
   assert.strictEqual(sess.get('metadata[terms_version]'), '2026-12-09');
   assert.match(sess.get('custom_text[submit][message]'), /\/pay\/terms\//);
 });
 
 test('create-checkout: no consent, no payment', async () => {
   process.env.STRIPE_SECRET_KEY = 'sk_test_x';
-  const r = await checkout.handler({ httpMethod: 'POST', body: '{"plan":"guided"}', headers: {} });
+  const r = await checkout.handler({ httpMethod: 'POST', body: '{"plan":"wedding"}', headers: {} });
   assert.strictEqual(r.statusCode, 400);
 });
 
 test('create-checkout: missing price means not set up', async () => {
   mockFetch([['/prices', { data: [] }]]);
-  const r = await checkout.handler({ httpMethod: 'POST', body: '{"plan":"guided","consent":true}', headers: {} });
+  const r = await checkout.handler({ httpMethod: 'POST', body: '{"plan":"wedding","consent":true}', headers: {} });
   assert.strictEqual(r.statusCode, 503);
 });
 
 const session = (over = {}) => ({
   type: 'checkout.session.completed', created: 1765290000,
   data: { object: { id: 'cs_1', payment_intent: 'pi_1', customer: 'cus_1', payment_status: 'paid',
-    customer_details: { email: 'Jo@Example.com', name: 'Jo' }, metadata: { products: 'guided,deed_poll' },
+    customer_details: { email: 'Jo@Example.com', name: 'Jo' }, metadata: { products: 'divorce,deed_poll' },
     amount_subtotal: 6800, amount_total: 4400, currency: 'gbp', livemode: false,
     discounts: [{ promotion_code: 'promo_1' }], ...over } },
 });
@@ -96,7 +125,7 @@ test('webhook row from a paid session', () => {
   const { row } = webhook.rowFromEvent(session());
   assert.strictEqual(row.status, 'paid');
   assert.strictEqual(row.email, 'jo@example.com');
-  assert.deepStrictEqual(row.products, ['guided', 'deed_poll']);
+  assert.deepStrictEqual(row.products, ['divorce', 'deed_poll']);
   assert.strictEqual(row.amount_total, 4400);
   assert.strictEqual(row.promotion_code, 'promo_1');
   assert.ok(row.paid_at);

@@ -15,7 +15,7 @@ create table if not exists public.payments (
   user_id            uuid references auth.users (id) on delete set null,
   email              text,
   name               text,
-  products           text[] not null default '{}',   -- guided, deed_poll
+  products           text[] not null default '{}',   -- wedding or divorce, deed_poll
   amount_subtotal    integer,                         -- pence, before discount
   amount_total       integer,                         -- pence, what they paid
   amount_refunded    integer not null default 0,
