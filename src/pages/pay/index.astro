@@ -1,0 +1,60 @@
+---
+// Hidden payment page (not linked, not indexed, not in the sitemap).
+// Payment itself happens on Stripe's own page (Stripe Checkout), started by
+// netlify/functions/create-checkout.mjs. On the live site this page stays
+// closed until PAYMENTS_OPEN=true is set in Netlify and the site is rebuilt;
+// deploy previews and branch deploys always show it, for testing with
+// Stripe test keys. Prices shown here are for reading only: Stripe holds the
+// real prices (lookup keys guided_plan and deed_poll).
+import Base from '../../layouts/Base.astro';
+const open = process.env.CONTEXT !== 'production' || process.env.PAYMENTS_OPEN === 'true';
+---
+<Base
+  title={"Pay | Change My Name UK"}
+  description={"Pay for your name change help."}
+  path={"/pay/"}
+  ogTitle={"Pay"}
+  noindex
+  analytics={false}
+>
+<main id="main" class="wrap narrow">
+  {open ? (
+    <>
+      <div class="page-head">
+        <h1>Get started</h1>
+        <p class="lede">Choose what you'd like. You'll pay on Stripe's secure page, then come straight back here.</p>
+      </div>
+
+      <form id="pay-form" class="signup" novalidate>
+        <div class="offer">
+          <label class="price-card">
+            <p class="name"><input type="checkbox" name="guided" checked> Guided plan</p>
+            <p class="price">£49 <small>one-off</small></p>
+            <p>Your full list of every place to update, in the right order, with the forms and letters prepared for you and help until every record shows your new name.</p>
+          </label>
+          <label class="price-card">
+            <p class="name"><input type="checkbox" name="deed_poll"> Deed poll (England and Wales)</p>
+            <p class="price">£19 <small>including postage</small></p>
+            <p>A personalised adult Deed Poll, checked by a person and posted to you ready to sign. We'll ask for your names after you pay.</p>
+          </label>
+        </div>
+
+        <p class="mt">
+          <label for="pay-code">Got a code? <small>(optional)</small></label><br>
+          <input id="pay-code" name="code" type="text" autocomplete="off" autocapitalize="characters" maxlength="40">
+        </p>
+
+        <p id="pay-error" class="error" role="alert" hidden></p>
+        <p><button type="submit" id="pay-button">Continue to payment</button></p>
+        <p><small>Payments are handled by Stripe. We never see or store your card details.</small></p>
+      </form>
+    </>
+  ) : (
+    <>
+      <h1>Not open yet</h1>
+      <p class="lede">We're not taking payments yet. Your <a href="/check/">free name change checklist</a> is ready whenever you are.</p>
+    </>
+  )}
+</main>
+{open && <script slot="scripts" is:inline src="/js/pay.js" defer></script>}
+</Base>
