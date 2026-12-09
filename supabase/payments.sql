@@ -21,7 +21,8 @@ create table if not exists public.payments (
   amount_refunded    integer not null default 0,
   currency           text,
   promotion_code     text,                            -- Stripe promotion code id (founder price)
-  shipping           jsonb,                           -- name and address for the posted deed poll
+  shipping           jsonb,
+  terms_version      text,                            -- terms agreed to, with "start straight away" consent                           -- name and address for the posted deed poll
   status             text not null default 'pending'
                      check (status in ('pending', 'paid', 'failed', 'refunded', 'partly_refunded')),
   livemode           boolean not null default false, -- false = Stripe test payment
@@ -29,6 +30,7 @@ create table if not exists public.payments (
   created_at         timestamptz not null default now(),
   updated_at         timestamptz not null default now()
 );
+alter table public.payments add column if not exists terms_version text;
 create index if not exists payments_payment_intent on public.payments (payment_intent);
 create index if not exists payments_email on public.payments (lower(email));
 create index if not exists payments_user on public.payments (user_id);

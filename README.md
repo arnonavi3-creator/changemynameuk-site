@@ -105,11 +105,15 @@ Payments use Stripe Checkout: Stripe's own secure payment page. We never see car
 | File | What it does |
 |---|---|
 | `src/pages/pay/` | Hidden page `/pay/` (not linked, not indexed, not in the sitemap) to choose the Guided plan, the Deed Poll, or both. On the live site it says "Not open yet" until `PAYMENTS_OPEN=true` is set and the site rebuilt; deploy previews always show it. `/pay/thanks/` is where Stripe sends people after paying |
+| `src/pages/pay/terms/` | Terms for the Guided plan and Deed Poll (14-day cancellation, refunds, model cancellation form). Hidden the same way as `/pay/` |
+| `src/lib/payments.ts` | The one switch (`paymentsOpen`) for `/pay/`, the terms, the "If you buy from us" part of the privacy notice, Stripe in its provider table, and the footer's Terms link. Also `TERMS_VERSION`, saved with each payment |
 | `public/js/pay.js` | Sends the choice to `create-checkout` and goes to Stripe |
 | `netlify/functions/create-checkout.mjs` | Starts the Stripe payment. Finds prices by lookup key, applies a code from the link (`/pay/?code=FOUNDER`), asks for a UK postal address when the Deed Poll is in the basket |
 | `netlify/functions/stripe-webhook.mjs` | Stripe calls it after each payment; it checks Stripe's signature and saves the order in Supabase |
 | `supabase/payments.sql` | The `payments` table. Each order is linked to the customer account with the same email |
 | `netlify/tests/payments.test.mjs` | Tests: `node --test netlify/tests/payments.test.mjs` |
+
+Before paying, people tick a box agreeing to the terms and asking us to start straight away (needed so the 14-day cancellation rules work as the terms say). The function refuses a payment without it, and Stripe's page repeats the terms link above the Pay button.
 
 Live secret keys refuse to take payments until `PAYMENTS_OPEN=true`. Test keys (`sk_test_`) always work, so everything can be tried safely with Stripe's test card `4242 4242 4242 4242`.
 
@@ -140,4 +144,4 @@ Then **Deploys > Trigger deploy**.
 
 **6. Test.** Open `/pay/` on the deploy preview, pay with `4242 4242 4242 4242` (any future date, any CVC). You land on `/pay/thanks/`; the payment shows in Stripe, and a row appears in Supabase **Table editor > payments** with status `paid`. Try `/pay/?code=FOUNDER` too.
 
-**7. Going live** (only when Avi decides): in Stripe live mode repeat steps 1 to 3 (on a product page, **Copy to live mode** copies the product and price; check the lookup keys), swap the three Netlify values for the live ones, add `PAYMENTS_OPEN` = `true`, and trigger a deploy. Before that: terms with the 14-day cancellation rules for a service and the Deed Poll, the privacy notice naming Stripe, and ICO registration. In Stripe **Settings > Customer emails** turn on receipts for successful payments.
+**7. Going live** (only when Avi decides): in Stripe live mode repeat steps 1 to 3 (on a product page, **Copy to live mode** copies the product and price; check the lookup keys), swap the three Netlify values for the live ones, add `PAYMENTS_OPEN` = `true`, and trigger a deploy. Before that: fill in `[REGISTERED OFFICE ADDRESS]` in `src/pages/pay/terms/index.astro` (the law requires a geographic address for online sales), add the ICO number to `privacy.astro`, and have a solicitor read the terms. In Stripe **Settings > Customer emails** turn on receipts for successful payments.

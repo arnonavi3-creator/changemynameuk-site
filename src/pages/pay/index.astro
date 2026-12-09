@@ -7,7 +7,7 @@
 // Stripe test keys. Prices shown here are for reading only: Stripe holds the
 // real prices (lookup keys guided_plan and deed_poll).
 import Base from '../../layouts/Base.astro';
-const open = process.env.CONTEXT !== 'production' || process.env.PAYMENTS_OPEN === 'true';
+import { paymentsOpen as open, TERMS_VERSION } from '../../lib/payments';
 ---
 <Base
   title={"Pay | Change My Name UK"}
@@ -43,6 +43,10 @@ const open = process.env.CONTEXT !== 'production' || process.env.PAYMENTS_OPEN =
           <label for="pay-code">Got a code? <small>(optional)</small></label><br>
           <input id="pay-code" name="code" type="text" autocomplete="off" autocapitalize="characters" maxlength="40">
         </p>
+
+        <label class="consent mt"><input type="checkbox" name="consent" value="yes" required>
+            <span>I agree to the <a href="/pay/terms/" target="_blank">terms</a>, and I'd like you to start straight away. I understand that if I cancel the Guided plan within 14 days I'll pay for the work already done, and that once you've started making my Deed Poll I can't cancel it.</span></label>
+        <input type="hidden" name="terms_version" value={TERMS_VERSION}>
 
         <p id="pay-error" class="error" role="alert" hidden></p>
         <p><button type="submit" id="pay-button">Continue to payment</button></p>

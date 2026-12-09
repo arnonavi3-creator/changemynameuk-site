@@ -14,6 +14,7 @@ if (form) {
     const guided = form.elements.namedItem('guided').checked;
     const deedPoll = form.elements.namedItem('deed_poll').checked;
     if (!guided && !deedPoll) return show('Choose the Guided plan, the Deed Poll, or both.');
+  if (!form.elements.namedItem('consent').checked) return show('Please tick the box to agree to the terms.');
     show('');
     button.disabled = true;
     button.textContent = 'Taking you to Stripe…';
@@ -21,7 +22,7 @@ if (form) {
       const res = await fetch('/.netlify/functions/create-checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ plan: guided ? 'guided' : 'deed_poll', deedPoll, code: codeBox.value.trim() }),
+        body: JSON.stringify({ plan: guided ? 'guided' : 'deed_poll', deedPoll, code: codeBox.value.trim(), consent: true, termsVersion: form.elements.namedItem('terms_version').value }),
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.url) { location.href = data.url; return; }

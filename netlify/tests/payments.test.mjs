@@ -57,7 +57,7 @@ test('create-checkout: builds a session with prices, code and UK shipping', asyn
     ['/promotion_codes', { data: [{ id: 'promo_1' }] }],
     ['/checkout/sessions', { url: 'https://checkout.stripe.com/c/pay/cs_test_1' }],
   ]);
-  const r = await checkout.handler({ httpMethod: 'POST', body: JSON.stringify({ plan: 'guided', deedPoll: true, code: 'founder' }), headers: { origin: 'https://changemynameuk.com' } });
+  const r = await checkout.handler({ httpMethod: 'POST', body: JSON.stringify({ plan: 'guided', deedPoll: true, code: 'founder', consent: true, termsVersion: '2026-12-09' }), headers: { origin: 'https://changemynameuk.com' } });
   assert.strictEqual(r.statusCode, 200);
   assert.strictEqual(JSON.parse(r.body).url, 'https://checkout.stripe.com/c/pay/cs_test_1');
   const sess = new URLSearchParams(calls.find(c => c.url.includes('/checkout/sessions')).init.body);
@@ -68,11 +68,19 @@ test('create-checkout: builds a session with prices, code and UK shipping', asyn
   assert.strictEqual(sess.get('shipping_address_collection[allowed_countries][0]'), 'GB');
   assert.strictEqual(sess.get('success_url'), 'https://changemynameuk.com/pay/thanks/?session_id={CHECKOUT_SESSION_ID}');
   assert.ok(calls.find(c => c.url.includes('/promotion_codes')).url.includes('code=FOUNDER'));
+  assert.strictEqual(sess.get('metadata[terms_version]'), '2026-12-09');
+  assert.match(sess.get('custom_text[submit][message]'), /\/pay\/terms\//);
+});
+
+test('create-checkout: no consent, no payment', async () => {
+  process.env.STRIPE_SECRET_KEY = 'sk_test_x';
+  const r = await checkout.handler({ httpMethod: 'POST', body: '{"plan":"guided"}', headers: {} });
+  assert.strictEqual(r.statusCode, 400);
 });
 
 test('create-checkout: missing price means not set up', async () => {
   mockFetch([['/prices', { data: [] }]]);
-  const r = await checkout.handler({ httpMethod: 'POST', body: '{"plan":"guided"}', headers: {} });
+  const r = await checkout.handler({ httpMethod: 'POST', body: '{"plan":"guided","consent":true}', headers: {} });
   assert.strictEqual(r.statusCode, 503);
 });
 

@@ -1,0 +1,77 @@
+---
+// Terms for the paid Guided plan and Deed Poll. Hidden like /pay/ (see
+// src/lib/payments.ts). Have a solicitor read these before payments open.
+// [REGISTERED OFFICE ADDRESS] must be filled in before payments open: the
+// Consumer Contracts Regulations require a geographic address for online sales.
+import Base from '../../../layouts/Base.astro';
+import { paymentsOpen, TERMS_VERSION } from '../../../lib/payments';
+const updated = new Date(TERMS_VERSION + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' });
+---
+<Base
+  title={"Terms | Change My Name UK"}
+  description={"Terms for the Change My Name UK Guided plan and Deed Poll, including your 14-day right to cancel."}
+  path={"/pay/terms/"}
+  ogTitle={"Terms"}
+  noindex
+  analytics={false}
+>
+<main id="main" class="wrap narrow doc">
+{paymentsOpen ? (
+  <>
+  <h1>Terms</h1>
+  <p>Last updated: {updated}</p>
+  <p>These terms apply when you buy the Guided plan or a Deed Poll from us. Please read them before you pay. If anything isn't clear, email <a href="mailto:hello@changemynameuk.com">hello@changemynameuk.com</a> and we'll explain.</p>
+
+  <h2>1. Who we are</h2>
+  <p>Change My Name UK is a trading name of Paperlight Ltd, a company registered in England and Wales (company number 17621521). Registered office: [REGISTERED OFFICE ADDRESS]. Email: <a href="mailto:hello@changemynameuk.com">hello@changemynameuk.com</a>.</p>
+  <p>We help you change your name with the organisations that hold it. We're not solicitors and we don't give legal advice.</p>
+
+  <h2>2. What you can buy</h2>
+  <p><strong>Guided plan (£49).</strong> We build your personal list of every organisation that needs your new name, in the right order. We prepare the forms and change of name letters you need, tell you what proof each organisation wants, and help you by email until every organisation on your list has your new name, or for 6 months from your order, whichever comes first.</p>
+  <p>Some organisations only accept a change from you yourself, and HM Passport Office and DVLA need your own signature and original documents. For those we get everything ready for you to sign and send. We can't control how long organisations take, or whether they accept a change, and their own fees (for example a new passport) aren't included.</p>
+  <p><strong>Deed Poll (£19, England and Wales).</strong> An adult Deed Poll (for people aged 16 or over who live in England or Wales), personalised with your old and new names, checked by a person, with 3 printed copies posted first class to a UK address and a PDF copy. We'll ask for your names after you pay. It's an unenrolled Deed Poll, which HM Passport Office, DVLA, banks and most organisations accept. It isn't enrolled at the Royal Courts of Justice.</p>
+
+  <h2>3. Prices and paying</h2>
+  <p>Prices are in pounds sterling and are the total you pay, including postage for the Deed Poll. You pay in full when you order, through Stripe, our payment provider. We never see or keep your card details. If you have a discount code, the discount is shown before you pay.</p>
+
+  <h2>4. Your order</h2>
+  <p>Our contract with you starts when your payment goes through and Stripe emails you a receipt. We'll then email you within one working day with your next steps. If we can't accept your order (for example, if you live outside England and Wales and ordered a Deed Poll), we'll tell you and refund you in full.</p>
+
+  <h2>5. Your right to cancel</h2>
+  <p>You have 14 days from the day your order is accepted to change your mind and cancel. To cancel, email <a href="mailto:hello@changemynameuk.com">hello@changemynameuk.com</a> with your name and order date, or use the form below. You don't have to give a reason.</p>
+  <ul>
+    <li><strong>Guided plan:</strong> when you order, you ask us to start straight away. If you cancel within 14 days, we'll refund what you paid, minus a fair amount for the work we've already done up to the time you tell us. If we've finished all the work within the 14 days, you can no longer cancel.</li>
+    <li><strong>Deed Poll:</strong> it's made to your own details, so once we've started preparing it with your names you can't cancel it. Before then, you can cancel for a full refund.</li>
+  </ul>
+  <p>We'll refund you within 14 days of you telling us, to the card you paid with.</p>
+  <p><strong>Cancellation form</strong> (only if you want to use it): To Paperlight Ltd, trading as Change My Name UK, hello@changemynameuk.com. I give notice that I cancel my contract for the following service: [Guided plan / Deed Poll]. Ordered on: [date]. Name: [your name]. Address: [your address]. Date: [today's date].</p>
+
+  <h2>6. If something goes wrong</h2>
+  <p>We'll do our work with reasonable care and skill, and do what we've said we'll do. If we don't, tell us and we'll put it right for free. If we can't, we'll refund some or all of what you paid. If your Deed Poll has a mistake that's ours, we'll correct it and post new copies free of charge.</p>
+  <p>These terms don't affect your legal rights. For more about your rights, contact Citizens Advice (<a href="https://www.citizensadvice.org.uk/" rel="noopener">citizensadvice.org.uk</a>) or, in Northern Ireland, Consumerline.</p>
+
+  <h2>7. What we're responsible for</h2>
+  <p>We're responsible for loss or damage you suffer that's a foreseeable result of us breaking these terms or not using reasonable care and skill. We're not responsible for organisations' decisions, delays or fees, for mistakes caused by information you gave us that was wrong, or for losses that weren't foreseeable. Otherwise, our total responsibility to you is limited to the amount you paid us.</p>
+  <p>Nothing in these terms limits our responsibility for death or personal injury caused by our negligence, for fraud, or for anything else the law doesn't allow us to limit.</p>
+
+  <h2>8. What we ask of you</h2>
+  <p>Please give us accurate details (especially your names and the documents you have), tell us if anything changes, and reply when we need something from you. Check your Deed Poll's wording before you sign it.</p>
+
+  <h2>9. Your information</h2>
+  <p>We use your information as our <a href="/privacy.html">privacy notice</a> explains.</p>
+
+  <h2>10. Complaints</h2>
+  <p>If you're unhappy, email <a href="mailto:hello@changemynameuk.com">hello@changemynameuk.com</a>. We'll reply within 5 working days and try to sort it out quickly.</p>
+
+  <h2>11. The law</h2>
+  <p>These terms are governed by the law of England and Wales. You can bring a claim in the courts of England and Wales, or, if you live in Scotland or Northern Ireland, in the courts there.</p>
+  <p>We may update these terms. The terms that apply to your order are the ones shown when you paid.</p>
+  </>
+) : (
+  <>
+    <h1>Not open yet</h1>
+    <p class="lede">We're not taking orders yet. Your <a href="/check/">free name change checklist</a> is ready whenever you are.</p>
+  </>
+)}
+</main>
+</Base>

@@ -44,6 +44,7 @@ export function rowFromEvent(evt) {
       currency: o.currency || null,
       promotion_code: o.discounts?.[0]?.promotion_code || null,
       shipping: addr,
+      terms_version: o.metadata?.terms_version || null,
       status,
       livemode: !!o.livemode,
       paid_at: status === 'paid' ? new Date((evt.created || Date.now() / 1000) * 1000).toISOString() : null,

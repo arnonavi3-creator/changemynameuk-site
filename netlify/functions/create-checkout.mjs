@@ -60,6 +60,10 @@ export async function handler(event) {
   try { input = JSON.parse(event.body || '{}'); } catch { return json(400, { error: 'Bad request' }); }
   const basket = basketFrom(input);
   if (!basket.length) return json(400, { error: 'Choose what you’d like to buy.' });
+  // Consumer Contracts Regulations: they must ask us to start within the
+  // 14-day cancellation period, and agree to the terms, before paying.
+  if (input.consent !== true) return json(400, { error: 'Please tick the box to agree to the terms.' });
+  const termsVersion = /^\d{4}-\d{2}-\d{2}$/.test(input.termsVersion || '') ? input.termsVersion : 'unknown';
   const code = String(input.code || '').trim().toUpperCase();
   if (code && !/^[A-Z0-9_-]{2,40}$/.test(code)) return json(400, { error: 'That code doesn’t look right.' });
 
@@ -96,8 +100,9 @@ export async function handler(event) {
       // The deed poll is printed and posted, so we need a UK address.
       ...(basket.includes('deed_poll') ? { shipping_address_collection: { allowed_countries: ['GB'] } } : {}),
       locale: 'en-GB',
-      metadata: { products: basket.join(',') },
-      payment_intent_data: { metadata: { products: basket.join(',') } },
+      metadata: { products: basket.join(','), terms_version: termsVersion, start_now_consent: 'yes' },
+      payment_intent_data: { metadata: { products: basket.join(','), terms_version: termsVersion, start_now_consent: 'yes' } },
+      custom_text: { submit: { message: `By paying you agree to our terms (${origin}/pay/terms/) and ask us to start straight away. You can cancel within 14 days; see the terms for how refunds work.` } },
       success_url: `${origin}/pay/thanks/?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/pay/${code ? `?code=${encodeURIComponent(code)}` : ''}`,
     });
