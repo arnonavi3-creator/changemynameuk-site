@@ -20,9 +20,9 @@ create table if not exists public.payments (
   amount_total       integer,                         -- pence, what they paid
   amount_refunded    integer not null default 0,
   currency           text,
-  promotion_code     text,                            -- Stripe promotion code id (founder price)
-  shipping           jsonb,
-  terms_version      text,                            -- terms agreed to, with "start straight away" consent                           -- name and address for the posted deed poll
+  promotion_code     text,                            -- Stripe promotion code id (other discount codes)
+  shipping           jsonb,                           -- name and address for the posted deed poll
+  terms_version      text,                            -- terms agreed to, with "start straight away" consent
   status             text not null default 'pending'
                      check (status in ('pending', 'paid', 'failed', 'refunded', 'partly_refunded')),
   livemode           boolean not null default false, -- false = Stripe test payment
