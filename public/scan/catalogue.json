@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_on": "2026-11-29",
+ "generated_on": "2026-12-10",
  "sample": false,
  "phases": {
   "1": "Identity documents",
@@ -10,6 +10,7 @@
   "5": "Online, shopping and travel"
  },
  "categories": {
+  "arts-memberships": "Theatres, opera and museums (member cards)",
   "banking": "Banks and building societies",
   "civic": "Civic and voting",
   "credit": "Credit cards and loans",
@@ -2580,6 +2581,26 @@
    ]
   },
   {
+   "id": "everywhen",
+   "name": "Everywhen (formerly Towergate Insurance)",
+   "category": "insurance",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "carins",
+    "homeins"
+   ],
+   "domains": [
+    "everywhen.co.uk"
+   ]
+  },
+  {
    "id": "faculty-of-advocates",
    "name": "Faculty of Advocates",
    "category": "work",
@@ -2947,7 +2968,7 @@
   },
   {
    "id": "halifax",
-   "name": "Halifax",
+   "name": "Halifax (brand moving to Lloyds)",
    "category": "banking",
    "phase": 3,
    "priority": "recommended",
@@ -4271,6 +4292,26 @@
    ]
   },
   {
+   "id": "oaknorth",
+   "name": "OakNorth Bank (savings)",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "oaknorth.co.uk"
+   ]
+  },
+  {
    "id": "ofsted-childminder",
    "name": "Ofsted (registered childminders and childcare)",
    "category": "work",
@@ -4461,6 +4502,26 @@
    ],
    "domains": [
     "withplum.com"
+   ]
+  },
+  {
+   "id": "pockit",
+   "name": "Pockit (includes former Monese customers)",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "pockit.com"
    ]
   },
   {
@@ -4802,6 +4863,7 @@
     "employer"
    ],
    "domains": [
+    "rcpharm.org",
     "rpharms.com"
    ]
   },
@@ -4955,6 +5017,26 @@
    ],
    "domains": [
     "scottishwidows.co.uk"
+   ]
+  },
+  {
+   "id": "secure-trust",
+   "name": "Secure Trust Bank",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "securetrustbank.com"
    ]
   },
   {
@@ -5149,6 +5231,26 @@
    ]
   },
   {
+   "id": "tandem",
+   "name": "Tandem Bank",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "tandem.co.uk"
+   ]
+  },
+  {
    "id": "taxi-licence",
    "name": "Taxi or private hire driver licence (council or TfL)",
    "category": "work",
@@ -5321,6 +5423,26 @@
    ],
    "domains": [
     "trading212.com"
+   ]
+  },
+  {
+   "id": "triodos",
+   "name": "Triodos Bank UK",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "triodos.co.uk"
    ]
   },
   {
@@ -5695,6 +5817,25 @@
    ],
    "domains": [
     "ybs.co.uk"
+   ]
+  },
+  {
+   "id": "zable",
+   "name": "Zable (formerly Lendable)",
+   "category": "credit",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "cards"
+   ],
+   "domains": [
+    "zable.co.uk"
    ]
   },
   {
@@ -6989,6 +7130,26 @@
    ]
   },
   {
+   "id": "aliexpress",
+   "name": "AliExpress",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "aliexpress.com"
+   ]
+  },
+  {
    "id": "amazon",
    "name": "Amazon (and Prime)",
    "category": "subscriptions",
@@ -7047,6 +7208,25 @@
    ],
    "domains": [
     "argos.co.uk"
+   ]
+  },
+  {
+   "id": "art-fund",
+   "name": "Art Fund (National Art Pass)",
+   "category": "arts-memberships",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "inventory"
+   ],
+   "domains": [
+    "artfund.org"
    ]
   },
   {
@@ -7130,6 +7310,65 @@
    ]
   },
   {
+   "id": "bandq",
+   "name": "B&Q (and Club)",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "diy.com"
+   ]
+  },
+  {
+   "id": "back-market",
+   "name": "Back Market",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "backmarket.co.uk"
+   ]
+  },
+  {
+   "id": "barbican",
+   "name": "Barbican (membership)",
+   "category": "arts-memberships",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "inventory"
+   ],
+   "domains": [
+    "barbican.org.uk"
+   ]
+  },
+  {
    "id": "bbc-account",
    "name": "BBC account (iPlayer)",
    "category": "subscriptions",
@@ -7190,6 +7429,25 @@
    ]
   },
   {
+   "id": "birmingham-rep",
+   "name": "Birmingham Rep (membership)",
+   "category": "arts-memberships",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "inventory"
+   ],
+   "domains": [
+    "birmingham-rep.co.uk"
+   ]
+  },
+  {
    "id": "blue-light-card",
    "name": "Blue Light Card",
    "category": "memberships",
@@ -7227,6 +7485,26 @@
    ],
    "domains": [
     "bolt.eu"
+   ]
+  },
+  {
+   "id": "boohoo",
+   "name": "Boohoo",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "boohoo.com"
    ]
   },
   {
@@ -7270,6 +7548,25 @@
    ]
   },
   {
+   "id": "bristol-old-vic",
+   "name": "Bristol Old Vic (membership)",
+   "category": "arts-memberships",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "inventory"
+   ],
+   "domains": [
+    "bristololdvic.org.uk"
+   ]
+  },
+  {
    "id": "ba-executive-club",
    "name": "British Airways Executive Club",
    "category": "travel",
@@ -7288,6 +7585,41 @@
    "domains": [
     "ba.com",
     "britishairways.com"
+   ]
+  },
+  {
+   "id": "british-museum",
+   "name": "British Museum (membership)",
+   "category": "arts-memberships",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "inventory"
+   ],
+   "domains": [
+    "britishmuseum.org"
+   ]
+  },
+  {
+   "id": "capital-theatres",
+   "name": "Capital Theatres Edinburgh (Friends)",
+   "category": "arts-memberships",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "S"
+   ],
+   "item": [
+    "inventory"
+   ],
+   "domains": [
+    "capitaltheatres.com"
    ]
   },
   {
@@ -7429,6 +7761,26 @@
    ]
   },
   {
+   "id": "cycling-uk",
+   "name": "Cycling UK (membership)",
+   "category": "memberships",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "cyclinguk.org"
+   ]
+  },
+  {
    "id": "david-lloyd",
    "name": "David Lloyd Clubs",
    "category": "memberships",
@@ -7510,6 +7862,26 @@
    ]
   },
   {
+   "id": "dunelm",
+   "name": "Dunelm",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "dunelm.com"
+   ]
+  },
+  {
    "id": "easyjet",
    "name": "easyJet (account and bookings)",
    "category": "travel",
@@ -7571,6 +7943,25 @@
    ]
   },
   {
+   "id": "eno",
+   "name": "English National Opera (membership)",
+   "category": "arts-memberships",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "inventory"
+   ],
+   "domains": [
+    "eno.org"
+   ]
+  },
+  {
    "id": "equifax",
    "name": "Equifax UK",
    "category": "credit-identity",
@@ -7627,6 +8018,26 @@
    ],
    "domains": [
     "eurostar.com"
+   ]
+  },
+  {
+   "id": "evri",
+   "name": "Evri (parcel account)",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "evri.com"
    ]
   },
   {
@@ -7691,6 +8102,25 @@
    ]
   },
   {
+   "id": "glyndebourne",
+   "name": "Glyndebourne (membership)",
+   "category": "arts-memberships",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "inventory"
+   ],
+   "domains": [
+    "glyndebourne.com"
+   ]
+  },
+  {
    "id": "google-account",
    "name": "Google Account",
    "category": "subscriptions",
@@ -7708,6 +8138,86 @@
    ],
    "domains": [
     "google.com"
+   ]
+  },
+  {
+   "id": "gousto",
+   "name": "Gousto",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "gousto.co.uk"
+   ]
+  },
+  {
+   "id": "gumtree",
+   "name": "Gumtree",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "gumtree.com"
+   ]
+  },
+  {
+   "id": "hm",
+   "name": "H&M",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "hm.com"
+   ]
+  },
+  {
+   "id": "hellofresh",
+   "name": "HelloFresh",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "hellofresh.co.uk"
    ]
   },
   {
@@ -7748,6 +8258,26 @@
    ]
   },
   {
+   "id": "hrp",
+   "name": "Historic Royal Palaces (membership)",
+   "category": "memberships",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "hrp.org.uk"
+   ]
+  },
+  {
    "id": "holland-barrett",
    "name": "Holland & Barrett Rewards for Life",
    "category": "retail",
@@ -7765,6 +8295,26 @@
    ],
    "domains": [
     "hollandandbarrett.com"
+   ]
+  },
+  {
+   "id": "iceland",
+   "name": "Iceland (Bonus Card)",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "iceland.co.uk"
    ]
   },
   {
@@ -7848,6 +8398,26 @@
    ]
   },
   {
+   "id": "jd-sports",
+   "name": "JD Sports",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "jdsports.co.uk"
+   ]
+  },
+  {
    "id": "jet2",
    "name": "Jet2.com",
    "category": "travel",
@@ -7888,6 +8458,26 @@
    ]
   },
   {
+   "id": "kew",
+   "name": "Kew Gardens (membership)",
+   "category": "memberships",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "kew.org"
+   ]
+  },
+  {
    "id": "lidl-plus",
    "name": "Lidl Plus",
    "category": "retail",
@@ -7925,6 +8515,26 @@
    ],
    "domains": [
     "linkedin.com"
+   ]
+  },
+  {
+   "id": "lookfantastic",
+   "name": "Lookfantastic",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "lookfantastic.com"
    ]
   },
   {
@@ -7988,6 +8598,26 @@
    ]
   },
   {
+   "id": "moonpig",
+   "name": "Moonpig",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "moonpig.com"
+   ]
+  },
+  {
    "id": "morrisons-more",
    "name": "Morrisons More",
    "category": "retail",
@@ -8029,6 +8659,41 @@
    ]
   },
   {
+   "id": "national-gallery",
+   "name": "National Gallery (membership)",
+   "category": "arts-memberships",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "inventory"
+   ],
+   "domains": [
+    "nationalgallery.org.uk"
+   ]
+  },
+  {
+   "id": "nms",
+   "name": "National Museums Scotland (membership)",
+   "category": "arts-memberships",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "S"
+   ],
+   "item": [
+    "inventory"
+   ],
+   "domains": [
+    "nms.ac.uk"
+   ]
+  },
+  {
    "id": "railcards",
    "name": "National Railcards",
    "category": "travel",
@@ -8046,6 +8711,25 @@
    ],
    "domains": [
     "railcard.co.uk"
+   ]
+  },
+  {
+   "id": "national-theatre",
+   "name": "National Theatre (membership)",
+   "category": "arts-memberships",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "inventory"
+   ],
+   "domains": [
+    "nationaltheatre.org.uk"
    ]
   },
   {
@@ -8083,6 +8767,25 @@
    ],
    "domains": [
     "nts.org.uk"
+   ]
+  },
+  {
+   "id": "nhm",
+   "name": "Natural History Museum (membership)",
+   "category": "arts-memberships",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "inventory"
+   ],
+   "domains": [
+    "nhm.ac.uk"
    ]
   },
   {
@@ -8126,6 +8829,26 @@
    ]
   },
   {
+   "id": "new-look",
+   "name": "New Look",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "newlook.com"
+   ]
+  },
+  {
    "id": "next",
    "name": "Next (including nextpay account)",
    "category": "retail",
@@ -8143,6 +8866,25 @@
    ],
    "domains": [
     "next.co.uk"
+   ]
+  },
+  {
+   "id": "norwich-theatre",
+   "name": "Norwich Theatre (Friends)",
+   "category": "arts-memberships",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "inventory"
+   ],
+   "domains": [
+    "norwichtheatre.org"
    ]
   },
   {
@@ -8186,6 +8928,25 @@
    ]
   },
   {
+   "id": "opera-north",
+   "name": "Opera North (Friends)",
+   "category": "arts-memberships",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "inventory"
+   ],
+   "domains": [
+    "operanorth.co.uk"
+   ]
+  },
+  {
    "id": "playstation",
    "name": "PlayStation Network",
    "category": "subscriptions",
@@ -8206,6 +8967,26 @@
    ]
   },
   {
+   "id": "primark",
+   "name": "Primark (Click and Collect account)",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "primark.com"
+   ]
+  },
+  {
    "id": "puregym",
    "name": "PureGym",
    "category": "memberships",
@@ -8223,6 +9004,121 @@
    ],
    "domains": [
     "puregym.com"
+   ]
+  },
+  {
+   "id": "rhs",
+   "name": "RHS (Royal Horticultural Society membership)",
+   "category": "memberships",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "rhs.org.uk"
+   ]
+  },
+  {
+   "id": "royal-academy",
+   "name": "Royal Academy of Arts (Friends)",
+   "category": "arts-memberships",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "inventory"
+   ],
+   "domains": [
+    "royalacademy.org.uk"
+   ]
+  },
+  {
+   "id": "rbo",
+   "name": "Royal Ballet and Opera (Friends)",
+   "category": "arts-memberships",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "inventory"
+   ],
+   "domains": [
+    "rbo.org.uk"
+   ]
+  },
+  {
+   "id": "royal-court",
+   "name": "Royal Court Theatre (Friends)",
+   "category": "arts-memberships",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "inventory"
+   ],
+   "domains": [
+    "royalcourttheatre.com"
+   ]
+  },
+  {
+   "id": "royal-exchange",
+   "name": "Royal Exchange Theatre Manchester (membership)",
+   "category": "arts-memberships",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "inventory"
+   ],
+   "domains": [
+    "royalexchange.co.uk"
+   ]
+  },
+  {
+   "id": "rsc",
+   "name": "Royal Shakespeare Company (membership)",
+   "category": "arts-memberships",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "inventory"
+   ],
+   "domains": [
+    "rsc.org.uk"
    ]
   },
   {
@@ -8266,6 +9162,180 @@
    ]
   },
   {
+   "id": "science-museum",
+   "name": "Science Museum (membership)",
+   "category": "arts-memberships",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "inventory"
+   ],
+   "domains": [
+    "sciencemuseum.org.uk"
+   ]
+  },
+  {
+   "id": "scottish-opera",
+   "name": "Scottish Opera (Friends)",
+   "category": "arts-memberships",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "S"
+   ],
+   "item": [
+    "inventory"
+   ],
+   "domains": [
+    "scottishopera.org.uk"
+   ]
+  },
+  {
+   "id": "screwfix",
+   "name": "Screwfix",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "screwfix.com"
+   ]
+  },
+  {
+   "id": "selfridges",
+   "name": "Selfridges",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "selfridges.com"
+   ]
+  },
+  {
+   "id": "sephora",
+   "name": "Sephora UK",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "sephora.co.uk"
+   ]
+  },
+  {
+   "id": "globe",
+   "name": "Shakespeare's Globe (membership)",
+   "category": "arts-memberships",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "inventory"
+   ],
+   "domains": [
+    "shakespearesglobe.com"
+   ]
+  },
+  {
+   "id": "shein",
+   "name": "Shein",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "shein.co.uk"
+   ]
+  },
+  {
+   "id": "shop-app",
+   "name": "Shop app (Shopify shopper account)",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "shop.app"
+   ]
+  },
+  {
+   "id": "shopify-merchant",
+   "name": "Shopify (merchant or staff account)",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "shopify.com"
+   ]
+  },
+  {
    "id": "sky-bet",
    "name": "Sky Bet",
    "category": "subscriptions",
@@ -8283,6 +9353,85 @@
    ],
    "domains": [
     "skybet.com"
+   ]
+  },
+  {
+   "id": "snapchat",
+   "name": "Snapchat",
+   "category": "subscriptions",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "snapchat.com"
+   ]
+  },
+  {
+   "id": "southbank",
+   "name": "Southbank Centre (membership)",
+   "category": "arts-memberships",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "inventory"
+   ],
+   "domains": [
+    "southbankcentre.co.uk"
+   ]
+  },
+  {
+   "id": "space-nk",
+   "name": "Space NK (N.dulge)",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "spacenk.com"
+   ]
+  },
+  {
+   "id": "sports-direct",
+   "name": "Sports Direct",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "sportsdirect.com"
    ]
   },
   {
@@ -8306,6 +9455,46 @@
    ]
   },
   {
+   "id": "square",
+   "name": "Square (seller account)",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "squareup.com"
+   ]
+  },
+  {
+   "id": "sumup",
+   "name": "SumUp (seller account)",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "sumup.com"
+   ]
+  },
+  {
    "id": "superdrug",
    "name": "Superdrug Health & Beautycard",
    "category": "retail",
@@ -8323,6 +9512,45 @@
    ],
    "domains": [
     "superdrug.com"
+   ]
+  },
+  {
+   "id": "tate",
+   "name": "Tate Members",
+   "category": "arts-memberships",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "inventory"
+   ],
+   "domains": [
+    "tate.org.uk"
+   ]
+  },
+  {
+   "id": "temu",
+   "name": "Temu",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "temu.com"
    ]
   },
   {
@@ -8403,6 +9631,26 @@
    ],
    "domains": [
     "national-lottery.co.uk"
+   ]
+  },
+  {
+   "id": "wine-society",
+   "name": "The Wine Society",
+   "category": "memberships",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "thewinesociety.com"
    ]
   },
   {
@@ -8525,6 +9773,45 @@
    ]
   },
   {
+   "id": "uniqlo",
+   "name": "Uniqlo",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "uniqlo.com"
+   ]
+  },
+  {
+   "id": "vam",
+   "name": "V&A (membership)",
+   "category": "arts-memberships",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "inventory"
+   ],
+   "domains": [
+    "vam.ac.uk"
+   ]
+  },
+  {
    "id": "vinted",
    "name": "Vinted",
    "category": "retail",
@@ -8585,6 +9872,42 @@
    ]
   },
   {
+   "id": "wayfair",
+   "name": "Wayfair",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "wayfair.co.uk"
+   ]
+  },
+  {
+   "id": "wno",
+   "name": "Welsh National Opera (Friends)",
+   "category": "arts-memberships",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "W"
+   ],
+   "item": [
+    "inventory"
+   ],
+   "domains": [
+    "wno.org.uk"
+   ]
+  },
+  {
    "id": "whatsapp",
    "name": "WhatsApp",
    "category": "subscriptions",
@@ -8602,6 +9925,26 @@
    ],
    "domains": [
     "whatsapp.com"
+   ]
+  },
+  {
+   "id": "wickes",
+   "name": "Wickes",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "wickes.co.uk"
    ]
   },
   {
@@ -8684,6 +10027,26 @@
    ]
   },
   {
+   "id": "zara",
+   "name": "Zara",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "zara.com"
+   ]
+  },
+  {
    "id": "zipcar",
    "name": "Zipcar",
    "category": "travel",
@@ -8701,6 +10064,26 @@
    ],
    "domains": [
     "zipcar.co.uk"
+   ]
+  },
+  {
+   "id": "zsl",
+   "name": "ZSL London Zoo and Whipsnade Zoo (membership)",
+   "category": "memberships",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "zsl.org"
    ]
   }
  ]
