@@ -8,6 +8,8 @@
      MAIL_REPLY_TO   optional. Default: hello@changemynameuk.com
    The MAIL_FROM domain must be verified in Resend. */
 
+import { sendAlert } from './lib/alert.mjs';
+
 const SITE = 'https://changemynameuk.com/check/';
 const DEED_POLL_SITE = 'https://changemynameuk.com/deed-poll/checklist/';
 
@@ -85,7 +87,14 @@ export async function handler(event) {
     })
   });
   if (!res.ok) {
-    console.error('checklist-email: Resend error', res.status, await res.text());
+    const detail = (await res.text()).slice(0, 300);
+    console.error('checklist-email: Resend error', res.status, detail);
+    // If Resend itself is down this alert fails too; the log line above stays.
+    await sendAlert('A checklist email was not sent', [
+      'Someone asked for their checklist by email on the site, and Resend refused to send it.',
+      `Resend answered ${res.status}: ${detail}`,
+      `Netlify form entry: ${payload.id || 'unknown'} (Netlify > Forms > checklist-email). Their email is in that entry.`,
+    ]);
     return { statusCode: 200, body: 'send failed' };
   }
   console.log('checklist-email: sent');

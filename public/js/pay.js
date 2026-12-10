@@ -13,6 +13,16 @@ if (form) {
   const err = document.getElementById('pay-error');
   const button = document.getElementById('pay-button');
   const show = (msg) => { err.textContent = msg; err.hidden = !msg; };
+  // If they're signed in to their customer account on this device, send the
+  // sign-in token so the payment is linked to their account. js/account.js
+  // keeps the Supabase session in localStorage under 'cmn-auth'.
+  const accessToken = () => {
+    try {
+      const s = JSON.parse(localStorage.getItem('cmn-auth') || 'null');
+      if (s && s.access_token && (!s.expires_at || s.expires_at * 1000 > Date.now() + 60000)) return s.access_token;
+    } catch { /* storage blocked: pay without the account link */ }
+    return undefined;
+  };
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -29,7 +39,7 @@ if (form) {
       const res = await fetch('/.netlify/functions/create-checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ plan: plan === 'none' ? 'deed_poll' : plan, deedPoll, code: codeBox.value.trim(), consent: true, termsVersion: form.elements.namedItem('terms_version').value }),
+        body: JSON.stringify({ plan: plan === 'none' ? 'deed_poll' : plan, deedPoll, code: codeBox.value.trim(), consent: true, termsVersion: form.elements.namedItem('terms_version').value, accessToken: accessToken() }),
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.url) { location.href = data.url; return; }

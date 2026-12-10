@@ -84,6 +84,13 @@ If you plan to use an email address on the domain (like hello@changemynameuk.com
 3. In Netlify, go to Site configuration > Environment variables and add `RESEND_API_KEY`. Optionally add `MAIL_FROM` (default `Avi at Change My Name UK <hello@changemynameuk.com>`) and `MAIL_REPLY_TO`.
 4. Redeploy, then test the box on /check/. Logs are in Netlify > Logs > Functions.
 
+## Alerts, tests and backups
+
+- **Alerts:** if a checklist email can't be sent, or a Stripe payment can't be saved in Supabase, `netlify/functions/lib/alert.mjs` emails `ALERT_EMAIL` (default hello@changemynameuk.com) through Resend. Alerts never contain customer details, only what failed and an id to look up.
+- **Tests:** `.github/workflows/ci.yml` runs `node --test "netlify/tests/*.test.mjs"`, `node --test "scan/tests/*.test.cjs"` and `npm run build` on every pull request.
+- **Backups:** weekly, encrypted; see "Backups" in `supabase/README.md`.
+- **Supabase check:** `.github/workflows/supabase-keep-alive.yml` fails (and GitHub emails you) if Supabase is down or the organisations catalogue is empty.
+
 ## Search and analytics
 
 ### Google Search Console

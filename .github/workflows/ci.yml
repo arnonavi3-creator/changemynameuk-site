@@ -1,0 +1,30 @@
+# Runs the tests and a full build on every pull request (and on main), so a
+# change that breaks payments, the checklist email, the scanner or the build
+# shows a red cross before it is merged.
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Function tests (payments, emails, alerts)
+        run: node --test "netlify/tests/*.test.mjs"
+      - name: Inbox scanner tests
+        run: node --test "scan/tests/*.test.cjs"
+      - name: Build the site
+        run: npm run build

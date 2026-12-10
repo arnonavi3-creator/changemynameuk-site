@@ -1,0 +1,100 @@
+# Weekly backup of customer data: the Supabase database (customer accounts,
+# checklists, progress, payment records, admin notes) and every Netlify form
+# entry (research calls, beta, checklist emails, scanner lists).
+#
+# This repository is public, so the backup is encrypted (AES-256, gpg) with
+# BACKUP_PASSPHRASE before it is stored, and the logs print counts only.
+# Each backup is kept for 90 days under Actions > Backup > (run) > Artifacts.
+#
+# Secrets (GitHub > Settings > Secrets and variables > Actions > New repository secret):
+#   SUPABASE_DB_URL     required. Supabase > Connect > "Session pooler" connection
+#                       string, with your database password filled in.
+#   BACKUP_PASSPHRASE   required. A long passphrase. Keep it in your password manager:
+#                       without it the backups can't be opened.
+#   NETLIFY_TOKEN       optional. Netlify > User settings > Applications > Personal
+#                       access tokens. Without it, form entries are skipped.
+#
+# To open a backup: download the artifact, unzip it, then
+#   gpg --decrypt backup-YYYY-MM-DD.tar.gz.gpg > backup.tar.gz && tar xzf backup.tar.gz
+# How to restore is in supabase/README.md ("Backups").
+name: Backup
+
+on:
+  schedule:
+    - cron: "41 3 * * 0" # Sundays, 03:41 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the secrets are set
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          missing=""
+          [ -n "$SUPABASE_DB_URL" ] || missing="$missing SUPABASE_DB_URL"
+          [ -n "$BACKUP_PASSPHRASE" ] || missing="$missing BACKUP_PASSPHRASE"
+          if [ -n "$missing" ]; then
+            echo "::error::Backup not set up. Add these repository secrets:$missing (see the top of .github/workflows/backup.yml)"
+            exit 1
+          fi
+
+      - name: Install the PostgreSQL 17 client
+        run: |
+          sudo apt-get install -y -qq postgresql-common >/dev/null
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y >/dev/null
+          sudo apt-get install -y -qq postgresql-client-17 >/dev/null
+          /usr/lib/postgresql/17/bin/pg_dump --version
+
+      - name: Dump the database
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          set -euo pipefail
+          mkdir -p backup
+          PGDUMP=/usr/lib/postgresql/17/bin/pg_dump
+          # Our tables, rules and data.
+          $PGDUMP "$SUPABASE_DB_URL" --schema=public --no-owner --no-privileges -f backup/public.sql
+          # Customer sign-in accounts (data only; Supabase owns the table design).
+          if ! $PGDUMP "$SUPABASE_DB_URL" --data-only --table=auth.users --table=auth.identities -f backup/auth-users.sql 2>backup/auth-error.txt; then
+            echo "::warning::Could not copy the sign-in accounts (auth.users). The rest of the backup is fine."
+          fi
+          rm -f backup/auth-error.txt
+          echo "Database dump: $(wc -c < backup/public.sql) bytes"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Export Netlify form entries
+        env:
+          NETLIFY_TOKEN: ${{ secrets.NETLIFY_TOKEN }}
+        run: node scripts/export-netlify-forms.mjs backup/forms
+
+      - name: Encrypt
+        env:
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          name="backup-$(date -u +%F)"
+          tar czf "$name.tar.gz" backup
+          printf '%s' "$BACKUP_PASSPHRASE" | gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 \
+            --symmetric --cipher-algo AES256 -o "$name.tar.gz.gpg" "$name.tar.gz"
+          rm -rf backup "$name.tar.gz"
+          echo "NAME=$name" >> "$GITHUB_ENV"
+          ls -l "$name.tar.gz.gpg"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.NAME }}
+          path: ${{ env.NAME }}.tar.gz.gpg
+          retention-days: 90
+          if-no-files-found: error
