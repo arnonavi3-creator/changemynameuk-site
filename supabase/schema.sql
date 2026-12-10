@@ -56,7 +56,6 @@ create table if not exists public.profiles (
   -- Where the customer is up to. Set by the website, editable by admins.
   stage         text not null default 'signed_up'
                 check (stage in ('signed_up', 'checklist', 'scanned', 'in_progress', 'finished', 'paused')),
-  notes         text,          -- admin notes (customers can't read this column's changes back as theirs)
   created_at    timestamptz not null default now(),
   updated_at    timestamptz not null default now(),
   last_seen_at  timestamptz
@@ -274,13 +273,12 @@ begin
 end;
 $$;
 
--- Customers may not change their own admin notes or stage directly.
+-- Customers may not set their own stage to finished or paused.
 create or replace function public.profiles_guard()
 returns trigger language plpgsql as $$
 begin
   new.updated_at := now();
   if not public.is_admin() and current_user = 'authenticated' then
-    new.notes := old.notes;
     if new.stage is distinct from old.stage and new.stage not in ('checklist', 'scanned', 'in_progress') then
       new.stage := old.stage;
     end if;
@@ -318,11 +316,30 @@ create trigger organisations_touch before update on public.organisations
 -- ---------------------------------------------------------------------------
 -- Admin view: one line per customer
 -- ---------------------------------------------------------------------------
+-- Admin notes about a customer. Kept in their own table, not on the
+-- customer's profile row, because customers can read their whole profile row.
+-- Only admins can read or write these.
+create table if not exists public.admin_notes (
+  user_id     uuid primary key references auth.users (id) on delete cascade,
+  note        text not null default '',
+  updated_at  timestamptz not null default now(),
+  updated_by  uuid default auth.uid()
+);
+alter table public.admin_notes enable row level security;
+
+drop policy if exists "admins manage notes" on public.admin_notes;
+create policy "admins manage notes" on public.admin_notes
+  for all to authenticated using (public.is_admin()) with check (public.is_admin());
+
+drop trigger if exists admin_notes_touch on public.admin_notes;
+create trigger admin_notes_touch before update on public.admin_notes
+  for each row execute function public.touch_updated_at();
+
 create or replace view public.customer_overview
 with (security_invoker = true) as
 select
   p.id, p.email, p.first_name, p.reason, p.nation, p.event_date, p.stage,
-  p.created_at, p.last_seen_at, p.notes,
+  p.created_at, p.last_seen_at, n.note as notes,
   count(g.id)                                              as items,
   count(g.id) filter (where g.status = 'to_do')            as to_do,
   count(g.id) filter (where g.status = 'asked')            as asked,
@@ -331,8 +348,9 @@ select
   count(g.id) filter (where g.source = 'scanner')          as from_scanner,
   max(g.updated_at)                                        as last_change
 from public.profiles p
+left join public.admin_notes n on n.user_id = p.id
 left join public.progress g on g.user_id = p.id and g.status <> 'not_needed'
-group by p.id;
+group by p.id, n.note;
 
 grant select on public.customer_overview to authenticated;
 
@@ -347,6 +365,7 @@ grant select, insert, update on public.profiles to authenticated;
 grant select, insert, update on public.checklists to authenticated;
 grant select, insert, update on public.progress to authenticated;
 grant select on public.events to authenticated;
+grant select, insert, update, delete on public.admin_notes to authenticated;
 grant select on public.organisations to anon, authenticated;
 grant insert, update, delete on public.organisations to authenticated;
 grant select on public.customer_overview to authenticated;

@@ -24,8 +24,35 @@
 
    The founder code (/pay/?code=FOUNDER, or typed on /pay/) swaps either plan
    for its £20 founder price until FOUNDER_UNTIL. Any other code is looked up
-   as a Stripe promotion code. */
+   as a Stripe promotion code.
+
+   If the buyer is signed in to their customer account, /pay/ also sends their
+   Supabase access token. We ask Supabase who it belongs to and put that user
+   id on the Checkout session (client_reference_id), so the webhook can link
+   the payment to their account. A token we can't check is ignored: the
+   payment still goes ahead, just without the account link.
+     SUPABASE_URL       optional. Default: our London project.
+     SUPABASE_ANON_KEY  optional. The publishable key (public). Default: ours. */
 import { stripe, isTestKey } from './lib/stripe.mjs';
+
+const DEFAULT_SUPABASE_URL = 'https://tgsoricyjpvtaqgewfip.supabase.co';
+const DEFAULT_SUPABASE_KEY = 'sb_publishable_v4jfXPCJhIcs4sCGroF2hg_s_kzZ9AK';
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+// Who is signed in? Returns { id, email } or null. Never throws.
+export async function signedInUser(token, fetcher = fetch) {
+  if (typeof token !== 'string' || !/^[\w-]+\.[\w-]+\.[\w-]+$/.test(token) || token.length > 4096) return null;
+  try {
+    const res = await fetcher((process.env.SUPABASE_URL || DEFAULT_SUPABASE_URL) + '/auth/v1/user', {
+      headers: { apikey: process.env.SUPABASE_ANON_KEY || DEFAULT_SUPABASE_KEY, Authorization: `Bearer ${token}` },
+    });
+    if (!res.ok) return null;
+    const u = await res.json();
+    return u && UUID.test(u.id || '') ? { id: u.id, email: u.email || null } : null;
+  } catch {
+    return null;
+  }
+}
 
 export const PLANS = {
   wedding: 'guided_wedding',
@@ -117,6 +144,7 @@ export async function handler(event) {
       discounts = [{ promotion_code: promo.data[0].id }];
     }
 
+    const user = await signedInUser(input.accessToken);
     const origin = siteOrigin(event.headers, process.env.URL);
     const session = await stripe(key, 'POST', '/checkout/sessions', {
       mode: 'payment',
@@ -124,6 +152,7 @@ export async function handler(event) {
       // A code from the link is applied for them; otherwise Stripe's page has a box for one.
       ...(discounts ? { discounts } : isFounder ? {} : { allow_promotion_codes: 'true' }),
       customer_creation: 'always',
+      ...(user ? { client_reference_id: user.id, ...(user.email ? { customer_email: user.email } : {}) } : {}),
       billing_address_collection: 'auto',
       // The deed poll is printed and posted, so we need a UK address.
       ...(basket.includes('deed_poll') ? { shipping_address_collection: { allowed_countries: ['GB'] } } : {}),

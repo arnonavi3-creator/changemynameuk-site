@@ -100,9 +100,11 @@
       db().from('profiles').select('*').eq('id', id).single(),
       db().from('progress').select('*').eq('user_id', id).order('phase', { ascending: true, nullsFirst: false }).order('title'),
       db().from('checklists').select('answers, item_count, updated_at').eq('user_id', id).maybeSingle(),
-      db().from('events').select('*').eq('user_id', id).order('created_at', { ascending: false }).limit(60)
+      db().from('events').select('*').eq('user_id', id).order('created_at', { ascending: false }).limit(60),
+      /* Notes live in admin_notes (admins only), not on the customer's own profile row. */
+      db().from('admin_notes').select('note').eq('user_id', id).maybeSingle()
     ]).then(function (r) {
-      var p = check(r[0]), items = check(r[1]) || [], cl = check(r[2]), ev = check(r[3]) || [];
+      var p = check(r[0]), items = check(r[1]) || [], cl = check(r[2]), ev = check(r[3]) || [], note = check(r[4]);
       /* Steps that dropped off the customer's list go last. */
       items.sort(function (x, y) { return (x.status === 'not_needed') - (y.status === 'not_needed'); });
       var title = {};
@@ -120,7 +122,7 @@
         '<label for="stage"><b>Stage</b></label> <select id="stage">' + Object.keys(STAGE).map(function (k) {
           return '<option value="' + k + '"' + (p.stage === k ? ' selected' : '') + '>' + STAGE[k] + '</option>';
         }).join('') + '</select>' +
-        '<h2>Notes</h2><textarea id="notes" placeholder="Only admins can see these notes">' + esc(p.notes || '') + '</textarea>' +
+        '<h2>Notes</h2><textarea id="notes" placeholder="Only admins can see these notes">' + esc((note && note.note) || '') + '</textarea>' +
         '<div class="notes-row"><button type="button" class="ghost-btn" id="save-notes">Save notes and stage</button><span id="saved" class="fine" role="status"></span></div>';
 
       html += '<h2>Organisations and steps</h2>' + (live.length ? '' : '<p class="fine">Nothing saved yet.</p>') +
@@ -150,7 +152,10 @@
 
       body.innerHTML = html;
       $('save-notes').addEventListener('click', function () {
-        db().from('profiles').update({ notes: $('notes').value, stage: $('stage').value }).eq('id', id).then(check).then(function () {
+        Promise.all([
+          db().from('admin_notes').upsert({ user_id: id, note: $('notes').value }, { onConflict: 'user_id' }).then(check),
+          db().from('profiles').update({ stage: $('stage').value }).eq('id', id).then(check)
+        ]).then(function () {
           $('saved').textContent = 'Saved.';
           return loadList();
         }).catch(fail);

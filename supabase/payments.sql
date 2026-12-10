@@ -13,6 +13,7 @@ create table if not exists public.payments (
   payment_intent     text,
   stripe_customer    text,
   user_id            uuid references auth.users (id) on delete set null,
+  linked_by          text check (linked_by in ('account', 'email')),  -- how user_id was found
   email              text,
   name               text,
   products           text[] not null default '{}',   -- wedding or divorce, deed_poll
@@ -31,6 +32,7 @@ create table if not exists public.payments (
   updated_at         timestamptz not null default now()
 );
 alter table public.payments add column if not exists terms_version text;
+alter table public.payments add column if not exists linked_by text check (linked_by in ('account', 'email'));
 create index if not exists payments_payment_intent on public.payments (payment_intent);
 create index if not exists payments_email on public.payments (lower(email));
 create index if not exists payments_user on public.payments (user_id);
@@ -38,16 +40,26 @@ create index if not exists payments_user on public.payments (user_id);
 alter table public.payments enable row level security;
 
 drop policy if exists "own payments read" on public.payments;
+-- A customer sees an order only when they were signed in when they paid
+-- (linked_by = 'account'). An order matched only by the email typed on
+-- Stripe's page is visible to admins, because anyone can type any email.
 create policy "own payments read" on public.payments
-  for select to authenticated using (user_id = auth.uid() or public.is_admin());
+  for select to authenticated
+  using ((user_id = auth.uid() and linked_by = 'account') or public.is_admin());
 -- No insert/update policy for the website: only the webhook (secret key) writes.
 
--- Link each order to the customer account with the same email, when there is one.
+-- The webhook sets user_id (linked_by 'account') when the customer was signed
+-- in at checkout. Otherwise we suggest the account with the same email, for
+-- admins only (linked_by 'email').
 create or replace function public.payments_link_user()
 returns trigger language plpgsql security definer set search_path = public as $$
 begin
+  if new.user_id is not null and new.linked_by is null then
+    new.linked_by := 'email';
+  end if;
   if new.user_id is null and new.email is not null then
     select id into new.user_id from auth.users where lower(email) = lower(new.email) limit 1;
+    if new.user_id is not null then new.linked_by := 'email'; end if;
   end if;
   new.updated_at := now();
   return new;

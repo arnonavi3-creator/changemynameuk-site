@@ -3,7 +3,8 @@
 # runs a tiny read twice a week: one row id from the public organisations
 # catalogue, using the same publishable key the site already ships in
 # public/js/account-config.js (public by design; row level security applies).
-# If Supabase does not answer with 200, the run fails and GitHub emails you.
+# If Supabase does not answer with 200, or the catalogue comes back empty
+# (organisations-seed.sql not run, or the data lost), the run fails and GitHub emails you.
 # Run it by hand from the Actions tab with "Run workflow".
 name: Supabase keep-alive
 
@@ -31,5 +32,9 @@ jobs:
           cat body.json; echo
           if [ "$code" != "200" ]; then
             echo "::error::Supabase did not answer 200. The project may be paused: restore it at https://supabase.com/dashboard"
+            exit 1
+          fi
+          if ! grep -q '"id"' body.json; then
+            echo "::error::Supabase answered, but the organisations catalogue is empty. Run supabase/organisations-seed.sql in the Supabase SQL editor, or check whether data was lost."
             exit 1
           fi
