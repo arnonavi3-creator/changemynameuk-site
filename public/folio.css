@@ -67,6 +67,10 @@ input[type="text"], input[type="email"], input[type="tel"], input[type="date"], 
 .hero2 h1 { margin-top: 0; font-size: clamp(36px, 4vw, 58px); }
 .hero2 .lede { font-size: 22px; }
 .hero2-photo { max-width: 440px; justify-self: end; }
+/* Homepage headline: three lines, its top level with the top of the photo */
+.hero2 h1 span { display: block; }
+.home:not(.back-page) .hero2-grid { align-items: start; }
+@media (min-width: 761px) { .home:not(.back-page) .hero2 h1 { margin-top: -0.21em; } }
 .hero2-photo img { border: 1px solid var(--ink); padding: 10px; background: #fff; border-radius: 0; box-shadow: none; height: auto; }
 .hero2-photo .hand-note { font-style: italic; font-size: 24px; transform: none; border-bottom: 1px solid var(--ink); padding-bottom: 8px; }
 
