@@ -185,9 +185,14 @@
   function has(list, v) { return (list || []).indexOf(v) !== -1; }
   function fmt(d) { return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); }
   function link(href, text) { return ' <a href="' + href + '" rel="noopener">' + text + '</a>'; }
+  /* Must match council_key() in the guidance build script. Postcode lookups
+     give ONS names such as "Bristol, City of" or "County Durham". */
   function councilKey(name) {
-    return String(name).toLowerCase().replace(/^(royal borough of|london borough of)\s+/, '').replace(/\b(borough|district|city|corporation|council)\b/g, '').replace(/[^a-z]/g, '');
+    return String(name).toLowerCase().replace(/,\s*(city|county) of$/, '').replace(/^(royal borough of|london borough of|borough council of|council of the|city of)\s+/, '').replace(/\b(borough|district|city|corporation|council|county|metropolitan)\b/g, '').replace(/[^a-z]/g, '');
   }
+  /* An organisation id, only if we've checked its steps (shown under the step). */
+  function checked(id) { return G && G.orgs[id] && G.orgs[id].v ? id : ''; }
+  var SCAN_TEXT = { yes: 'Accepted', no: 'Not accepted, they need paper documents', not_needed: 'No documents needed' };
   function councilName(d) { return /council|corporation/i.test(d) ? d : (d === 'City of London' ? 'City of London Corporation' : d + ' council'); }
   function councilFor(a) {
     var cid = a.place && G && G.councils[councilKey(a.place.district)];
@@ -229,6 +234,7 @@
         if (m.f) rows.push(['Form', /^https?:\/\/\S+$/.test(m.f) ? extLink(m.f, 'Their form') : esc(m.f)]);
         if (m.a) rows.push(['Address', esc(m.a)]);
         if (m.pr) rows.push(['What they accept', esc(m.pr) + (m.orig ? ' (originals)' : m.cert ? ' (certified copies are fine)' : '')]);
+        if (m.sc && SCAN_TEXT[m.sc]) rows.push(['Scan or photo', SCAN_TEXT[m.sc]]);
         if (m.fee) rows.push(['Fee', esc(m.fee)]);
         if (m.t) rows.push(['How long', esc(m.t)]);
         h += (i ? '<p class="org-or">Or</p>' : '') + '<dl class="org-facts">' + rows.map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('') + '</dl>';
@@ -420,7 +426,7 @@
         pText = 'Apply online (£102) or by post (£115.50) with ' + proof + ' and your current passport. Either way, your documents go by post and are sent back to you.';
       }
       if (a.stage === 'future') pText += ' If you\'re keeping your current passport for the honeymoon, apply when you\'re back.';
-      add(passPhase, 'passport', 'Update your passport', pText + link('https://www.gov.uk/changing-passport-information', 'GOV.UK: passport name change'), 'Online + post');
+      add(passPhase, 'passport', 'Update your passport', pText + link('https://www.gov.uk/changing-passport-information', 'GOV.UK: passport name change'), 'Online + post', false, a.reason === 'marriage' ? checked('hm-passport-office') : '');
     } else if (has(a.life, 'visa')) {
       add(1, 'own-passport', 'Update your passport with your own country',
         'If you have a non-UK passport, ask your country\'s embassy or consulate how to change your name on it. Your new passport then helps with UKVI and everything else.', 'Varies');
@@ -431,17 +437,17 @@
 
     /* Phase 2: government */
     add(2, 'hmrc', 'Tell HMRC',
-      'Online with your Government Gateway login or the HMRC app. No documents needed. Your National Insurance number stays the same. Do this before telling your employer.' + link('https://www.gov.uk/tell-hmrc-change-of-details', 'GOV.UK: tell HMRC'), 'Online');
+      'Online with your Government Gateway login or the HMRC app. No documents needed. Your National Insurance number stays the same. Do this before telling your employer.' + link('https://www.gov.uk/tell-hmrc-change-of-details', 'GOV.UK: tell HMRC'), 'Online', false, checked('hmrc'));
     if (hasLic && a.nation === 'ni') {
       add(2, 'dva', 'Update your driving licence with DVA',
-        'In Northern Ireland you can\'t do this online. Fill in form DL1 and post it to DVA with your licence and ' + proof + '.' + link('https://www.nidirect.gov.uk/articles/keeping-your-driving-licence-date', 'nidirect: driving licence changes'), 'Post', true);
+        'In Northern Ireland you can\'t do this online. Fill in form DL1 and post it to DVA with your licence and ' + proof + '.' + link('https://www.nidirect.gov.uk/articles/keeping-your-driving-licence-date', 'nidirect: driving licence changes'), 'Post', true, checked('dva-licence'));
     } else if (hasLic) {
       add(2, 'dvla', 'Update your driving licence with DVLA',
-        'Free, by post only. Fill in form D1 (from a Post Office or DVLA\'s website) and send it with your licence and your original ' + proofShort + (dp ? '' : ', or just write your new passport number on the form if you\'ve already got it') + '. The law says you must update it. You can keep driving while you wait.' + link('https://www.gov.uk/change-name-driving-licence', 'GOV.UK: driving licence'), 'Post', true);
+        'Free, by post only. Fill in form D1 (from a Post Office or DVLA\'s website) and send it with your licence and your original ' + proofShort + (dp ? '' : ', or just write your new passport number on the form if you\'ve already got it') + '. The law says you must update it. You can keep driving while you wait.' + link('https://www.gov.uk/change-name-driving-licence', 'GOV.UK: driving licence'), 'Post', true, checked('dvla-licence'));
     }
     if (has(a.life, 'car')) {
       add(2, 'v5c', 'Update your car\'s log book (V5C)',
-        'Free, by post. Write your new name in the change of details section of your V5C and post it to DVLA, Swansea SA99 1BA, with a short covering letter. You can be fined up to £1,000 if it\'s out of date.' + link('/guides/driving-licence-name-change/', 'How to do it'), 'Post', true);
+        'Free, by post. Write your new name in the change of details section of your V5C and post it to DVLA, Swansea SA99 1BA, with a short covering letter. You can be fined up to £1,000 if it\'s out of date.' + link('/guides/driving-licence-name-change/', 'How to do it'), 'Post', true, checked('dvla-v5c'));
     }
     if (a.nation === 'ni') {
       add(2, 'vote', 'Update the electoral register', 'In Northern Ireland the electoral register is run by the Electoral Office.', 'Online', false, 'eoni');
@@ -454,13 +460,13 @@
         'Universal Credit: report it in your online journal. Child Benefit: online, by phone or letter. State Pension: call or write to the Pension Service. Some may ask to see ' + proof + '.' + link('https://www.gov.uk/report-benefits-change-circumstances', 'GOV.UK: report a change'), 'Online or phone');
     }
     if (has(a.life, 'studentloan')) {
-      var sf = { england: ['Student Finance England', 'student-finance-england'], wales: ['Student Finance Wales', ''], scotland: ['SAAS (Student Awards Agency Scotland)', 'saas'], ni: ['Student Finance NI', ''] }[a.nation] || ['the Student Loans Company', 'slc'];
+      var sf = { england: ['Student Finance England', 'student-finance-england'], wales: ['Student Finance Wales', 'student-finance-wales'], scotland: ['SAAS (Student Awards Agency Scotland)', 'saas'], ni: ['Student Finance NI', 'student-finance-ni'] }[a.nation] || ['the Student Loans Company', 'slc'];
       add(2, 'slc', 'Tell ' + sf[0],
         'Your loan is repaid through the Student Loans Company. Update your details in your online account or call them. They may ask for a copy of ' + proof + '.', 'Online or phone', false, sf[1] || 'slc');
     }
     if (has(a.life, 'visa')) {
       add(2, 'ukvi', 'Update your UKVI account',
-        'If you have an eVisa, update your name in your UKVI account, usually once you have a passport in your new name. We can\'t give immigration advice, so speak to a regulated immigration adviser if you\'re unsure about anything.' + link('https://www.gov.uk/evisa/update-ukvi-account', 'GOV.UK: update your UKVI account'), 'Online');
+        'If you have an eVisa, update your name in your UKVI account, usually once you have a passport in your new name. We can\'t give immigration advice, so speak to a regulated immigration adviser if you\'re unsure about anything.' + link('https://www.gov.uk/evisa/update-ukvi-account', 'GOV.UK: update your UKVI account'), 'Online', false, checked('ukvi-evisa'));
     }
 
     /* Phase 3: money and work */
@@ -480,17 +486,17 @@
     if (has(a.accts, 'cards')) add(3, 'cards', 'Credit cards and loans', 'Usually an online upload, a call or a letter with a copy of ' + proof + '. Car finance too.', 'Varies');
     if (has(a.accts, 'mortgage') || has(a.life, 'home')) add(3, 'mortgage', 'Your mortgage lender', 'Usually by post or in a branch with ' + proof + '. A joint mortgage may need both your signatures.', 'Post or branch');
     if (has(a.life, 'employed')) add(3, 'employer', 'Your employer and payroll', 'Email HR with a copy of ' + proof + ', after you\'ve told HMRC. Ask them to update workplace benefits like health and life cover too.', 'Email');
-    if (has(a.life, 'director')) add(3, 'companies-house', 'Tell Companies House', 'Directors must report a name change within 14 days. It\'s free online, or by post with form CH01. Update the company\'s own records too.' + link('https://www.gov.uk/file-changes-to-a-company-with-companies-house', 'GOV.UK: Companies House'), 'Online', true);
+    if (has(a.life, 'director')) add(3, 'companies-house', 'Tell Companies House', 'Directors must report a name change within 14 days. It\'s free online, or by post with form CH01. Update the company\'s own records too.' + link('https://www.gov.uk/file-changes-to-a-company-with-companies-house', 'GOV.UK: Companies House'), 'Online', true, checked('companies-house'));
     if (has(a.accts, 'wpension')) add(3, 'wpension', 'Your workplace pension', 'Often updated through payroll. If not, use the provider\'s online account, which may ask for a certified copy of ' + proof + '.', 'Online');
     if (has(a.accts, 'ppension')) add(3, 'ppension', 'Personal and old workplace pensions', 'Mostly by post, with a signed letter or form and a certified copy of ' + proof + '. Old pensions are easy to forget, so check old payslips. To find the contact details of a pension from an old job, use the free government Pension Tracing Service.' + link('https://www.gov.uk/find-pension-contact-details', 'GOV.UK: find pension contact details'), 'Post');
     if (has(a.accts, 'invest')) add(3, 'invest', 'ISAs and investments', 'Usually an online upload or post with a certified copy of ' + proof + '.', 'Online or post');
-    if (has(a.accts, 'bonds')) add(3, 'bonds', 'Premium Bonds (NS&I)', 'In your NS&I online account or by post, with ' + proof + '.', 'Online or post');
+    if (has(a.accts, 'bonds')) add(3, 'bonds', 'Premium Bonds (NS&I)', 'In your NS&I online account or by post, with ' + proof + '.', 'Online or post', false, checked('nsi'));
     if (has(a.accts, 'paypal')) add(3, 'paypal', 'PayPal, Wise and similar', 'In your account settings, usually with an upload of your new ID or ' + proof + '.', 'Online');
 
     /* Phase 4: home, health, insurance */
     if (has(a.accts, 'carins') || has(a.life, 'car')) add(4, 'carins', 'Car insurance', 'Tell your insurer as soon as possible, online or by phone. Out-of-date details can put your cover at risk.', 'Online or phone', true);
     if (has(a.accts, 'travelins')) add(4, 'travelins', 'Travel insurance', 'The name on your policy should match the passport you travel on. Update it before your next trip.', 'Online or phone');
-    add(4, 'gp', 'Your GP surgery', 'This updates your NHS record, so hospitals and the NHS App pick up your new name. Use the surgery\'s online form or ask at reception. Some want to see ' + proof + ' in person.', 'Online or in person');
+    add(4, 'gp', 'Your GP surgery', 'This updates your NHS record, so hospitals and the NHS App pick up your new name. Use the surgery\'s online form or ask at reception. Some want to see ' + proof + ' in person.', 'Online or in person', false, a.nation === 'england' ? checked('gp-nhs') : '');
     if (has(a.accts, 'dentist')) add(4, 'dentist', 'Dentist and optician', 'They keep their own records. Tell them by phone or at your next visit.', 'Phone');
     if (has(a.accts, 'healthins')) add(4, 'healthins', 'Private health insurance', 'In your online account or by phone. They may ask for a copy of ' + proof + '.', 'Online or phone');
     if (has(a.accts, 'homeins')) add(4, 'homeins', 'Home and contents insurance', 'Online or by phone with your policy number. Pet and gadget cover too.', 'Online or phone');
@@ -517,14 +523,14 @@
     }
     if (has(a.accts, 'broadband')) add(4, 'broadband', 'Broadband and TV', 'By chat or phone after security checks.', 'Chat or phone');
     if (has(a.accts, 'mobile')) add(4, 'mobile', 'Mobile phone', 'By chat, phone or in store. Some ask to see your new ID.', 'Chat or phone');
-    if (has(a.accts, 'tv')) add(4, 'tv', 'TV Licence', 'Online with your licence number, your old surname and postcode. No documents needed.' + link('https://www.tvlicensing.co.uk/', 'TV Licensing'), 'Online');
+    if (has(a.accts, 'tv')) add(4, 'tv', 'TV Licence', 'Online with your licence number, your old surname and postcode. No documents needed.' + link('https://www.tvlicensing.co.uk/', 'TV Licensing'), 'Online', false, checked('tv-licensing'));
     if (has(a.life, 'kids')) add(4, 'school', 'School or nursery', 'Email the office so letters and emergency contacts match.', 'Email');
 
     /* Phase 5: everything else */
     if (has(a.life, 'home')) {
-      if (ew) add(5, 'land', 'HM Land Registry', 'Free, by post. Send form AP1 with an identity form (ID1 or ID3), ' + proof + ' (original or certified copy) and a document in your former name. Originals are sent back.', 'Post');
-      else if (a.nation === 'scotland') add(5, 'land', 'Registers of Scotland', 'Ask Registers of Scotland how to update your name on your property\'s title. It\'s optional but makes selling easier.', 'Varies');
-      else add(5, 'land', 'Land and Property Services', 'Ask Land and Property Services how to update your name on your property\'s title. It\'s optional but makes selling easier.', 'Varies');
+      if (ew) add(5, 'land', 'HM Land Registry', 'Free, by post. Send form AP1 with an identity form (ID1 or ID3), ' + proof + ' (original or certified copy) and a document in your former name. Originals are sent back.', 'Post', false, checked('hm-land-registry'));
+      else if (a.nation === 'scotland') add(5, 'land', 'Registers of Scotland', 'Ask Registers of Scotland how to update your name on your property\'s title. It\'s optional but makes selling easier.', 'Varies', false, checked('registers-scotland'));
+      else add(5, 'land', 'Land and Property Services', 'Ask Land and Property Services how to update your name on your property\'s title. It\'s optional but makes selling easier.', 'Varies', false, checked('lps-ni-land'));
     }
     if (has(a.life, 'regulated')) add(5, 'regulator', 'Your professional register', 'Bodies like the NMC, GMC, HCPC, SRA or Teaching Regulation Agency usually take an upload of a certified copy of ' + proof + ' in your online account.' + (a.reason === 'divorce' && !dp ? ' The Teaching Regulation Agency also asks for your birth certificate.' : ''), 'Online');
     if (has(a.life, 'member')) add(5, 'member', 'Professional bodies and trade unions', 'Update your name in your member account (for example CIPD, ACCA, ICAEW, CIMA, RICS, CIOB, BACP or your union). Some ask for ' + proof + ', especially if they reissue your membership certificate.', 'Online');
