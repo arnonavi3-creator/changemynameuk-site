@@ -1,0 +1,70 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+// The questions and answers come from the "All your name change questions"
+// guide, so edit them there: src/content/guides/name-change-questions.md
+const guide = await getEntry('guides', 'name-change-questions');
+const questions: { name: string; acceptedAnswer: { text: string } }[] = JSON.parse(guide!.data.extraSchema!).mainEntity;
+---
+<Base
+  title={"Changing Your Name After Marriage: Free UK Checklist | Change My Name UK"}
+  description={"Getting married or just married? Get every place to tell your new name, in the right order, with a free checklist, or have it done for you."}
+  path={"/getting-married/"}
+  ogTitle={"You've said yes. Who needs to hear your new name?"}
+  bodyClass={"home back-page"}
+  navCurrent={"/getting-married/"}
+>
+<main id="main">
+  <section class="hero2">
+    <div class="wrap hero2-grid">
+      <div class="hero2-copy">
+        <p class="eyebrow">Engaged or newly married</p>
+        <h1>You've said yes. Who needs to hear your new name?</h1>
+        <p class="lede">Your passport, your bank, HMRC, your GP and dozens more. Each one wants something slightly different, and the order matters, especially with a honeymoon booked. We'll help you get it all done.</p>
+        <p class="hero-actions"><a class="button big" href="/beta/?reason=marriage">Want it done for you?</a> <a class="button big ghost" href="/check/?reason=marriage">Get your free checklist</a></p>
+        <p class="fine"><a href="#questions">Common questions</a> &middot; <a href="/guides/change-your-name-after-marriage/">Read the step by step guide</a></p>
+        <ul class="reassure">
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Every place to tell</li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>In the right order</li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Proof each one accepts</li>
+        </ul>
+      </div>
+      <figure class="back-visual" aria-label="Illustration: a letter where her old surname is crossed out and her married name is written in by hand">
+        <div class="letter">
+          <p class="letter-from">Your bank</p>
+          <p class="letter-to"><s>Miss J. Bennett</s><span class="handwritten">Jo Hughes</span></p>
+          <p class="letter-addr">14 Elm Road<br>Bristol BS6 7AB</p>
+          <span class="letter-lines" aria-hidden="true"></span>
+        </div>
+        <ul class="mini-list" aria-hidden="true">
+          <li class="done">Passport</li>
+          <li class="done">HMRC</li>
+          <li class="done">Employer and payroll</li>
+          <li>Bank</li>
+          <li>GP, dentist, pension&hellip;</li>
+        </ul>
+        <figcaption class="hand-note">The first letter in your new name.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="faq" id="questions">
+    <div class="wrap narrow">
+      <p class="eyebrow">Common questions</p>
+      <h2>Changing your name: the questions everyone asks</h2>
+      {questions.map((q) => <details><summary>{q.name}</summary><p>{q.acceptedAnswer.text}</p></details>)}
+      <p><a href="/guides/name-change-questions/">See these answers with links to our guides</a></p>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap">
+      <h2>Spend your first year married, not on hold.</h2>
+      <p>Tell us a little about your situation and we'll take it from there.</p>
+      <p><a class="button light big" href="/beta/?reason=marriage">Want it done for you?</a></p>
+      <p class="cta-alt"><a href="/check/?reason=marriage">Or get the free checklist and do it yourself</a></p>
+    </div>
+  </section>
+</main>
+</Base>
