@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_on": "2026-12-10",
+ "generated_on": "2026-12-17",
  "sample": false,
  "phases": {
   "1": "Identity documents",
@@ -12,6 +12,7 @@
  "categories": {
   "arts-memberships": "Theatres, opera and museums (member cards)",
   "banking": "Banks and building societies",
+  "betting-lottery": "Betting and lottery",
   "civic": "Civic and voting",
   "credit": "Credit cards and loans",
   "credit-identity": "Credit files and digital identity",
@@ -1633,6 +1634,26 @@
    ]
   },
   {
+   "id": "beverley-bs",
+   "name": "Beverley Building Society",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "beverleybs.co.uk"
+   ]
+  },
+  {
    "id": "black-horse",
    "name": "Black Horse (car finance)",
    "category": "credit",
@@ -1772,6 +1793,26 @@
    ]
   },
   {
+   "id": "cambridge-bs",
+   "name": "Cambridge Building Society",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "cambridgebs.co.uk"
+   ]
+  },
+  {
    "id": "capital-one",
    "name": "Capital One UK",
    "category": "credit",
@@ -1826,6 +1867,26 @@
    "domains": [
     "charles-stanley-direct.co.uk",
     "charles-stanley.co.uk"
+   ]
+  },
+  {
+   "id": "charter-savings",
+   "name": "Charter Savings Bank",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "chartersavingsbank.co.uk"
    ]
   },
   {
@@ -2485,6 +2546,26 @@
    ]
   },
   {
+   "id": "ecology-bs",
+   "name": "Ecology Building Society",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "ecology.co.uk"
+   ]
+  },
+  {
    "id": "ewc",
    "name": "Education Workforce Council (Wales)",
    "category": "work",
@@ -2750,6 +2831,27 @@
    ],
    "domains": [
     "gassaferegister.co.uk"
+   ]
+  },
+  {
+   "id": "gatehouse-bank",
+   "name": "Gatehouse Bank (savings)",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "gatehousebank.com",
+    "gatehousebanksavings.com"
    ]
   },
   {
@@ -3045,6 +3147,27 @@
    ]
   },
   {
+   "id": "hodge-bank",
+   "name": "Hodge Bank (savings)",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "hodge.co.uk",
+    "hodgebank.co.uk"
+   ]
+  },
+  {
    "id": "hsbc",
    "name": "HSBC UK",
    "category": "banking",
@@ -3288,6 +3411,46 @@
    ]
   },
   {
+   "id": "investec-savings",
+   "name": "Investec (UK savings and private banking)",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "investec.co.uk",
+    "investec.com"
+   ]
+  },
+  {
+   "id": "investengine",
+   "name": "InvestEngine",
+   "category": "investments",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "invest"
+   ],
+   "domains": [
+    "investengine.com"
+   ]
+  },
+  {
    "id": "ipreg",
    "name": "IPReg (patent and trade mark attorneys)",
    "category": "work",
@@ -3385,6 +3548,25 @@
    ],
    "domains": [
     "klarna.com"
+   ]
+  },
+  {
+   "id": "kraken",
+   "name": "Kraken (crypto exchange)",
+   "category": "investments",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "invest"
+   ],
+   "domains": [
+    "kraken.com"
    ]
   },
   {
@@ -3561,6 +3743,26 @@
    ]
   },
   {
+   "id": "loughborough-bs",
+   "name": "Loughborough Building Society",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "theloughborough.co.uk"
+   ]
+  },
+  {
    "id": "lv",
    "name": "LV= (Liverpool Victoria)",
    "category": "insurance",
@@ -3622,6 +3824,26 @@
    ]
   },
   {
+   "id": "mansfield-bs",
+   "name": "Mansfield Building Society",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "mansfieldbs.co.uk"
+   ]
+  },
+  {
    "id": "manypets",
    "name": "ManyPets",
    "category": "insurance",
@@ -3678,6 +3900,26 @@
    ],
    "domains": [
     "mcga.gov.uk"
+   ]
+  },
+  {
+   "id": "marsden-bs",
+   "name": "Marsden Building Society",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "themarsden.co.uk"
    ]
   },
   {
@@ -3976,6 +4218,26 @@
    ],
    "domains": [
     "nestpensions.org.uk"
+   ]
+  },
+  {
+   "id": "newcastle-bs",
+   "name": "Newcastle Building Society",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "newcastle.co.uk"
    ]
   },
   {
@@ -4329,6 +4591,25 @@
    ]
   },
   {
+   "id": "onefamily",
+   "name": "OneFamily (Junior ISAs, child trust funds, over-50s plans)",
+   "category": "investments",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "invest"
+   ],
+   "domains": [
+    "onefamily.com"
+   ]
+  },
+  {
    "id": "paragon-bank",
    "name": "Paragon Bank (savings)",
    "category": "banking",
@@ -4385,6 +4666,26 @@
    ],
    "domains": [
     "paypal.com"
+   ]
+  },
+  {
+   "id": "penrith-bs",
+   "name": "Penrith Building Society",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "penrithbs.co.uk"
    ]
   },
   {
@@ -4620,6 +4921,26 @@
    ],
    "domains": [
     "raisin.co.uk"
+   ]
+  },
+  {
+   "id": "rci-bank",
+   "name": "RCI Bank UK (savings)",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "rcibank.co.uk"
    ]
   },
   {
@@ -4889,6 +5210,26 @@
    ]
   },
   {
+   "id": "saffron-bs",
+   "name": "Saffron Building Society",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "saffronbs.co.uk"
+   ]
+  },
+  {
    "id": "saga",
    "name": "Saga",
    "category": "insurance",
@@ -4964,6 +5305,25 @@
    ],
    "domains": [
     "santander.co.uk"
+   ]
+  },
+  {
+   "id": "scottish-friendly",
+   "name": "Scottish Friendly",
+   "category": "investments",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "invest"
+   ],
+   "domains": [
+    "scottishfriendly.co.uk"
    ]
   },
   {
@@ -5192,6 +5552,26 @@
    ]
   },
   {
+   "id": "stafford-bs",
+   "name": "Stafford Railway Building Society",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "srbs.co.uk"
+   ]
+  },
+  {
    "id": "standard-life",
    "name": "Standard Life",
    "category": "pensions",
@@ -5228,6 +5608,26 @@
    ],
    "domains": [
     "starlingbank.com"
+   ]
+  },
+  {
+   "id": "swansea-bs",
+   "name": "Swansea Building Society",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "swansea-bs.co.uk"
    ]
   },
   {
@@ -5404,6 +5804,26 @@
    ],
    "domains": [
     "tide.co"
+   ]
+  },
+  {
+   "id": "tipton-bs",
+   "name": "Tipton & Coseley Building Society",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "thetipton.co.uk"
    ]
   },
   {
@@ -7391,7 +7811,7 @@
   {
    "id": "bet365",
    "name": "bet365",
-   "category": "subscriptions",
+   "category": "betting-lottery",
    "phase": 5,
    "priority": "optional",
    "nations": [
@@ -7401,11 +7821,48 @@
     "NI"
    ],
    "item": [
-    "subs",
-    "online"
+    "inventory"
    ],
    "domains": [
     "bet365.com"
+   ]
+  },
+  {
+   "id": "betfair",
+   "name": "Betfair",
+   "category": "betting-lottery",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "inventory"
+   ],
+   "domains": [
+    "betfair.com"
+   ]
+  },
+  {
+   "id": "betfred",
+   "name": "Betfred",
+   "category": "betting-lottery",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "inventory"
+   ],
+   "domains": [
+    "betfred.com"
    ]
   },
   {
@@ -7426,6 +7883,25 @@
    ],
    "domains": [
     "better.org.uk"
+   ]
+  },
+  {
+   "id": "betway",
+   "name": "Betway",
+   "category": "betting-lottery",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "inventory"
+   ],
+   "domains": [
+    "betway.com"
    ]
   },
   {
@@ -7679,6 +8155,25 @@
    ],
    "domains": [
     "coop.co.uk"
+   ]
+  },
+  {
+   "id": "coral",
+   "name": "Coral",
+   "category": "betting-lottery",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "inventory"
+   ],
+   "domains": [
+    "coral.co.uk"
    ]
   },
   {
@@ -8478,6 +8973,25 @@
    ]
   },
   {
+   "id": "ladbrokes",
+   "name": "Ladbrokes",
+   "category": "betting-lottery",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "inventory"
+   ],
+   "domains": [
+    "ladbrokes.com"
+   ]
+  },
+  {
    "id": "lidl-plus",
    "name": "Lidl Plus",
    "category": "retail",
@@ -8947,6 +9461,44 @@
    ]
   },
   {
+   "id": "paddy-power",
+   "name": "Paddy Power",
+   "category": "betting-lottery",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "inventory"
+   ],
+   "domains": [
+    "paddypower.com"
+   ]
+  },
+  {
+   "id": "peoples-postcode-lottery",
+   "name": "People's Postcode Lottery",
+   "category": "betting-lottery",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "inventory"
+   ],
+   "domains": [
+    "postcodelottery.co.uk"
+   ]
+  },
+  {
    "id": "playstation",
    "name": "PlayStation Network",
    "category": "subscriptions",
@@ -9338,7 +9890,7 @@
   {
    "id": "sky-bet",
    "name": "Sky Bet",
-   "category": "subscriptions",
+   "category": "betting-lottery",
    "phase": 5,
    "priority": "optional",
    "nations": [
@@ -9348,8 +9900,7 @@
     "NI"
    ],
    "item": [
-    "subs",
-    "online"
+    "inventory"
    ],
    "domains": [
     "skybet.com"
@@ -9614,9 +10165,9 @@
    ]
   },
   {
-   "id": "national-lottery",
-   "name": "The National Lottery (Allwyn) account",
-   "category": "subscriptions",
+   "id": "health-lottery",
+   "name": "The Health Lottery",
+   "category": "betting-lottery",
    "phase": 5,
    "priority": "optional",
    "nations": [
@@ -9626,8 +10177,26 @@
     "NI"
    ],
    "item": [
-    "subs",
-    "online"
+    "inventory"
+   ],
+   "domains": [
+    "healthlottery.co.uk"
+   ]
+  },
+  {
+   "id": "national-lottery",
+   "name": "The National Lottery (Allwyn) account",
+   "category": "betting-lottery",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "inventory"
    ],
    "domains": [
     "national-lottery.co.uk"
@@ -9651,6 +10220,26 @@
    ],
    "domains": [
     "thewinesociety.com"
+   ]
+  },
+  {
+   "id": "ticketmaster",
+   "name": "Ticketmaster UK",
+   "category": "subscriptions",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "ticketmaster.co.uk"
    ]
   },
   {
@@ -9945,6 +10534,25 @@
    ],
    "domains": [
     "wickes.co.uk"
+   ]
+  },
+  {
+   "id": "william-hill",
+   "name": "William Hill",
+   "category": "betting-lottery",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "inventory"
+   ],
+   "domains": [
+    "williamhill.com"
    ]
   },
   {
