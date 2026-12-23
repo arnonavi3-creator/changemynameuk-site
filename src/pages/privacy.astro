@@ -11,8 +11,8 @@ import { paymentsOpen } from '../lib/payments';
 >
 <main id="main" class="wrap narrow doc">
   <h1>Privacy notice</h1>
-  <p>Last updated: 9 December 2026</p>
-  <p>This notice explains how we use your information when you use our free checklist or the inbox scanner beta, joined our waitlist, offer to talk to us, apply for our beta, or register interest in our deed poll. {paymentsOpen ? 'It also covers what happens when you buy from us.' : "We'll publish a full privacy notice for customers before the paid service launches."}</p>
+  <p>Last updated: 23 December 2026</p>
+  <p>This notice explains how we use your information when you use our free checklist or the inbox scanner beta, joined our waitlist, offer to talk to us, apply for our beta, or register interest in our deed poll, or take part in the Old Name Check pilot. {paymentsOpen ? 'It also covers what happens when you buy from us.' : "We'll publish a full privacy notice for customers before the paid service launches."}</p>
 
   <h2>Who we are</h2>
   <p>Change My Name UK is a trading name of Paperlight Ltd, a company registered in England and Wales (company number 17621521). Paperlight Ltd is the data controller for your information. ICO registration number: applied for in December 2026, to be added here when issued. You can contact us at <a href="mailto:hello@changemynameuk.com">hello@changemynameuk.com</a>.</p>
@@ -39,6 +39,21 @@ import { paymentsOpen } from '../lib/payments';
     <li><strong>Lawful basis:</strong> your consent, which you give on Google's permission screen and, for sending your list, with the tick box. You can withdraw it at any time as above.</li>
   </ul>
   <p>Change My Name UK's use and transfer of information received from Google APIs to any other app will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements. We use Gmail data only to show you your organisations, the name each one uses, and their confirmations, and, when you choose to send us your list, to help you and to add organisations we didn't know about to the scanner's list. We never use it for advertising, never sell it, never let people read it, and never use it to train AI models.</p>
+
+  <h2 id="old-name-check">The Old Name Check (pilot)</h2>
+  <p>If you join the Old Name Check pilot, we search the public web for places where your old (married) name still appears, so you can decide what to remove. We only do this for you, when you ask us to, and only after checking who you are. This is how it works:</p>
+  <ul>
+    <li><strong>Checking it's you:</strong> before any search, the founder has a short video call with you to see your photo ID and a document showing the old name was yours (for example your Marriage Certificate or Final Order). We note who checked, when, and which document you showed. We don't keep copies of your documents. This stops anyone searching for someone else.</li>
+    <li><strong>What you tell us:</strong> your old first, middle and surname, any nicknames or other spellings, your current name, your former partner's first name, your birth month and year, and the towns, employers, schools, clubs and usernames you'd like us to check. If you give us email addresses or phone numbers, we only use them to spot and hide them in results. We never search for them. We keep these details under a short code, not your name.</li>
+    <li><strong>The searches:</strong> we send search phrases made from those details (for example your old name with a town or an employer) to the Brave Search API, run by Brave Software in the United States, usually up to 80 searches for each check. Brave keeps a log of the searches for up to 90 days for billing and to stop abuse. We may also search the public register at Companies House for company officers with your old name, matched on your birth month and year.</li>
+    <li><strong>What we keep from the results:</strong> we use the search results only while we check them, and delete them the same day. The founder opens each page that seems to be about you and notes what we found, in our own words: the website or organisation, the page's address, what it shows (for example "your old name and town"), and what can be done about it. Contact details are never written into these notes. Pages that only match your name are dropped.</li>
+    <li><strong>Your report and change list:</strong> you see a report of the places we found and tell us which are you, which aren't and which you're not sure about. We only act on the ones you say are you. Those are added to your change list in your account (see "If you create an account"), marked as found by the Old Name Check, without the page's text.</li>
+    <li><strong>Removal requests:</strong> where we can, we write to sites, data brokers or Google on your behalf to ask them to remove or update your old name, using a letter of authority you sign. Those letters, and the replies, contain your name and the pages concerned.</li>
+    <li><strong>Other people on those pages:</strong> pages about you sometimes name other people, such as your former partner or wedding guests. We never search for them, we only note the page's address and what it shows about you, and our requests only ask for your name to be removed.</li>
+    <li><strong>Sensitive details:</strong> a page can reveal things like your religion (for example a church wedding), your sexuality, your health or a court case. We never search for these or write them in our notes. If a page clearly shows something like this, we'll ask you before we save it or contact the site about it, and only go ahead if you say yes. Only you and the founder see your results, and we never share them.</li>
+    <li><strong>Lawful basis:</strong> to provide the Old Name Check you've asked us for (a contract with you). You can stop at any time by emailing hello@changemynameuk.com, and we'll stop searching and delete your search details within one month (your report and change list stay in your account until you delete it). We rely on our legitimate interest to check your identity and to handle other people's names that appear on pages about you. For a page that clearly shows a sensitive detail, we rely on your explicit consent, which you give for that page.</li>
+    <li><strong>How long:</strong> search results are deleted the same day. Your report and change list stay in your account until you delete it, or 12 months after you last sign in. We search again at 30 and 90 days to see which pages have gone. Your details for the search are deleted 90 days after your clean-up ends. Removal letters and replies are kept for 12 months after it ends.</li>
+  </ul>
 
   <h2>What we collect when you send us a form</h2>
   <div class="tbl"><table>
@@ -97,6 +112,7 @@ import { paymentsOpen } from '../lib/payments';
       <tr><td>Netlify, Inc.</td><td>Hosts this website and stores form submissions</td><td>United States</td></tr>
       <tr><td>Cloudflare, Inc.</td><td>Counts visits to the website (no cookies)</td><td>United States</td></tr>
       <tr><td>Google LLC</td><td>Runs Gmail and the Google sign-in the inbox scanner uses. Your emails stay with Google and in your browser; we don't receive them</td><td>United States</td></tr>
+      <tr><td>Brave Software, Inc.</td><td>Runs the web searches for the Old Name Check (search phrases only, never your email address or phone number)</td><td>United States</td></tr>
       <tr><td>Supabase, Inc.</td><td>Stores customer accounts and saved progress, and sends sign-in emails</td><td>United Kingdom (London data centre); Supabase is a US company</td></tr>
       {paymentsOpen && <tr><td>Stripe (Stripe Payments UK, Ltd. and its group companies)</td><td>Takes payments, sends receipts and checks for fraud</td><td>United Kingdom, Ireland and United States</td></tr>}
     </tbody>
@@ -107,6 +123,7 @@ import { paymentsOpen } from '../lib/payments';
   <ul>
     <li>Waitlist and launch updates: until you unsubscribe, or for up to 12 months after the service launches if you haven't become a customer, whichever is sooner.</li>
     <li>Accounts and saved progress: until you ask us to delete them, or 12 months after you last signed in, whichever is sooner.</li>
+    <li>Old Name Check: search results deleted the same day; your report and change list as for accounts; your search details 90 days after your clean-up ends; removal letters and replies 12 months after it ends.</li>
     <li>Lists sent from the inbox scanner: up to 12 months. Organisation names and web addresses added to our list are kept, because they contain nothing about you.</li>
     {paymentsOpen && <li>Orders and payments: 6 years after the end of the financial year they belong to (tax law). Names and documents for your order: 12 months after we finish it.</li>}
     <li>Research call contacts, call notes, beta applications and deed poll interest: up to 12 months after we collect them, unless you become a customer, when our customer privacy notice will apply. Anonymised notes may be kept longer.</li>
