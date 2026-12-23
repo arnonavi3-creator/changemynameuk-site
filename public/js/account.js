@@ -13,6 +13,8 @@
      CMNAccount.saveChecklist(answers, items, ticks)
      CMNAccount.setItem(key, fields)    update one progress row
      CMNAccount.syncScan(state, orgFor) save the inbox scanner's tracker
+     CMNAccount.loadScan()              -> the saved tracker, shaped like the
+                                          scanner's own (for the checklist)
      CMNAccount.client()                the Supabase client (admin page) */
 (function () {
   'use strict';
@@ -176,6 +178,13 @@
 
   /* ---------- inbox scanner ---------- */
 
+  /* Scanner rows are saved as 'scan:<organisation id>'. Checklist steps and
+     catalogue organisations share some ids (hmrc, slc, paypal,
+     companies-house), and both kinds of row live in one table with one row
+     per item_key, so without the prefix a scan would overwrite a checklist
+     tick. */
+  var SCAN = 'scan:';
+
   var scanTimer = null;
   /* Saves one row per organisation in the scanner's tracker. Called after
      every local save; waits 1.5 seconds so a burst of changes is one save.
@@ -206,7 +215,7 @@
         } else if (s.askedOn) { status = 'asked'; on = iso(s.askedOn); }
         var used = s.body && s.body.status && s.body.status !== 'unknown' ? s.body.status : 'unknown';
         return {
-          user_id: user.id, item_key: id, org_id: /^x-/.test(id) ? null : id, title: o.name || id,
+          user_id: user.id, item_key: SCAN + id, org_id: /^x-/.test(id) ? null : id, title: o.name || id,
           source: 'scanner', phase: o.phase || null, status: status, status_on: on || new Date().toISOString(),
           asked_on: iso(s.askedOn), confirmed_how: how, name_in_use: used, remind_on: s.remindOn ? iso(s.remindOn).slice(0, 10) : null
         };
@@ -219,6 +228,28 @@
       if (names.old_surname || names.new_surname) jobs.push(client.from('profiles').update(names).eq('id', user.id).then(check));
       jobs.push(client.from('profiles').update({ stage: 'scanned' }).eq('id', user.id).in('stage', ['signed_up', 'checklist']).then(check));
       return Promise.all(jobs);
+    });
+  }
+
+  /* The tracker saved by syncScan, as { orgs, custom } in the scanner's own
+     shape, so the checklist can show inbox finds on a device that never ran
+     the scan. Organisations the customer hid are left out. Null if none. */
+  function loadScan() {
+    return need().then(function () {
+      return client.from('progress').select('item_key, org_id, title, status, confirmed_how, name_in_use')
+        .eq('user_id', user.id).eq('source', 'scanner');
+    }).then(check).then(function (rows) {
+      var orgs = {}, custom = {};
+      (rows || []).forEach(function (r) {
+        if (r.status === 'not_needed' || r.item_key.indexOf(SCAN) !== 0) return;
+        var id = r.item_key.slice(SCAN.length);
+        var s = { kept: true };
+        if (r.status === 'confirmed' || r.status === 'done') s.confirmed = { byName: r.confirmed_how === 'new_name_in_email' };
+        if (r.name_in_use && r.name_in_use !== 'unknown') s.body = { status: r.name_in_use };
+        orgs[id] = s;
+        if (!r.org_id) custom[id] = { id: id, name: r.title, item: [] };
+      });
+      return Object.keys(orgs).length ? { orgs: orgs, custom: custom } : null;
     });
   }
 
@@ -291,6 +322,7 @@
     saveChecklist: saveChecklist,
     setItem: setItem,
     syncScan: syncScan,
+    loadScan: loadScan,
     client: function () { return client; }
   };
 
