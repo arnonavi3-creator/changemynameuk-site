@@ -165,7 +165,8 @@ import Base from '../../layouts/Base.astro';
 
 </main>
 
-<!-- Netlify registers these forms at deploy time. The page posts to scan-results only when
+<!-- Netlify registers these forms at deploy time. "Send my list" goes to our own database
+     (Netlify function scan-list); the page posts to scan-results only if that fails, after
      someone ticks the consent box and clicks "Send my list", and to org-suggestion only when
      someone clicks "Suggest it for everyone's list" (an organisation's name and web address).
      new-organisations gets the names and web addresses of companies not on our list that write

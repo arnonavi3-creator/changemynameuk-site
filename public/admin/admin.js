@@ -19,6 +19,9 @@
   var SOURCE = { checklist: 'Checklist', scanner: 'Inbox scan', public_scan: 'Public scan', customer_message: 'Customer message', admin: 'Us' };
   var WHO = { we: 'We do it', you: 'Customer does it', cant: 'Can\'t be removed' };
   var ONC = window.CMNOldNameImport;
+  var SL = window.CMNScanLists;
+  var lists = [];
+  var NAME_USED = { 'old name': 'Old name', 'new name': 'New name', 'not sure': 'Not sure' };
   var NATION = { england: 'England', wales: 'Wales', scotland: 'Scotland', ni: 'Northern Ireland' };
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -36,7 +39,7 @@
   });
 
   function start(user) {
-    ['list', 'detail', 'not-admin', 'load-error'].forEach(function (id) { $(id).hidden = true; });
+    ['list', 'detail', 'scan-detail', 'not-admin', 'load-error'].forEach(function (id) { $(id).hidden = true; });
     if (!A.enabled) { $('off').hidden = false; return; }
     if (!user) return;
     db().from('admins').select('user_id').eq('user_id', user.id).maybeSingle().then(check).then(function (row) {
@@ -48,10 +51,124 @@
   /* ---------- list ---------- */
 
   function loadList() {
-    return db().from('customer_overview').select('*').order('last_change', { ascending: false, nullsFirst: false }).then(check).then(function (rows) {
-      customers = rows || [];
+    return Promise.all([
+      db().from('customer_overview').select('*').order('last_change', { ascending: false, nullsFirst: false }).then(check),
+      /* Before supabase/2026-12-scan-lists.sql is run the table doesn't exist: show the customers anyway. */
+      db().from('scan_lists').select('id, created_at, email, user_id, item_count, items, source, handled_at').order('created_at', { ascending: false }).limit(500)
+        .then(function (r) { if (r.error) { listsError = r.error.message; return []; } listsError = ''; return r.data || []; })
+    ]).then(function (r) {
+      customers = r[0] || [];
+      lists = r[1] || [];
     });
   }
+  var listsError = '';
+
+  /* ---------- scanner lists ---------- */
+
+  var instr = null;
+  function loadInstructions() {
+    if (instr) return Promise.resolve(instr);
+    return fetch('/admin/instructions.json').then(function (r) { return r.ok ? r.json() : {}; })
+      .catch(function () { return {}; }).then(function (d) { instr = SL.index(d); return instr; });
+  }
+
+  function customerName(uid) {
+    var c = customers.filter(function (x) { return x.id === uid; })[0];
+    return c ? (c.first_name || c.email) : '';
+  }
+
+  function drawLists() {
+    var all = $('show-handled').checked;
+    var rows = lists.filter(function (l) { return all || !l.handled_at; });
+    var open = lists.filter(function (l) { return !l.handled_at; }).length;
+    $('scan-count').textContent = listsError ? '' : open + ' to deal with, ' + lists.length + ' in all';
+    if (listsError) {
+      $('scan-rows').innerHTML = '<tr><td colspan="6" class="error">Lists can\'t load yet: run <code>supabase/2026-12-scan-lists.sql</code> in the Supabase SQL editor. (' + esc(listsError) + ')</td></tr>';
+      return;
+    }
+    $('scan-rows').innerHTML = rows.map(function (l) {
+      var old = (l.items || []).filter(function (i) { return i.name_used === 'old name'; }).length;
+      return '<tr class="click" data-list="' + esc(l.id) + '" tabindex="0">' +
+        '<td>' + esc(when(l.created_at)) + (l.source === 'netlify' ? '<span class="sub">From Netlify</span>' : '') + '</td>' +
+        '<td><b>' + esc(l.email) + '</b></td>' +
+        '<td class="num">' + esc(l.item_count) + '</td><td class="num">' + old + '</td>' +
+        '<td>' + (l.user_id ? esc(customerName(l.user_id) || 'Yes') : '<span class="fine">No account</span>') + '</td>' +
+        '<td>' + (l.handled_at ? esc(day(l.handled_at)) : '<span class="pill asked">To do</span>') + '</td></tr>';
+    }).join('') || '<tr><td colspan="6" class="fine">' + (lists.length ? 'All lists dealt with.' : 'No lists yet.') + '</td></tr>';
+  }
+
+  $('show-handled').addEventListener('change', drawLists);
+  function openList(e) {
+    var tr = e.target.closest && e.target.closest('tr[data-list]');
+    if (!tr || (e.type === 'keydown' && e.key !== 'Enter')) return;
+    location.hash = 'l=' + tr.getAttribute('data-list');
+  }
+  $('scan-rows').addEventListener('click', openList);
+  $('scan-rows').addEventListener('keydown', openList);
+  document.querySelectorAll('.back-link').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); location.hash = ''; }); });
+
+  /* One organisation from a scanner list, with how to change the name there. */
+  function listItemHtml(it, idx) {
+    var id = SL.find(idx, it);
+    var o = id ? idx.orgs[id] : null;
+    return '<div class="list-org"><p><b>' + esc(it.name) + '</b>' + (it.domain ? ' <span class="fine">' + esc(it.domain) + '</span>' : '') +
+      (it.name_used === 'old name' ? ' <span class="pill old">Old name</span>' : it.name_used === 'new name' ? ' <span class="pill done">New name</span>' : ' <span class="pill">Not sure</span>') +
+      (it.platform ? ' <span class="fine">· sent through a shop platform</span>' : '') +
+      (it.greeting ? '<span class="sub">Their latest email says "' + esc(it.greeting) + '"</span>' : '') + '</p>' +
+      SL.instructions(o) + '</div>';
+  }
+
+  function drawScanList(listId) {
+    var body = $('scan-detail-body');
+    body.innerHTML = '<p class="fine">Loading…</p>';
+    Promise.all([db().from('scan_lists').select('*').eq('id', listId).single(), loadInstructions()]).then(function (r) {
+      var l = check(r[0]), idx = r[1];
+      var items = (l.items || []).slice().sort(function (a, b) {
+        var rank = { 'old name': 0, 'not sure': 1, 'new name': 2 };
+        return (rank[a.name_used] - rank[b.name_used]) || String(a.name).localeCompare(String(b.name));
+      });
+      var found = items.filter(function (it) { return SL.find(idx, it); }).length;
+      var html = '<h2>List from ' + esc(l.email) + '</h2><div class="facts">' +
+        fact('Sent', when(l.created_at) + (l.source === 'netlify' ? ' (copied from Netlify)' : '')) + fact('Email', l.email) +
+        fact('Old surname', l.old_surname) + fact('New surname', l.new_surname) +
+        fact('Organisations', l.item_count + ' (' + found + ' in our database)') +
+        '<div><b>Customer account</b>' + (l.user_id ? '<a href="#c=' + esc(l.user_id) + '">' + esc(customerName(l.user_id) || 'Open') + '</a>' : '<span class="fine">None with this email</span>') + '</div>' +
+        '</div>' +
+        '<label for="list-note"><b>Notes</b></label><textarea id="list-note" placeholder="Only admins can see these notes">' + esc(l.admin_note || '') + '</textarea>' +
+        '<div class="notes-row"><label class="inline-check"><input type="checkbox" id="list-handled"' + (l.handled_at ? ' checked' : '') + '> We\'ve dealt with this list</label>' +
+        '<button type="button" class="ghost-btn" id="save-list">Save</button><span id="list-saved" class="fine" role="status"></span></div>' +
+        '<h2>Organisations</h2><p class="fine">Old name first. Instructions come from our name change database' + (idx.built ? ' (copy of ' + esc(day(idx.built)) + ')' : '') + '.</p>' +
+        items.map(function (it) { return listItemHtml(it, idx); }).join('');
+      if (l.new_organisations) html += '<h2>Not on our list yet</h2><pre class="new-orgs">' + esc(l.new_organisations) + '</pre>';
+      body.innerHTML = html;
+      $('save-list').addEventListener('click', function () {
+        var handled = $('list-handled').checked;
+        db().from('scan_lists').update({ admin_note: $('list-note').value, handled_at: handled ? (l.handled_at || new Date().toISOString()) : null })
+          .eq('id', l.id).then(check).then(function () { $('list-saved').textContent = 'Saved.'; return loadList(); }).catch(fail);
+      });
+    }).catch(fail);
+  }
+
+  /* An old Netlify scan-results entry, copied in by hand. */
+  $('add-list').addEventListener('click', function () {
+    var email = $('add-email').value.trim().toLowerCase();
+    var items = SL.parsePasted($('add-orgs').value);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $('add-status').textContent = 'Add their email.'; return; }
+    if (!items.length) { $('add-status').textContent = 'Paste the organisations.'; return; }
+    var btn = $('add-list');
+    btn.disabled = true;
+    loadInstructions().then(function (idx) {
+      var row = { email: email, old_surname: $('add-old').value.trim() || null, new_surname: $('add-new').value.trim() || null,
+        items: SL.withIds(idx, items), new_organisations: $('add-new-orgs').value.trim() || null, source: 'netlify' };
+      if ($('add-date').value) row.created_at = new Date($('add-date').value + 'T12:00:00').toISOString();
+      return db().from('scan_lists').insert(row).select('id').single().then(check);
+    }).then(function (saved) {
+      btn.disabled = false;
+      ['add-email', 'add-old', 'add-new', 'add-date', 'add-orgs', 'add-new-orgs'].forEach(function (k) { $(k).value = ''; });
+      $('add-status').textContent = 'Added.';
+      return loadList().then(function () { location.hash = 'l=' + saved.id; });
+    }).catch(function (err) { btn.disabled = false; fail(err); });
+  });
 
   function drawList() {
     var q = ($('q').value || '').trim().toLowerCase();
@@ -92,8 +209,12 @@
   function route() {
     if (!A.user()) return;
     var m = location.hash.match(/^#c=([0-9a-f-]{36})$/);
-    if (m) { $('list').hidden = true; $('detail').hidden = false; drawDetail(m[1]); }
-    else { $('detail').hidden = true; $('list').hidden = false; drawList(); }
+    var l = location.hash.match(/^#l=(\d+)$/);
+    $('list').hidden = !!(m || l); $('detail').hidden = !m; $('scan-detail').hidden = !l;
+    if (m) drawDetail(m[1]);
+    else if (l) drawScanList(l[1]);
+    else { drawLists(); drawList(); }
+    window.scrollTo(0, 0);
   }
 
   /* ---------- one customer ---------- */
@@ -107,9 +228,11 @@
       db().from('checklists').select('answers, item_count, updated_at').eq('user_id', id).maybeSingle(),
       db().from('events').select('*').eq('user_id', id).order('created_at', { ascending: false }).limit(60),
       /* Notes live in admin_notes (admins only), not on the customer's own profile row. */
-      db().from('admin_notes').select('note').eq('user_id', id).maybeSingle()
+      db().from('admin_notes').select('note').eq('user_id', id).maybeSingle(),
+      loadInstructions()
     ]).then(function (r) {
-      var p = check(r[0]), items = check(r[1]) || [], cl = check(r[2]), ev = check(r[3]) || [], note = check(r[4]);
+      var p = check(r[0]), items = check(r[1]) || [], cl = check(r[2]), ev = check(r[3]) || [], note = check(r[4]), idx = r[5];
+      var theirLists = lists.filter(function (l) { return l.user_id === id; });
       /* Steps that dropped off the customer's list go last. */
       items.sort(function (x, y) { return (x.status === 'not_needed') - (y.status === 'not_needed'); });
       var title = {};
@@ -137,14 +260,21 @@
         '<h2>Notes</h2><textarea id="notes" placeholder="Only admins can see these notes">' + esc((note && note.note) || '') + '</textarea>' +
         '<div class="notes-row"><button type="button" class="ghost-btn" id="save-notes">Save notes and stage</button><span id="saved" class="fine" role="status"></span></div>';
 
-      html += '<h2>Organisations and steps</h2>' + (live.length ? '' : '<p class="fine">Nothing saved yet.</p>') +
+      if (theirLists.length) {
+        html += '<h2>Lists they sent from the scanner</h2><ul class="their-lists">' + theirLists.map(function (l) {
+          return '<li><a href="#l=' + esc(l.id) + '">' + esc(when(l.created_at)) + ': ' + esc(l.item_count) + ' organisations</a>' + (l.handled_at ? ' <span class="fine">· dealt with</span>' : ' <span class="pill asked">To do</span>') + '</li>';
+        }).join('') + '</ul>';
+      }
+
+      html += '<h2>Organisations and steps</h2>' + (live.length ? '<p class="fine">Click "How to change it" under an organisation for the method, proof and link.</p>' : '<p class="fine">Nothing saved yet.</p>') +
         '<div class="tbl"><table class="admin-table"><thead><tr><th>Organisation or step</th><th>From</th><th>Status</th><th>Since</th><th>How confirmed</th><th>Name in their latest email</th></tr></thead><tbody>' +
         items.map(function (i) {
           var d = i.source === 'public_scan' && i.detail ? i.detail : null;
           var also = i.org_id ? (byOrg[i.org_id] || []).filter(function (s) { return s !== i.source; }) : [];
           return '<tr><td><b>' + esc(i.title) + '</b>' + (i.org_id && i.org_id !== i.item_key ? '<span class="sub">' + esc(i.org_id) + '</span>' : '') +
             (d ? '<span class="sub">' + esc(WHO[d.who] || '') + (i.next_step ? ' · ' + esc(i.next_step) : '') + '</span>' +
-              (d.pages || []).map(function (pg) { return '<span class="sub">' + safeLink(pg.url, pg.url) + ' (shows ' + esc(pg.shows || 'old name') + ')</span>'; }).join('') : '') + '</td>' +
+              (d.pages || []).map(function (pg) { return '<span class="sub">' + safeLink(pg.url, pg.url) + ' (shows ' + esc(pg.shows || 'old name') + ')</span>'; }).join('') : '') +
+            howTo(i, idx) + '</td>' +
             '<td>' + esc(SOURCE[i.source] || i.source) + (also.length ? '<span class="sub">Also: ' + esc(also.map(function (s) { return SOURCE[s] || s; }).join(', ')) + '</span>' : '') + '</td>' +
             '<td><select data-key="' + esc(i.item_key) + '" aria-label="Status for ' + esc(i.title) + '">' + Object.keys(STATUS).map(function (k) {
               return '<option value="' + k + '"' + (i.status === k ? ' selected' : '') + '>' + STATUS[k] + '</option>';
@@ -193,6 +323,16 @@
         });
       });
     }).catch(fail);
+  }
+
+  /* "How to change it" under a row of the customer's list: organisations the
+     scanner or public scan found, and checklist steps that name one organisation. */
+  function howTo(i, idx) {
+    if (i.status === 'not_needed' || i.source === 'public_scan') return '';
+    var key = i.item_key.indexOf('scan:') === 0 ? i.item_key.slice(5) : i.item_key;
+    var id = (i.org_id && idx.orgs[i.org_id]) ? i.org_id : idx.orgs[key] ? key : (i.source === 'scanner' ? SL.find(idx, { name: i.title }) : null);
+    if (!id) return '';
+    return '<details class="howto-box"><summary>How to change it</summary>' + SL.instructions(idx.orgs[id]) + '</details>';
   }
 
   /* ---------- Old Name Check results ---------- */

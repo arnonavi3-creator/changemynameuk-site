@@ -41,3 +41,26 @@
 .onc-org .sub { display: block; color: var(--muted); font-size: 13px; }
 .onc-ticks { display: flex; gap: 16px; margin: 2px 0 4px; }
 .onc-ticks label { margin: 0; display: inline-flex; gap: 6px; align-items: center; }
+/* Scanner lists and "How to change it" */
+.inline-check { display: inline-flex; gap: 8px; align-items: center; margin: 0; font-size: 15px; }
+.add-list { margin: 16px 0 8px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 10px 14px; }
+.add-list summary { cursor: pointer; font-weight: 600; }
+.add-list label { display: block; font-size: 14px; margin: 10px 0 4px; }
+.add-list input { font: inherit; font-size: 15px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--bg); color: var(--ink); width: 100%; box-sizing: border-box; }
+.add-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0 16px; }
+.list-org { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 10px 14px; margin: 0 0 10px; }
+.list-org > p { margin: 0 0 6px; }
+.list-org .sub, .howto .sub { display: block; color: var(--muted); font-size: 13px; }
+.howto { font-size: 14px; overflow-wrap: anywhere; }
+.howto p { margin: 0 0 4px; }
+.howto dl { display: grid; grid-template-columns: 90px 1fr; gap: 3px 12px; margin: 0 0 6px; }
+.howto dt { color: var(--muted); font-weight: 600; font-size: 13px; }
+.howto dd { margin: 0; }
+.howto-n { font-weight: 600; font-size: 13px; color: var(--muted); margin-top: 6px !important; }
+.howto-box { margin-top: 6px; font-size: 14px; }
+.howto-box summary { cursor: pointer; color: var(--accent); font-size: 13px; font-weight: 600; }
+.howto-box .howto { margin-top: 6px; padding: 8px 10px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-sm); max-width: 520px; }
+.their-lists { padding-left: 18px; font-size: 15px; }
+.new-orgs { white-space: pre-wrap; font-size: 13px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 10px 12px; }
+@media (max-width: 767px) { .howto dl { grid-template-columns: 1fr; } .howto dt { margin-top: 4px; } }
+.admin-tools .inline-check input { flex: none; width: auto; padding: 0; }

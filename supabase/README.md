@@ -7,6 +7,8 @@ Customers can sign in with an emailed link (no password) to save their checklist
 | `supabase/schema.sql` | Tables, security rules (row level security), triggers and the admin view. Run in the Supabase SQL editor; safe to run again |
 | `supabase/2026-12-security-fixes.sql` | One-off change for projects set up before Dec 2026: moves admin notes into `admin_notes` and hides email-matched payments from customers. Run once after `payments.sql`; safe to run again |
 | `supabase/2026-12-old-name-check.sql` | One-off change for projects set up before Dec 2026: new sources `public_scan` and `customer_message`, new status `held`, new `detail` column, and only admins can add public scan rows. Run once; safe to run again |
+| `supabase/2026-12-scan-lists.sql` | One-off change (Dec 2026): the `scan_lists` table for lists sent from the inbox scanner's "Send my list", and `submit_scan_list()`, the only way the website can add one. Run once; safe to run again |
+| `admin/scan-lists.js`, `admin/instructions.json` | The admin page's scanner lists and "How to change it" boxes. `instructions.json` is built from the private name change database by `admin/tools/build_instructions.py` (tests in `admin/tests/`) |
 | `admin/old-name-import.js` | Turns a public scan file into one row per confirmed organisation (tests in `admin/tests/`) |
 | `js/account-config.js` | Supabase project address and publishable key (both public by design), and `publicSignIn`: while `false`, the checklist's sign-in box only shows on deploy previews and localhost |
 | `js/account.js` | Sign-in box, and saving the checklist and scanner to the database |
@@ -46,6 +48,14 @@ Done means the customer says so. Confirmed means there's evidence (an email, the
 ## The inbox scanner
 
 `CMNAccount.syncScan(state, orgFor)` saves the scanner's tracker (one row per organisation; never email text). The scanner page (`/scan/`, PR #8) needs a few small changes to use it: load `/js/account-config.js` and `/js/account.js`, call `CMNAccount.syncScan(state, org)` in its `save()`, add a `<div id="acct-box" class="acct-box">` mounted with `CMNAccount.mount`, and add `https://*.supabase.co` to `connect-src` in its security policy.
+
+## Lists sent from the inbox scanner
+
+When someone ticks the box on `/scan/` and presses **Send my list**, the page sends the list to the Netlify function `scan-list`, which saves it in `scan_lists` (through `submit_scan_list()`, using only the publishable key) and emails `NOTIFY_EMAIL` (default `ALERT_EMAIL`, else hello@changemynameuk.com) with a link to the list on `/admin/`. The email says who sent it and how many organisations; the list itself stays in the database. If the database can't be reached, the page sends the list to the old Netlify form `scan-results` instead, and we get an alert. Companies not on our list still go to the Netlify form `new-organisations` (names and web addresses only), which the Thursday scan reads.
+
+Each list is linked to the customer account with the same email, also if they sign up later. On `/admin/` the lists are at the top: open one to see each organisation, the name its latest email used, and how to change the name there (method, proof, documents, fee, link). Tick **We've dealt with this list** when done. Lists sent before 23 Dec 2026 are in Netlify (Forms > scan-results, including Spam submissions): copy them in with **Add a list from an old Netlify form entry**.
+
+To refresh the instructions after the database changes: `python3 admin/tools/build_instructions.py <project folder>/business-plans/name-change-db/organisations.json`, then commit `public/admin/instructions.json`.
 
 ## Where each change comes from
 
