@@ -152,7 +152,9 @@ create table if not exists public.progress (
   org_id         text,                         -- catalogue id when known (not enforced, so a new
                                                 -- scanner organisation never blocks saving)
   title          text not null,               -- what the customer saw, e.g. 'HSBC'
-  source         text not null check (source in ('checklist', 'scanner', 'admin')),
+  -- public_scan = a place the Old Name Check found the customer's old name online.
+  -- Only admins can add these (see progress_before).
+  source         text not null check (source in ('checklist', 'scanner', 'admin', 'public_scan')),
   phase          smallint,
   status         text not null default 'to_do'
                  check (status in ('to_do', 'asked', 'done', 'confirmed', 'not_needed')),
@@ -170,10 +172,18 @@ create table if not exists public.progress (
   next_step      text,
   blocked_reason text,
   remind_on      date,
+  -- Old Name Check rows: { url, site, page_title, category, who (we / you / cant),
+  -- confidence (strong / possible), scanned_on, scan_id }. Never the page text.
+  detail         jsonb,
   created_at     timestamptz not null default now(),
   updated_at     timestamptz not null default now(),
   unique (user_id, item_key)
 );
+-- For projects made before the Old Name Check was added (Dec 2026).
+alter table public.progress add column if not exists detail jsonb;
+alter table public.progress drop constraint if exists progress_source_check;
+alter table public.progress add constraint progress_source_check
+  check (source in ('checklist', 'scanner', 'admin', 'public_scan'));
 create index if not exists progress_user_idx on public.progress (user_id);
 create index if not exists progress_org_idx on public.progress (org_id);
 alter table public.progress enable row level security;
@@ -230,6 +240,26 @@ begin
   if not public.is_admin() and new.confirmed_how in ('reply_from_org', 'staff')
      and (tg_op = 'INSERT' or new.confirmed_how is distinct from old.confirmed_how) then
     new.confirmed_how := 'ticked';
+  end if;
+  -- Old Name Check results are added by us after we've checked them. A customer
+  -- can tick them or say "not me" (status), but can't add them or change what
+  -- they say. The detail column is ours on every row.
+  if not public.is_admin() and current_user in ('authenticated', 'anon') then
+    if tg_op = 'INSERT' then
+      if new.source = 'public_scan' then
+        raise exception 'Only staff can add Old Name Check results' using errcode = '42501';
+      end if;
+      new.detail := null;
+    else
+      if old.source = 'public_scan' or new.source = 'public_scan' then
+        new.source := old.source;
+        new.item_key := old.item_key;
+        new.org_id := old.org_id;
+        new.title := old.title;
+        new.next_step := old.next_step;
+      end if;
+      new.detail := old.detail;
+    end if;
   end if;
   return new;
 end;
@@ -346,7 +376,8 @@ select
   count(g.id) filter (where g.status = 'done')             as done,
   count(g.id) filter (where g.status = 'confirmed')        as confirmed,
   count(g.id) filter (where g.source = 'scanner')          as from_scanner,
-  max(g.updated_at)                                        as last_change
+  max(g.updated_at)                                        as last_change,
+  count(g.id) filter (where g.source = 'public_scan')      as from_public_scan
 from public.profiles p
 left join public.admin_notes n on n.user_id = p.id
 left join public.progress g on g.user_id = p.id and g.status <> 'not_needed'

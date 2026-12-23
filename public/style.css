@@ -684,6 +684,18 @@ header.site-centered .main-nav { font-size: 18px; }
 .inbox-st.ok { color: var(--muted); }
 .inbox-rest .inbox-orgs { padding: 0 4px; }
 
+/* Checklist: "Your old name online" (Old Name Check results, signed-in customers).
+   Each place is a .todo-item, so it looks like the steps above. */
+.web-h { margin: 20px 0 4px; font-size: 18px; }
+.web-list { list-style: none; margin: 0; padding: 0; }
+.todo-item.web-item.ours { grid-template-columns: minmax(0, 1fr); }
+.web-item p { overflow-wrap: anywhere; }
+.web-item .link-btn { margin-top: 6px; }
+.web-st { font-size: 12px; margin-left: 6px; color: var(--wax); white-space: nowrap; }
+.web-st.ok { color: var(--muted); }
+.web-notme { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.web-notme ul { list-style: none; padding: 0; margin: 6px 0 0; }
+
 /* Checklist: postcode question and "Which one?" pickers (Dec 2026) */
 .quiz .postcode-input { display: block; width: 100%; max-width: 260px; margin-top: 12px; padding: 12px 14px; font: inherit; font-size: 17px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm); }
 .quiz .postcode-input::placeholder { text-transform: none; letter-spacing: 0; color: var(--muted); }

@@ -14,6 +14,9 @@
   };
   var STAGE = { signed_up: 'Signed up', checklist: 'Has a checklist', scanned: 'Scanned inbox', in_progress: 'In progress', finished: 'Finished', paused: 'Paused' };
   var REASON = { marriage: 'Marriage', divorce: 'Divorce', other: 'Other' };
+  var SOURCE = { checklist: 'Checklist', scanner: 'Inbox scan', public_scan: 'Old Name Check', admin: 'Us' };
+  var WHO = { we: 'We do it', you: 'Customer does it', cant: 'Can\'t be removed' };
+  var ONC = window.CMNOldNameImport;
   var NATION = { england: 'England', wales: 'Wales', scotland: 'Scotland', ni: 'Northern Ireland' };
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -128,8 +131,11 @@
       html += '<h2>Organisations and steps</h2>' + (live.length ? '' : '<p class="fine">Nothing saved yet.</p>') +
         '<div class="tbl"><table class="admin-table"><thead><tr><th>Organisation or step</th><th>From</th><th>Status</th><th>Since</th><th>How confirmed</th><th>Name in their latest email</th></tr></thead><tbody>' +
         items.map(function (i) {
-          return '<tr><td><b>' + esc(i.title) + '</b>' + (i.org_id && i.org_id !== i.item_key ? '<span class="sub">' + esc(i.org_id) + '</span>' : '') + '</td>' +
-            '<td>' + (i.source === 'scanner' ? 'Inbox scan' : i.source === 'checklist' ? 'Checklist' : 'Us') + '</td>' +
+          var d = i.source === 'public_scan' && i.detail ? i.detail : null;
+          return '<tr><td><b>' + esc(i.title) + '</b>' + (i.org_id && i.org_id !== i.item_key ? '<span class="sub">' + esc(i.org_id) + '</span>' : '') +
+            (d ? '<span class="sub">' + safeLink(d.url, d.page_title || d.url) + '</span><span class="sub">' + esc(WHO[d.who] || '') +
+              (d.confidence === 'possible' ? ' · possible match' : '') + (i.next_step ? ' · ' + esc(i.next_step) : '') + '</span>' : '') + '</td>' +
+            '<td>' + esc(SOURCE[i.source] || i.source) + '</td>' +
             '<td><select data-key="' + esc(i.item_key) + '" aria-label="Status for ' + esc(i.title) + '">' + Object.keys(STATUS).map(function (k) {
               return '<option value="' + k + '"' + (i.status === k ? ' selected' : '') + '>' + STATUS[k] + '</option>';
             }).join('') + '</select></td>' +
@@ -137,6 +143,11 @@
             '<td>' + esc(HOW[i.confirmed_how] || '') + '</td>' +
             '<td>' + (i.name_in_use === 'old' ? '<span class="pill old">Old name</span>' : i.name_in_use === 'new' ? '<span class="pill done">New name</span>' : '') + '</td></tr>';
         }).join('') + '</tbody></table></div>';
+
+      html += '<h2>Add Old Name Check results</h2>' +
+        '<p class="fine">Choose the scan file for this customer: the <code>.json</code> next to the report in <code>business-plans/old-name-check/reports/&lt;id&gt;/</code>. ' +
+        'Weak matches and anything about someone else are left out. Untick anything that isn\'t them. Nothing is added until you press the button. The page text is never saved, only the address, site and what to do.</p>' +
+        '<input type="file" id="onc-file" accept=".json,application/json"><div id="onc-preview"></div>';
 
       if (cl) html += '<h2>Checklist answers</h2><p class="answers">' + esc(describe(cl.answers)) + '<br>Saved ' + esc(when(cl.updated_at)) + ', ' + esc(cl.item_count) + ' steps.</p>';
 
@@ -160,6 +171,7 @@
           return loadList();
         }).catch(fail);
       });
+      $('onc-file').addEventListener('change', function (e) { previewScan(id, items, e.target.files && e.target.files[0]); });
       body.querySelectorAll('select[data-key]').forEach(function (sel) {
         sel.addEventListener('change', function () {
           var s = sel.value;
@@ -170,6 +182,70 @@
         });
       });
     }).catch(fail);
+  }
+
+  /* ---------- Old Name Check results ---------- */
+
+  function safeLink(url, text) {
+    return /^https?:\/\//i.test(url || '') ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer nofollow">' + esc(text) + '</a>' : esc(text);
+  }
+
+  function previewScan(id, items, file) {
+    var out = $('onc-preview');
+    out.innerHTML = '';
+    if (!file) return;
+    if (!ONC) { out.innerHTML = '<p class="error">The import script didn\'t load. Reload the page.</p>'; return; }
+    if (file.size > 5e6) { out.innerHTML = '<p class="error">That file is too big to be a scan file.</p>'; return; }
+    var reader = new FileReader();
+    reader.onload = function () {
+      var scan;
+      try { scan = ONC.readScan(JSON.parse(reader.result)); } catch (err) { scan = { ok: false, error: 'That file isn\'t valid JSON.' }; }
+      if (!scan.ok) { out.innerHTML = '<p class="error">' + esc(scan.error) + '</p>'; return; }
+      Promise.all(scan.offer.map(function (f) { return ONC.keyFor(f.url); })).then(function (keys) {
+        var have = {};
+        items.forEach(function (i) { have[i.item_key] = i; });
+        var gone = ONC.goneSince(items, scan);
+        var fresh = 0;
+        var html = '<p><b>Scan ' + esc(scan.scanId) + ', ' + esc(day(scan.scannedOn)) + ':</b> ' + scan.offer.length + ' to check, ' + scan.skipped + ' left out (weak, someone else, or no usable address).</p>';
+        if (scan.offer.length) {
+          html += '<div class="tbl"><table class="admin-table"><thead><tr><th>Add</th><th>Place</th><th>Who acts</th><th>Match</th></tr></thead><tbody>' +
+            scan.offer.map(function (f, n) {
+              var on = have[keys[n]];
+              if (!on) fresh += 1;
+              return '<tr><td>' + (on ? '<span class="fine">On the list</span>' : '<input type="checkbox" data-onc="' + n + '" checked aria-label="Add ' + esc(f.site) + '">') + '</td>' +
+                '<td><b>' + esc(f.site) + '</b><span class="sub">' + safeLink(f.url, f.page_title || f.url) + '</span><span class="sub">' + esc(f.action) + '</span></td>' +
+                '<td>' + esc(WHO[f.who]) + '</td><td>' + (f.confidence === 'strong' ? 'Strong' : 'Possible (they\'ll be asked "Is this you?")') + (f.priority === 'high' ? '<span class="sub">Shows contact details</span>' : '') + '</td></tr>';
+            }).join('') + '</tbody></table></div>';
+        }
+        if (gone.length) {
+          html += '<p><b>No longer found in this scan:</b> tick to mark them confirmed (by us).</p><ul class="onc-gone">' + gone.map(function (r, n) {
+            return '<li><label><input type="checkbox" data-gone="' + n + '" checked> ' + esc(r.title) + ' <span class="fine">' + esc((r.detail && r.detail.page_title) || '') + '</span></label></li>';
+          }).join('') + '</ul>';
+        }
+        if (!fresh && !gone.length) html += '<p class="fine">Nothing new to add from this file.</p>';
+        else html += '<div class="notes-row"><button type="button" class="ghost-btn" id="onc-add">Save to their list</button><span id="onc-saved" class="fine" role="status"></span></div>';
+        out.innerHTML = html;
+        var btn = $('onc-add');
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+          var rows = [];
+          out.querySelectorAll('input[data-onc]:checked').forEach(function (b) {
+            var n = Number(b.getAttribute('data-onc'));
+            rows.push(ONC.rowFor(id, keys[n], scan.offer[n], scan));
+          });
+          var goneKeys = [];
+          out.querySelectorAll('input[data-gone]:checked').forEach(function (b) { goneKeys.push(gone[Number(b.getAttribute('data-gone'))].item_key); });
+          if (!rows.length && !goneKeys.length) { $('onc-saved').textContent = 'Nothing ticked.'; return; }
+          btn.disabled = true;
+          var jobs = [];
+          /* ignoreDuplicates: a place already on the list keeps its status. */
+          if (rows.length) jobs.push(db().from('progress').upsert(rows, { onConflict: 'user_id,item_key', ignoreDuplicates: true }).then(check));
+          if (goneKeys.length) jobs.push(db().from('progress').update({ status: 'confirmed', confirmed_how: 'staff' }).eq('user_id', id).in('item_key', goneKeys).then(check));
+          Promise.all(jobs).then(function () { return loadList(); }).then(function () { drawDetail(id); }).catch(function (err) { btn.disabled = false; fail(err); });
+        });
+      }).catch(fail);
+    };
+    reader.readAsText(file);
   }
 
   function fact(label, value) { return '<div><b>' + esc(label) + '</b>' + (value ? esc(value) : '<span class="fine">Not given</span>') + '</div>'; }

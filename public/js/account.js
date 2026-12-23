@@ -10,6 +10,7 @@
      CMNAccount.onChange(fn)            fn(user) after sign-in or sign-out
      CMNAccount.mount(el, opts)         draws the sign-in box into el
      CMNAccount.loadChecklist()         -> { answers, rows } or null
+     CMNAccount.loadWebFinds()          -> Old Name Check places on their list
      CMNAccount.saveChecklist(answers, items, ticks)
      CMNAccount.setItem(key, fields)    update one progress row
      CMNAccount.syncScan(state, orgFor) save the inbox scanner's tracker
@@ -168,6 +169,17 @@
     });
   }
 
+  /* ---------- Old Name Check ----------
+     Places where the customer's old name shows up online. We add these from
+     the admin page after checking them (source 'public_scan', keys 'web:...');
+     the customer can only change their status. */
+  function loadWebFinds() {
+    return need().then(function () {
+      return client.from('progress').select('item_key, title, status, status_on, confirmed_how, next_step, detail')
+        .eq('user_id', user.id).eq('source', 'public_scan');
+    }).then(check).then(function (rows) { return rows || []; });
+  }
+
   function setItem(key, fields) {
     return need().then(function () {
       return client.from('progress').update(fields).eq('user_id', user.id).eq('item_key', key);
@@ -288,6 +300,7 @@
     sendLink: sendLink,
     signOut: signOut,
     loadChecklist: loadChecklist,
+    loadWebFinds: loadWebFinds,
     saveChecklist: saveChecklist,
     setItem: setItem,
     syncScan: syncScan,

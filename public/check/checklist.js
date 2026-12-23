@@ -612,6 +612,7 @@
     });
     resultList.innerHTML = html;
     showInbox(items);
+    showWebFinds();
     updateProgress();
     pushSoon();
     if (scroll) { document.getElementById('result-title').focus({ preventScroll: true }); result.scrollIntoView({ block: 'start' }); }
@@ -669,7 +670,91 @@
     }).catch(function () { /* the checklist works without it */ });
   }
 
+  /* ---------- your old name online (Old Name Check) ----------
+     Places where the Old Name Check found the customer's old name. We add them
+     to the customer's account after checking each one, so they only show when
+     signed in. Grouped by who acts: us, the customer, or nobody can remove it. */
+  var WEB_GROUPS = [
+    ['we', 'We\'ll do these for you', 'We\'ll send each request and chase it. You don\'t need to do anything unless we ask.'],
+    ['you', 'Only you can do these', 'These need your own login or your own form. Tick each one when it\'s done.'],
+    ['cant', 'Can\'t be removed, but this helps', 'These usually stay online. Tick each one once you\'ve done what you can.']
+  ];
+  var WEB_ACTION = {
+    broker: 'We\'ll ask them to remove your details, with their opt-out form or a UK GDPR erasure request.',
+    wedding: 'We\'ll ask the site to update the page or take it down.',
+    work: 'We\'ll ask the organisation to update your name or remove it.',
+    other: 'We\'ll check the page, then ask the site to update it or take it down.',
+    social: 'Change the name on your profile, and check your relationship status and old photo albums. This needs your login.',
+    regulator: 'Use the register\'s own name change form. We can prepare it for you.',
+    companies_house: 'If you\'re still a director or officer, the company tells Companies House your new name. Old filings stay on the public record.',
+    reviews: 'Change the display name in your account. If you can\'t, tell us and we\'ll ask the site.',
+    news: 'News pages usually stay as they are. We can ask Google to stop showing the result in searches for your name.'
+  };
+  var WEB_STATUS = { to_do: 'Not started yet', asked: 'Asked, waiting for a reply', done: 'Done', confirmed: 'Done' };
+  var webRun = 0;
+  function showWebFinds() {
+    var run = ++webRun;
+    if (!window.CMNAccount) return;
+    CMNAccount.ready.then(function (u) { return u ? CMNAccount.loadWebFinds() : []; }).then(function (rows) {
+      if (run !== webRun) return;
+      var old = document.getElementById('web-finds');
+      if (old) old.parentNode.removeChild(old);
+      rows = (rows || []).filter(function (r) { return r.detail && /^https?:\/\//i.test(r.detail.url || ''); });
+      if (!rows.length) return;
+      var mine = rows.filter(function (r) { return r.status !== 'not_needed'; });
+      var notMe = rows.filter(function (r) { return r.status === 'not_needed'; });
+      var dates = rows.map(function (r) { return r.detail.scanned_on || ''; }).sort();
+      var last = dates[dates.length - 1];
+      var html = '<h3>Your old name online</h3><p class="phase-blurb">From your Old Name Check' +
+        (last ? ' on ' + esc(new Date(last).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })) : '') +
+        '. These are places where your old name still shows up. If one isn\'t you, press "Not me" and we\'ll leave it.</p>';
+      WEB_GROUPS.forEach(function (g) {
+        var list = mine.filter(function (r) { return r.detail.who === g[0]; });
+        if (!list.length) return;
+        list.sort(function (a, b) { return (a.detail.confidence === 'possible') - (b.detail.confidence === 'possible') || a.title.localeCompare(b.title); });
+        html += '<h4 class="web-h">' + g[1] + '</h4><p class="phase-blurb">' + g[2] + '</p><ul class="web-list">' + list.map(function (r) {
+          var d = r.detail, done = r.status === 'done' || r.status === 'confirmed', k = esc(r.item_key);
+          var box = g[0] === 'we'
+            ? '<span class="web-st' + (done ? ' ok' : '') + '">' + esc(WEB_STATUS[r.status] || '') + '</span>'
+            : '<input type="checkbox" id="w-' + k + '" data-web="' + k + '"' + (done ? ' checked' : '') + '>';
+          return '<li class="todo-item web-item' + (done ? ' done' : '') + (g[0] === 'we' ? ' ours' : '') + '">' + (g[0] === 'we' ? '' : box) +
+            '<div>' + (g[0] === 'we' ? '<b>' + esc(r.title) + '</b> ' + box : '<label for="w-' + k + '"><b>' + esc(r.title) + '</b></label>') +
+            (d.confidence === 'possible' && !done ? ' <span class="tag">Is this you?</span>' : '') +
+            '<p><a href="' + esc(d.url) + '" target="_blank" rel="noopener noreferrer nofollow">' + esc(d.page_title || d.url) + '</a></p>' +
+            '<p>' + esc(WEB_ACTION[d.category] || r.next_step || '') + '</p>' +
+            (done ? '' : '<button type="button" class="link-btn" data-web-notme="' + k + '">Not me</button>') + '</div></li>';
+        }).join('') + '</ul>';
+      });
+      if (notMe.length) {
+        html += '<details class="web-notme"><summary>' + notMe.length + ' marked as not you</summary><ul>' + notMe.map(function (r) {
+          return '<li>' + esc(r.title) + ' <button type="button" class="link-btn" data-web-undo="' + esc(r.item_key) + '">It is me</button></li>';
+        }).join('') + '</ul></details>';
+      }
+      var sec = document.createElement('section');
+      sec.className = 'phase web-finds';
+      sec.id = 'web-finds';
+      sec.innerHTML = html;
+      document.getElementById('result-list').appendChild(sec);
+    }).catch(function () { /* the checklist works without it */ });
+  }
+  function setWeb(key, fields) {
+    CMNAccount.setItem(key, fields).then(showWebFinds, showWebFinds);
+  }
+  document.getElementById('result-list').addEventListener('click', function (e) {
+    var t = e.target;
+    var k = t.getAttribute && (t.getAttribute('data-web-notme') || t.getAttribute('data-web-undo'));
+    if (!k) return;
+    t.disabled = true;
+    setWeb(k, t.hasAttribute('data-web-notme') ? { status: 'not_needed' } : { status: 'to_do', confirmed_how: null });
+  });
+
   document.getElementById('result-list').addEventListener('change', function (e) {
+    var web = e.target.getAttribute('data-web');
+    if (web) {
+      e.target.closest('.web-item').classList.toggle('done', e.target.checked);
+      setWeb(web, e.target.checked ? { status: 'done', confirmed_how: 'ticked' } : { status: 'to_do', confirmed_how: null });
+      return;
+    }
     var pick = e.target.getAttribute('data-pick');
     if (pick && state.answers) {
       state.answers.picks = state.answers.picks || {};
@@ -692,7 +777,7 @@
     pushSoon();
   });
   function updateProgress() {
-    var boxes = document.querySelectorAll('#result-list .todo-item > input[type="checkbox"]');
+    var boxes = document.querySelectorAll('#result-list .todo-item:not(.web-item) > input[type="checkbox"]');
     var done = Array.prototype.filter.call(boxes, function (b) { return b.checked; }).length;
     document.getElementById('result-progress').textContent = done + ' of ' + boxes.length + ' done';
     document.getElementById('result-bar').style.width = (boxes.length ? Math.round(done / boxes.length * 100) : 0) + '%';
@@ -747,7 +832,7 @@
     emailForm.nation.value = a.nation || '';
     emailForm.wedding_date.value = a.wedding || '';
     emailForm.list_date.value = new Date().toISOString().slice(0, 10);
-    emailForm.item_count.value = document.querySelectorAll('#result-list .todo-item').length;
+    emailForm.item_count.value = document.querySelectorAll('#result-list .todo-item:not(.web-item)').length;
     emailForm.list_link.value = listLink();
     var btn = emailForm.querySelector('button[type="submit"]');
     btn.disabled = true;
@@ -785,7 +870,7 @@
     try {
       sessionStorage.setItem('cmn-from-checklist', JSON.stringify({
         answers: describe(a), reason: a.reason || '', nation: a.nation || '', stage: a.stage || '',
-        wedding: a.wedding || '', items: document.querySelectorAll('#result-list .todo-item').length
+        wedding: a.wedding || '', items: document.querySelectorAll('#result-list .todo-item:not(.web-item)').length
       }));
     } catch (err) { /* ignore */ }
   }

@@ -6,6 +6,8 @@ Customers can sign in with an emailed link (no password) to save their checklist
 |---|---|
 | `supabase/schema.sql` | Tables, security rules (row level security), triggers and the admin view. Run in the Supabase SQL editor; safe to run again |
 | `supabase/2026-12-security-fixes.sql` | One-off change for projects set up before Dec 2026: moves admin notes into `admin_notes` and hides email-matched payments from customers. Run once after `payments.sql`; safe to run again |
+| `supabase/2026-12-old-name-check.sql` | One-off change for projects set up before Dec 2026: lets Old Name Check results go on a customer's list (progress `source` `public_scan`, new `detail` column, only admins can add them). Run once; safe to run again |
+| `admin/old-name-import.js` | Turns an Old Name Check scan file into rows for the customer's list (tests in `admin/tests/`) |
 | `js/account-config.js` | Supabase project address and publishable key (both public by design), and `publicSignIn`: while `false`, the checklist's sign-in box only shows on deploy previews and localhost |
 | `js/account.js` | Sign-in box, and saving the checklist and scanner to the database |
 | `js/vendor/supabase-2.118.0.js` | Supabase's browser library (copied from npm so pages with a strict security policy can load it from this site) |
@@ -44,6 +46,18 @@ Done means the customer says so. Confirmed means there's evidence (an email, the
 ## The inbox scanner
 
 `CMNAccount.syncScan(state, orgFor)` saves the scanner's tracker (one row per organisation; never email text). The scanner page (`/scan/`, PR #8) needs a few small changes to use it: load `/js/account-config.js` and `/js/account.js`, call `CMNAccount.syncScan(state, org)` in its `save()`, add a `<div id="acct-box" class="acct-box">` mounted with `CMNAccount.mount`, and add `https://*.supabase.co` to `connect-src` in its security policy.
+
+## Old Name Check results
+
+The Old Name Check (public scan of the old name) is run by hand from `business-plans/old-name-check/tooling/` and writes `reports/<id>/<date>.json`. To put the results on the customer's list:
+
+1. Open the customer in `/admin/`, scroll to **Add Old Name Check results** and choose that `.json` file.
+2. Weak matches (name only), anything about someone else, and for a common name anything short of a strong match, are already left out. Untick anything else that isn't them, then press **Save to their list**.
+3. A later scan of the same customer adds only new places (ones already on the list keep their status) and offers to mark places that have disappeared as confirmed.
+
+Each place becomes a `progress` row with `source` `public_scan`, `item_key` `web:<16 hex characters of the address>`, `title` the site, `next_step` the action from the scan, and `detail` = `{ url, site, page_title, category, who, confidence, priority, scanned_on, scan_id }`. `who` is `we` (we send the request), `you` (needs the customer's own login or form) or `cant` (usually can't be removed). The page text is never saved.
+
+Signed-in customers see them on `/check/` under **Your old name online**, grouped by `who`. They can tick their own ones, and press **Not me** (status `not_needed`) on any of them. They can't add places or change what a place says: the database refuses that (`progress_before` in `schema.sql`).
 
 ## Backups
 
