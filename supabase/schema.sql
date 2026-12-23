@@ -141,8 +141,9 @@ create policy "admins read checklists" on public.checklists
 -- ---------------------------------------------------------------------------
 -- item_key is how the website names the item:
 --   checklist steps use their checklist id (e.g. 'passport', 'bank-hsbc', 'energy')
---   scanner organisations use the catalogue id (e.g. 'hm-passport-office', 'monzo')
---   organisations the scanner found outside the catalogue use 'x-<domain>' (org_id is null)
+--   scanner organisations use 'scan:' + the catalogue id (e.g. 'scan:hm-passport-office',
+--   'scan:hmrc'); the prefix stops them overwriting a checklist step with the same id
+--   organisations the scanner found outside the catalogue use 'scan:x-<domain>' (org_id is null)
 -- org_id links to the catalogue when we know the organisation, so the same
 -- organisation found by the checklist and the scanner can be shown together.
 create table if not exists public.progress (

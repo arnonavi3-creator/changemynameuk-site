@@ -7,9 +7,8 @@
 window.CMN_SUPABASE = {
   url: 'https://tgsoricyjpvtaqgewfip.supabase.co',
   key: 'sb_publishable_v4jfXPCJhIcs4sCGroF2hg_s_kzZ9AK',
-  /* false = the "Save your checklist" box only shows on deploy previews and
-     localhost, not on the live site. Set to true once sign-in emails go
-     through our own sender (Resend) and the ICO registration is done.
-     The admin page works either way. */
-  publicSignIn: false
+  /* true = the "Save your checklist" / "Save your tracker" sign-in box shows
+     on the live site (on since 23 Dec 2026). false = it only shows on deploy
+     previews and localhost. The admin page works either way. */
+  publicSignIn: true
 };
