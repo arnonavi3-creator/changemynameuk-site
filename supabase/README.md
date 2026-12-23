@@ -6,6 +6,8 @@ Customers can sign in with an emailed link (no password) to save their checklist
 |---|---|
 | `supabase/schema.sql` | Tables, security rules (row level security), triggers and the admin view. Run in the Supabase SQL editor; safe to run again |
 | `supabase/2026-12-security-fixes.sql` | One-off change for projects set up before Dec 2026: moves admin notes into `admin_notes` and hides email-matched payments from customers. Run once after `payments.sql`; safe to run again |
+| `supabase/2026-12-old-name-check.sql` | One-off change for projects set up before Dec 2026: new sources `public_scan` and `customer_message`, new status `held`, new `detail` column, and only admins can add public scan rows. Run once; safe to run again |
+| `admin/old-name-import.js` | Turns a public scan file into one row per confirmed organisation (tests in `admin/tests/`) |
 | `js/account-config.js` | Supabase project address and publishable key (both public by design), and `publicSignIn`: while `false`, the checklist's sign-in box only shows on deploy previews and localhost |
 | `js/account.js` | Sign-in box, and saving the checklist and scanner to the database |
 | `js/vendor/supabase-2.118.0.js` | Supabase's browser library (copied from npm so pages with a strict security policy can load it from this site) |
@@ -44,6 +46,24 @@ Done means the customer says so. Confirmed means there's evidence (an email, the
 ## The inbox scanner
 
 `CMNAccount.syncScan(state, orgFor)` saves the scanner's tracker (one row per organisation; never email text). The scanner page (`/scan/`, PR #8) needs a few small changes to use it: load `/js/account-config.js` and `/js/account.js`, call `CMNAccount.syncScan(state, org)` in its `save()`, add a `<div id="acct-box" class="acct-box">` mounted with `CMNAccount.mount`, and add `https://*.supabase.co` to `connect-src` in its security policy.
+
+## Where each change comes from
+
+Every row in `progress` has a `source`: `checklist` (the /check/ questionnaire), `scanner` (inbox scan), `public_scan` (an organisation where the public scan found the old name), `customer_message` (a text or a photo of a letter the customer sent; the label is ready, the intake isn't built) or `admin` (we added it). The admin page shows it in the **From** column, and when the same organisation (`org_id`) was found more than one way, "Also: ...".
+
+## Public scan (Old Name Check) results
+
+The scan is run by hand from `business-plans/old-name-check/tooling/` and writes `reports/<id>/<date>.json` and `.html`. Those files hold Brave's search results, which Brave's API terms (3(b)) don't let us keep, so they only last for the review.
+
+1. Open the customer in `/admin/`, scroll to **Add public scan results** and choose the `.json` file. It's read in the browser and never uploaded.
+2. Results are grouped by organisation. Weak matches, anything about someone else, and for a common name anything short of a strong match are already left out. Open each page and tick **It's them** only for pages that really are them. If the page itself shows something private (religion, sexuality, health, a court case), also tick **Shows something private**.
+3. Press **Save to their list**. Each organisation with a ticked page becomes one row (`source` `public_scan`, `item_key` `web:<catalogue id or site>`), with `next_step` the action and `detail` = `{ site, category, who, pages: [{ url, shows, confirmed_on, sensitive? }], found_on, last_scan_on, scan_id }`. `who` is `we`, `you` or `cant`. `shows` is our own words, built from what matched ("old name, town and employer"), never the private detail itself. The page's title and text are never saved.
+4. Private pages go in a separate row (`web:<...>:held`) with status `held`. Nothing is sent until the customer says yes on /check/ (status goes to `to_do`) or no (`not_needed`).
+5. Delete the scan files: `python3 old_name_check.py --done <id>` (and `--purge` deletes anything older than a day).
+
+A later scan of the same customer keeps each organisation's status and earlier pages, adds new pages, and offers to mark organisations whose pages have all gone as confirmed.
+
+Signed-in customers see the results on `/check/` under **Your old name online**: pages waiting for their yes first, then grouped by who acts, each tagged "Public scan" and, where the organisation is also a checklist step, "Also on your checklist", with "Also found online" under that step. They can tick their own ones and press **Not me**. They can't add rows or change what a row says: the database refuses that (`progress_before` in `schema.sql`).
 
 ## Backups
 
