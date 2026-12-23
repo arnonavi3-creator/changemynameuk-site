@@ -620,16 +620,26 @@
 
   /* ---------- organisations found by the inbox scanner ----------
      The scanner (/scan/) keeps its findings in this browser under cmn-scan-v1.
+     If this browser never ran the scan but the visitor is signed in, we use the
+     tracker saved to their account instead (CMNAccount.loadScan).
      Its catalogue says which checklist step each organisation belongs to
      (organisation.item, in order of preference), so we list them under that step. */
-  function showInbox(items) {
+  var inboxRun = 0;
+  function findScan() {
     var scan;
     try { scan = JSON.parse(localStorage.getItem('cmn-scan-v1')); } catch (e) { scan = null; }
-    if (!scan || !scan.orgs) return;
-    var ids = Object.keys(scan.orgs).filter(function (id) { var s = scan.orgs[id]; return s.kept && !s.hidden; });
-    if (!ids.length) return;
-    fetch('/scan/catalogue.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (cat) {
-      if (!cat) return;
+    if (scan && scan.orgs && Object.keys(scan.orgs).length) return Promise.resolve(scan);
+    if (!window.CMNAccount) return Promise.resolve(null);
+    return CMNAccount.ready.then(function (u) { return u ? CMNAccount.loadScan() : null; });
+  }
+  function showInbox(items) {
+    var run = ++inboxRun;
+    Promise.all([findScan(), fetch('/scan/catalogue.json').then(function (r) { return r.ok ? r.json() : null; })]).then(function (got) {
+      var scan = got[0], cat = got[1];
+      /* A newer render has replaced the list since we started. */
+      if (run !== inboxRun || !cat || !scan || !scan.orgs) return;
+      var ids = Object.keys(scan.orgs).filter(function (id) { var s = scan.orgs[id]; return s.kept && !s.hidden; });
+      if (!ids.length) return;
       var byId = {};
       (cat.organisations || []).forEach(function (o) { byId[o.id] = o; });
       Object.keys(scan.custom || {}).forEach(function (k) { byId[k] = scan.custom[k]; });
