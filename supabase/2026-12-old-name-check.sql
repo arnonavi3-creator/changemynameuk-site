@@ -1,21 +1,28 @@
--- Change My Name UK: Old Name Check results in the customer's list (Dec 2026)
+-- Change My Name UK: public scan organisations on the customer's change list (Dec 2026)
 --
 -- Run once in Supabase: SQL Editor > New query > paste all of this > Run.
 -- Safe to run again. Needs schema.sql and 2026-12-security-fixes.sql first.
 -- (schema.sql already has all of this for a new project.)
 --
--- 1. progress rows can come from the Old Name Check (source 'public_scan'),
---    with a detail column for the web address, site and who acts on it.
+-- 1. progress rows can come from the public scan (source 'public_scan', one row
+--    per organisation, with a detail column for who acts and the pages we
+--    confirmed) or from a customer's text or photo (source 'customer_message').
 -- 2. Only admins can add those rows. A customer can tick them or say "not me",
 --    but can't add them or change what they say.
--- 3. The admin list counts them.
+-- 3. A new status, held, for a page that may show something private: nothing is
+--    sent until the customer says yes.
+-- 4. The admin list counts them.
 
 begin;
 
 alter table public.progress add column if not exists detail jsonb;
 alter table public.progress drop constraint if exists progress_source_check;
 alter table public.progress add constraint progress_source_check
-  check (source in ('checklist', 'scanner', 'admin', 'public_scan'));
+  check (source in ('checklist', 'scanner', 'admin', 'public_scan', 'customer_message'));
+-- held: a page that may show something private. Nothing is sent until she says yes.
+alter table public.progress drop constraint if exists progress_status_check;
+alter table public.progress add constraint progress_status_check
+  check (status in ('to_do', 'asked', 'done', 'confirmed', 'not_needed', 'held'));
 
 create or replace function public.progress_before()
 returns trigger language plpgsql as $$
@@ -25,19 +32,19 @@ begin
     -- Keep a date the website sent (e.g. the date of a confirmation email), else now.
     if new.status_on is not distinct from old.status_on then new.status_on := now(); end if;
   end if;
-  if new.status in ('to_do', 'asked', 'not_needed') then new.confirmed_how := null; end if;
+  if new.status in ('to_do', 'asked', 'not_needed', 'held') then new.confirmed_how := null; end if;
   -- A customer can't claim a confirmation method only staff can set.
   if not public.is_admin() and new.confirmed_how in ('reply_from_org', 'staff')
      and (tg_op = 'INSERT' or new.confirmed_how is distinct from old.confirmed_how) then
     new.confirmed_how := 'ticked';
   end if;
-  -- Old Name Check results are added by us after we've checked them. A customer
+  -- Public scan results are added by us after we've checked them. A customer
   -- can tick them or say "not me" (status), but can't add them or change what
   -- they say. The detail column is ours on every row.
   if not public.is_admin() and current_user in ('authenticated', 'anon') then
     if tg_op = 'INSERT' then
       if new.source = 'public_scan' then
-        raise exception 'Only staff can add Old Name Check results' using errcode = '42501';
+        raise exception 'Only staff can add public scan results' using errcode = '42501';
       end if;
       new.detail := null;
     else

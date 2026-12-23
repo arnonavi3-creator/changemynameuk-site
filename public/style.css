@@ -695,6 +695,10 @@ header.site-centered .main-nav { font-size: 18px; }
 .web-st.ok { color: var(--muted); }
 .web-notme { margin-top: 8px; font-size: 14px; color: var(--muted); }
 .web-notme ul { list-style: none; padding: 0; margin: 6px 0 0; }
+.web-pages { list-style: none; margin: 6px 0 0; padding: 0; font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
+.web-shows { color: var(--muted); }
+a.tag.web-step { text-decoration: none; }
+.web-held { margin-bottom: 8px; }
 
 /* Checklist: postcode question and "Which one?" pickers (Dec 2026) */
 .quiz .postcode-input { display: block; width: 100%; max-width: 260px; margin-top: 12px; padding: 12px 14px; font: inherit; font-size: 17px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm); }
