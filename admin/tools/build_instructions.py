@@ -36,9 +36,24 @@ def host(url):
 #   -> the customer; an email or a letter -> us; not checked yet -> we're checking.
 # Each method is judged on its own. Any method we can do by email or letter without
 # originals makes it ours. A checked method where the details don't settle it (no
-# channel recorded) counts as checking. Phone and chat need the customer on the line.
+# channel recorded) counts as checking.
+# Phone (Avi, 24 Dec): if we can call and no customer identification is needed, it's
+# ours; if they identify the customer (security questions, ID, account holder only),
+# it's the customer's; if our records don't say, we're checking.
 US_CHANNELS = {'email', 'post'}
-CUSTOMER_CHANNELS = {'online', 'online form', 'online upload', 'app', 'account settings', 'branch', 'in person', 'phone', 'chat'}
+CUSTOMER_CHANNELS = {'online', 'online form', 'online upload', 'app', 'account settings', 'branch', 'in person', 'chat'}
+PHONE_ID = re.compile(r'secur(ity|e) (question|check)|verif|identif|identity|account holder|passcode|password|photo id|approved id|speak to (the )?(account holder|customer|member|policyholder)|must call', re.I)
+PHONE_NO_ID = re.compile(r'no (id|identification|security)( (check|question)s?)? (is )?(needed|required)|anyone can call|on (their|your) behalf', re.I)
+
+
+def phone_id(m):
+    """'yes' if the call needs the customer identified, 'no' if not, None if our records don't say."""
+    text = ' '.join(str(m.get(k) or '') for k in ('proof', 'notes', 'form'))
+    if PHONE_NO_ID.search(text):
+        return 'no'
+    if PHONE_ID.search(text):
+        return 'yes'
+    return None
 ORIGINALS = re.compile(r'\boriginal (marriage |civil partnership |birth )?(certificate|document|deed|decree|final order)s?\b|\boriginals\b', re.I)
 
 
@@ -59,10 +74,16 @@ def method_who(m):
         return 'customer', 'needs original documents'
     if ch & US_CHANNELS:
         return 'us', 'by ' + ' or '.join(sorted(ch & US_CHANNELS, key=['email', 'post'].index)).replace('post', 'letter')
+    if 'phone' in ch:
+        if m.get('pid') == 'no':
+            return 'us', 'by phone, no customer identification needed'
+        if m.get('pid') is None:
+            return 'checking', 'by phone: we don\'t know yet if they need to identify the customer'
     reason = {'branch': 'in a branch', 'in person': 'in person', 'app': 'in their app', 'online': 'in their online account',
               'account settings': 'in their online account', 'online form': 'through their online form',
-              'online upload': 'by uploading documents to their account', 'phone': 'by phone', 'chat': 'by chat'}
-    return 'customer', 'only ' + ' or '.join(reason.get(c, c) for c in sorted(ch & CUSTOMER_CHANNELS) or sorted(ch))
+              'online upload': 'by uploading documents to their account', 'phone': 'by phone, and they identify the customer',
+              'chat': 'by chat'}
+    return 'customer', 'only ' + ' or '.join(reason.get(c, c) for c in sorted(ch))
 
 
 def who_does_it(out):
@@ -72,9 +93,11 @@ def who_does_it(out):
     for w, r in judged:
         if w == 'us':
             return w, r
-    for w, r in judged:
-        if w == 'customer':
-            return w, r
+    # A route that might be ours (a phone call we're still checking) beats a customer-only one.
+    for want in ('checking', 'customer'):
+        for w, r in judged:
+            if w == want:
+                return w, r
     return judged[0]
 
 
@@ -103,6 +126,10 @@ def org_out(o):
             mm['orig'] = 1
         if m.get('certified_copy_ok') is True:
             mm['cert'] = 1
+        if 'phone' in (m.get('channels') or []):
+            pid = phone_id(m)
+            if pid:
+                mm['pid'] = pid
         if m.get('scan_ok') in ('yes', 'no', 'not_needed'):
             mm['sc'] = m['scan_ok']
         ms.append(mm)
@@ -126,6 +153,8 @@ def main(argv):
     print('wrote', dest, dest.stat().st_size, 'bytes,', len(orgs), 'organisations,', checked, 'checked')
     from collections import Counter
     print('who does it:', dict(Counter(o['w'] for o in orgs.values())))
+    phone = [o for o in orgs.values() if any('phone' in m['c'] for m in o.get('m', []))]
+    print('with a phone route:', len(phone), dict(Counter(o['w'] for o in phone)))
     return 0
 
 
