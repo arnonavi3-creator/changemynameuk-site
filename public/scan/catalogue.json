@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_on": "2026-12-17",
+ "generated_on": "2026-12-24",
  "sample": false,
  "phases": {
   "1": "Identity documents",
@@ -1595,6 +1595,27 @@
    ]
   },
   {
+   "id": "bath-bs",
+   "name": "Bath Building Society",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "bathbuildingsociety.co.uk",
+    "bibs.co.uk"
+   ]
+  },
+  {
    "id": "benenden",
    "name": "Benenden Health",
    "category": "health",
@@ -2487,6 +2508,26 @@
    ]
   },
   {
+   "id": "darlington-bs",
+   "name": "Darlington Building Society",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "darlington.co.uk"
+   ]
+  },
+  {
    "id": "denplan",
    "name": "Denplan (dental payment plans)",
    "category": "health",
@@ -2543,6 +2584,26 @@
    ],
    "domains": [
     "dvsa.gov.uk"
+   ]
+  },
+  {
+   "id": "earl-shilton-bs",
+   "name": "Earl Shilton Building Society",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "esbs.co.uk"
    ]
   },
   {
@@ -2811,6 +2872,26 @@
    ],
    "domains": [
     "freetrade.io"
+   ]
+  },
+  {
+   "id": "furness-bs",
+   "name": "Furness Building Society",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "furnessbs.co.uk"
    ]
   },
   {
@@ -3088,6 +3169,26 @@
    ]
   },
   {
+   "id": "hanley-bs",
+   "name": "Hanley Economic Building Society",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "thehanley.co.uk"
+   ]
+  },
+  {
    "id": "hargreaves-lansdown",
    "name": "Hargreaves Lansdown",
    "category": "investments",
@@ -3104,6 +3205,26 @@
    ],
    "domains": [
     "hl.co.uk"
+   ]
+  },
+  {
+   "id": "harpenden-bs",
+   "name": "Harpenden Building Society",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "harpendenbs.co.uk"
    ]
   },
   {
@@ -3144,6 +3265,26 @@
    ],
    "domains": [
     "hcpc-uk.org"
+   ]
+  },
+  {
+   "id": "hinckley-rugby-bs",
+   "name": "Hinckley & Rugby Building Society",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "hrbs.co.uk"
    ]
   },
   {
@@ -3643,6 +3784,26 @@
    ]
   },
   {
+   "id": "leek-bs",
+   "name": "Leek Building Society",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "leekbs.co.uk"
+   ]
+  },
+  {
    "id": "legal-general-life",
    "name": "Legal & General (life insurance)",
    "category": "insurance",
@@ -3903,6 +4064,26 @@
    ]
   },
   {
+   "id": "market-harborough-bs",
+   "name": "Market Harborough Building Society",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "mhbs.co.uk"
+   ]
+  },
+  {
    "id": "marsden-bs",
    "name": "Marsden Building Society",
    "category": "banking",
@@ -3940,6 +4121,26 @@
    ],
    "domains": [
     "mbna.co.uk"
+   ]
+  },
+  {
+   "id": "melton-bs",
+   "name": "Melton Building Society",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "themelton.co.uk"
    ]
   },
   {
@@ -6061,6 +6262,26 @@
    ],
    "domains": [
     "vanquis.co.uk"
+   ]
+  },
+  {
+   "id": "vernon-bs",
+   "name": "Vernon Building Society",
+   "category": "banking",
+   "phase": 3,
+   "priority": "recommended",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "bank-otherbank",
+    "bank-appbank"
+   ],
+   "domains": [
+    "thevernon.co.uk"
    ]
   },
   {
@@ -8696,6 +8917,26 @@
    ]
   },
   {
+   "id": "halfords",
+   "name": "Halfords (account and Motoring Club)",
+   "category": "retail",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "halfords.com"
+   ]
+  },
+  {
    "id": "hellofresh",
    "name": "HelloFresh",
    "category": "retail",
@@ -9576,6 +9817,26 @@
    ],
    "domains": [
     "rhs.org.uk"
+   ]
+  },
+  {
+   "id": "rnli",
+   "name": "RNLI",
+   "category": "memberships",
+   "phase": 5,
+   "priority": "optional",
+   "nations": [
+    "E",
+    "W",
+    "S",
+    "NI"
+   ],
+   "item": [
+    "subs",
+    "online"
+   ],
+   "domains": [
+    "rnli.org"
    ]
   },
   {
