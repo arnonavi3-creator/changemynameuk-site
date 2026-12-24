@@ -64,3 +64,13 @@
 .new-orgs { white-space: pre-wrap; font-size: 13px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 10px 12px; }
 @media (max-width: 767px) { .howto dl { grid-template-columns: 1fr; } .howto dt { margin-top: 4px; } }
 .admin-tools .inline-check input { flex: none; width: auto; padding: 0; }
+.add-preview p { margin: 6px 0; font-size: 14px; }
+.add-preview .warn, .warn { color: var(--error); }
+.list-table select { font-size: 14px; padding: 6px 8px; font-weight: 600; }
+.list-table select.who-us { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+.list-table select.who-customer { color: var(--wax); border-color: var(--wax); }
+.list-table select.who-none { color: var(--muted); }
+.list-table td:last-child { max-width: 380px; }
+.who-counts { font-weight: 600; font-size: 15px; margin: 4px 0 8px; }
+.ghost-btn.danger { color: var(--error); border-color: var(--error); }
+#fix-count, .add-list textarea { margin-bottom: 4px; }

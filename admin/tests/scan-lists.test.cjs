@@ -52,3 +52,19 @@ test('dates read the British way, form links are links', () => {
   assert.equal(SL.ukDate('2026-11-17'), '17 Nov 2026');
   assert.match(SL.instructions({ n: 'x', s: 'checked', d: '2026-10-24', m: [{ c: ['post'], f: 'https://example.com/form.pdf' }] }), /Checked 24 Oct 2026[\s\S]*Download the form/);
 });
+
+test('readPaste copes with lost line breaks, the New Organisations label, and spots a cut-off paste', () => {
+  const r = SL.readPaste('Organisations Riverside Dental (riversidedental.co.uk): old name, "Jane Doe-Smith" Airbnb (airbnb.com): not sure Amazon (and Prime) (amazon.co.uk): not sure Example Theatre (exampletheatre.it): old name, "Jane Doe-Smith"New Organisationsriversidedental.co.uk | Riverside Dental exampletheatre.it | Example Theatre northbakery.com | North Bakery shopsample.com | SS');
+  assert.deepEqual(r.items.map((i) => [i.name, i.domain, i.name_used, i.greeting]), [
+    ['Riverside Dental', 'riversidedental.co.uk', 'old name', 'Jane Doe-Smith'],
+    ['Airbnb', 'airbnb.com', 'not sure', ''],
+    ['Amazon (and Prime)', 'amazon.co.uk', 'not sure', ''],
+    ['Example Theatre', 'exampletheatre.it', 'old name', 'Jane Doe-Smith']]);
+  assert.equal(r.newOrgs.split('\n').length, 4);
+  assert.equal(r.newOrgs.split('\n')[2], 'northbakery.com | North Bakery');
+  assert.equal(r.warnings.length, 1);
+  assert.match(r.warnings[0], /2 of the new organisations .*cut short/);
+  assert.match(SL.readPaste('Barclays (barclays.co.uk): old name', '', '3').warnings[0], /Netlify says 3/);
+  assert.equal(SL.readPaste('Barclays (barclays.co.uk): old name\nHMRC: not sure').warnings.length, 0);
+  assert.match(SL.readPaste('Barclays (barclays.co.uk): old name, "Dear Mrs Sm…').warnings.join(' '), /cut short|not sure/);
+});
