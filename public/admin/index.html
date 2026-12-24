@@ -48,11 +48,13 @@
         <label>Old surname <input type="text" id="add-old" autocomplete="off"></label>
         <label>New surname <input type="text" id="add-new" autocomplete="off"></label>
         <label>Sent on <input type="date" id="add-date"></label>
+        <label>Count (from the entry, optional) <input type="number" id="add-count" min="1" max="500"></label>
       </div>
-      <label for="add-orgs">Organisations (one per line, as in the Netlify entry)</label>
+      <label for="add-orgs">Organisations (open the entry in Netlify first: the list view cuts long entries short)</label>
       <textarea id="add-orgs" rows="8" placeholder='Barclays (barclays.co.uk): old name, "Dear Mrs Smith"'></textarea>
-      <label for="add-new-orgs">New organisations (optional, "domain | name" per line)</label>
+      <label for="add-new-orgs">New organisations (optional: "domain | name". Also found if pasted into the box above)</label>
       <textarea id="add-new-orgs" rows="3"></textarea>
+      <div id="add-preview" class="add-preview" role="status"></div>
       <div class="notes-row"><button type="button" class="ghost-btn" id="add-list">Add this list</button><span id="add-status" class="fine" role="status"></span></div>
     </details>
 

@@ -53,22 +53,66 @@
     return byName && byName.length === 1 ? byName[0] : null;
   }
 
-  /* One line per organisation, as the scanner's helpLine() wrote it:
+  /* An old Netlify "scan-results" entry, pasted in. The organisations field has one
+     entry per organisation, as the scanner's helpLine() wrote it:
        Name (domain.co.uk): old name, "Dear Mrs Taylor"
        Name: not sure
-     Lines that don't fit are kept with "not sure", so nothing is dropped. */
-  var LINE = /^(.*?)(?:\s+\(([a-z0-9.-]+\.[a-z]{2,})\))?\s*:\s*(old name|new name|not sure)(?:\s*,\s*"(.*)")?\s*$/i;
-  function parsePasted(text) {
-    return String(text || '').split(/\r?\n/).map(function (l) { return l.replace(/^\s*[-*•]\s*/, '').trim(); }).filter(Boolean).slice(0, 500).map(function (l) {
-      var m = l.match(LINE);
-      if (!m) return { id: '', name: l.slice(0, 160), domain: '', platform: false, name_used: 'not sure', greeting: '' };
-      var name = m[1].trim();
-      return {
+     Copying from Netlify often loses the line breaks and brings the field labels
+     ("Organisations", "New Organisations") with it, so entries are found by their
+     shape, not by lines. Text that doesn't fit is kept with "not sure", so nothing
+     is dropped. Returns { items, newOrgs, warnings }. */
+  var ENTRY = /(.+?)(?:\s+\(([a-z0-9-]+(?:\.[a-z0-9-]+)+)\))?\s*:\s*(old name|new name|not sure)(?:\s*,\s*"([^"\n]*)")?/gi;
+  var NEW_LABEL = /new[\s_-]*organisations?\s*:?/i;
+  var PAIR = /([a-z0-9-]+(?:\.[a-z0-9-]+)+)\s*\|\s*(.+?)(?=\s+[a-z0-9-]+(?:\.[a-z0-9-]+)+\s*\||\s*$)/gi;
+
+  function oddItem(text) {
+    var name = String(text).replace(/^[\s\-*•,;]+|[\s,;]+$/g, '');
+    return name ? { id: '', name: name.slice(0, 160), domain: '', platform: false, name_used: 'not sure', greeting: '' } : null;
+  }
+
+  function readPaste(text, newOrgsText, expected) {
+    var t = String(text || '').replace(/\r/g, '');
+    var newPart = '';
+    var cut = t.search(NEW_LABEL);
+    if (cut !== -1) { newPart = t.slice(cut).replace(NEW_LABEL, ''); t = t.slice(0, cut); }
+    t = t.replace(/^\s*organisations?\s*:?\s*/i, '');
+    var items = [], odd = [], last = 0, m;
+    ENTRY.lastIndex = 0;
+    while ((m = ENTRY.exec(t))) {
+      var name = m[1].replace(/^[\s\-*•,;]+/, '').trim();
+      /* A line with no "old name / new name / not sure" stays its own entry. */
+      var nl = name.lastIndexOf('\n');
+      if (nl !== -1) { var o = oddItem(name.slice(0, nl)); if (o) { items.push(o); odd.push(o.name); } name = name.slice(nl + 1).trim(); }
+      items.push({
         id: '', name: name.replace(/\s*\(via platform\)$/i, '').slice(0, 160), domain: (m[2] || '').toLowerCase(),
         platform: /\(via platform\)$/i.test(name), name_used: m[3].toLowerCase(), greeting: (m[4] || '').slice(0, 160)
-      };
+      });
+      last = ENTRY.lastIndex;
+    }
+    var tail = oddItem(t.slice(last));
+    if (tail) { items.push(tail); odd.push(tail.name); }
+    items = items.slice(0, 500);
+
+    var pairs = [];
+    (newPart + '\n' + String(newOrgsText || '')).split('\n').forEach(function (chunk) {
+      var c = chunk.replace(/\s+/g, ' ').trim(), p;
+      PAIR.lastIndex = 0;
+      while ((p = PAIR.exec(c))) pairs.push(p[1].toLowerCase() + ' | ' + p[2].trim());
     });
+    pairs = pairs.filter(function (l, i) { return pairs.indexOf(l) === i; });
+
+    var warnings = [];
+    var n = parseInt(expected, 10);
+    if (n > 0 && n !== items.length) warnings.push('Netlify says ' + n + ' organisations, but ' + items.length + ' were found here. Open the entry in Netlify and copy the whole Organisations box.');
+    var have = {};
+    items.forEach(function (it) { if (it.domain) have[it.domain] = 1; });
+    var missing = pairs.filter(function (l) { return !have[l.split(' | ')[0]]; });
+    if (missing.length) warnings.push(missing.length + ' of the new organisations (' + missing.slice(0, 3).map(function (l) { return l.split(' | ')[1]; }).join(', ') + (missing.length > 3 ? '…' : '') + ') aren\'t in the organisations above, so the paste looks cut short. Netlify\'s list view shortens long entries: open the entry itself and copy from there.');
+    if (/(\.\.\.|…)\s*$/.test(String(text || '')) || /(\.\.\.|…)\s*$/.test(String(newOrgsText || ''))) warnings.push('The text ends with "…", so it was probably cut short.');
+    if (odd.length) warnings.push('Some text didn\'t look like an organisation and was kept as "not sure": ' + odd.slice(0, 3).map(function (x) { return '"' + x.slice(0, 40) + '"'; }).join(', ') + '.');
+    return { items: items, newOrgs: pairs.join('\n'), warnings: warnings };
   }
+  function parsePasted(text) { return readPaste(text).items; }
 
   /* Fills in the catalogue id where we can, so instructions show and the weekly scan
      can tell known companies from new ones. */
@@ -85,7 +129,8 @@
     if (!o) return '<div class="howto"><p class="fine">Not in our database yet. Find their name change page or ask them.</p></div>';
     var head = o.s === 'checked' ? 'Checked' + (o.d ? ' ' + esc(ukDate(o.d)) : '') : 'Not confirmed: ' + esc(o.s);
     var ms = o.m || [];
-    var html = '<div class="howto"><p class="fine">' + head + (o.h && !ms.length ? ' · ' + link(o.h, 'Website') : '') + (o.src ? ' · ' + link(o.src, 'Their page') : '') + '</p>';
+    var WHO = { us: 'We do it', customer: 'Customer does it', checking: 'We\'re checking' };
+    var html = '<div class="howto">' + (WHO[o.w] ? '<p><b>' + WHO[o.w] + '</b>' + (o.wr ? ' <span class="fine">(' + esc(o.wr) + ')</span>' : '') + '</p>' : '') + '<p class="fine">' + head + (o.h && !ms.length ? ' · ' + link(o.h, 'Website') : '') + (o.src ? ' · ' + link(o.src, 'Their page') : '') + '</p>';
     if (!ms.length && o.s !== 'checked') html += '<p class="fine">No instructions found yet. Ask them directly, or look on their website.</p>';
     html += ms.map(function (m, n) {
       var rows = [];
@@ -109,7 +154,7 @@
     return html + '</div>';
   }
 
-  var api = { index: index, find: find, parsePasted: parsePasted, withIds: withIds, instructions: instructions, normName: normName, ukDate: ukDate };
+  var api = { index: index, find: find, parsePasted: parsePasted, readPaste: readPaste, withIds: withIds, instructions: instructions, normName: normName, ukDate: ukDate };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.CMNScanLists = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

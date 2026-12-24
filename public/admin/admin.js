@@ -108,14 +108,42 @@
   document.querySelectorAll('.back-link').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); location.hash = ''; }); });
 
   /* One organisation from a scanner list, with how to change the name there. */
-  function listItemHtml(it, idx) {
+  /* Who makes the change with this organisation for this customer. It starts from our
+     rule (admin/tools/build_instructions.py: original documents, in person, or an app or
+     account sign-in -> the customer; email or letter -> us; not checked -> we're
+     checking). A choice made here is saved on the list and wins over the rule. */
+  var WHO_LIST = { us: 'We do it', customer: 'Customer does it', checking: 'We\'re checking' };
+  function ruleFor(it, idx) {
     var id = SL.find(idx, it);
     var o = id ? idx.orgs[id] : null;
-    return '<div class="list-org"><p><b>' + esc(it.name) + '</b>' + (it.domain ? ' <span class="fine">' + esc(it.domain) + '</span>' : '') +
-      (it.name_used === 'old name' ? ' <span class="pill old">Old name</span>' : it.name_used === 'new name' ? ' <span class="pill done">New name</span>' : ' <span class="pill">Not sure</span>') +
-      (it.platform ? ' <span class="fine">· sent through a shop platform</span>' : '') +
-      (it.greeting ? '<span class="sub">Their latest email says "' + esc(it.greeting) + '"</span>' : '') + '</p>' +
-      SL.instructions(o) + '</div>';
+    return o && WHO_LIST[o.w] ? { w: o.w, why: o.wr } : { w: 'checking', why: o ? 'we are still checking this organisation' : 'not in our database yet' };
+  }
+  function whoOf(it, idx) { return WHO_LIST[it.who] ? it.who : ruleFor(it, idx).w; }
+  function whoSelect(it, idx, n) {
+    var who = whoOf(it, idx), rule = ruleFor(it, idx);
+    return '<select class="who-' + who + '" data-who="' + n + '" aria-label="Who does it for ' + esc(it.name) + '">' + Object.keys(WHO_LIST).map(function (k) {
+      return '<option value="' + k + '"' + (k === who ? ' selected' : '') + '>' + WHO_LIST[k] + '</option>';
+    }).join('') + '</select><span class="sub">' + (WHO_LIST[it.who] && it.who !== rule.w ? 'Changed by us. Rule says: ' + esc(WHO_LIST[rule.w].toLowerCase()) + ', ' + esc(rule.why) : esc(rule.why.charAt(0).toUpperCase() + rule.why.slice(1))) + '</span>';
+  }
+  /* One row per organisation: who it is, the name in its latest email, who does the
+     change (a column of its own, so it reads at a glance), and what's needed. */
+  function listItemHtml(it, idx, n) {
+    var id = SL.find(idx, it);
+    var o = id ? idx.orgs[id] : null;
+    var m = o && o.m && o.m[0];
+    var need = m ? esc(((m.c || []).join(', ') || 'Method not stated').replace(/^./, function (c) { return c.toUpperCase(); })) + (m.pr ? '<span class="sub">Proof: ' + esc(m.pr.length > 140 ? m.pr.slice(0, 140) + '…' : m.pr) + '</span>' : '')
+      : '<span class="fine">' + (o ? 'No instructions yet' : 'Not in our database yet') + '</span>';
+    return '<tr><td><b>' + esc(it.name) + '</b>' + (it.domain ? '<span class="sub">' + esc(it.domain) + (it.platform ? ' · via a shop platform' : '') + '</span>' : '') + '</td>' +
+      '<td>' + (it.name_used === 'old name' ? '<span class="pill old">Old name</span>' : it.name_used === 'new name' ? '<span class="pill done">New name</span>' : '<span class="pill">Not sure</span>') +
+      (it.greeting ? '<span class="sub">"' + esc(it.greeting) + '"</span>' : '') + '</td>' +
+      '<td>' + whoSelect(it, idx, n) + '</td>' +
+      '<td>' + need + (o ? '<details class="howto-box"><summary>Full instructions</summary>' + SL.instructions(o) + '</details>' : '') + '</td></tr>';
+  }
+
+  function whoCounts(items, idx) {
+    var c = { us: 0, customer: 0, checking: 0 };
+    items.forEach(function (it) { c[whoOf(it, idx)] += 1; });
+    return 'We do ' + c.us + ' · Customer does ' + c.customer + ' · We\'re checking ' + c.checking;
   }
 
   function drawScanList(listId) {
@@ -123,7 +151,7 @@
     body.innerHTML = '<p class="fine">Loading…</p>';
     Promise.all([db().from('scan_lists').select('*').eq('id', listId).single(), loadInstructions()]).then(function (r) {
       var l = check(r[0]), idx = r[1];
-      var items = (l.items || []).slice().sort(function (a, b) {
+      var items = (l.items || []).map(function (it, n) { var c = {}; Object.keys(it).forEach(function (k) { c[k] = it[k]; }); c._n = n; return c; }).sort(function (a, b) {
         var rank = { 'old name': 0, 'not sure': 1, 'new name': 2 };
         return (rank[a.name_used] - rank[b.name_used]) || String(a.name).localeCompare(String(b.name));
       });
@@ -137,10 +165,46 @@
         '<label for="list-note"><b>Notes</b></label><textarea id="list-note" placeholder="Only admins can see these notes">' + esc(l.admin_note || '') + '</textarea>' +
         '<div class="notes-row"><label class="inline-check"><input type="checkbox" id="list-handled"' + (l.handled_at ? ' checked' : '') + '> We\'ve dealt with this list</label>' +
         '<button type="button" class="ghost-btn" id="save-list">Save</button><span id="list-saved" class="fine" role="status"></span></div>' +
-        '<h2>Organisations</h2><p class="fine">Old name first. Instructions come from our name change database' + (idx.built ? ' (copy of ' + esc(day(idx.built)) + ')' : '') + '.</p>' +
-        items.map(function (it) { return listItemHtml(it, idx); }).join('');
+        '<h2>Organisations</h2><p class="fine">Old name first. "Who does it" follows our rule (original documents, in person, or an app or account sign-in: the customer; email or letter: us). Change any row and it saves straight away. Instructions come from our name change database' + (idx.built ? ' (copy of ' + esc(day(idx.built)) + ')' : '') + '.</p>' +
+        '<p id="who-counts" class="who-counts">' + esc(whoCounts(l.items || [], idx)) + '</p>' +
+        '<div class="tbl"><table class="admin-table list-table"><thead><tr><th>Organisation</th><th>Name in their latest email</th><th>Who does it</th><th>How, and what\'s needed</th></tr></thead><tbody>' +
+        items.map(function (it) { return listItemHtml(it, idx, it._n); }).join('') + '</tbody></table></div>';
       if (l.new_organisations) html += '<h2>Not on our list yet</h2><pre class="new-orgs">' + esc(l.new_organisations) + '</pre>';
+      html += '<h2>Fix this list</h2><details class="add-list"><summary>Replace the organisations</summary>' +
+        '<p class="fine">Paste the whole Organisations box from the Netlify entry (open the entry itself, not the list view). This replaces the organisations and new organisations above, and resets "Who does it" to our rule.</p>' +
+        '<label for="fix-count">Count (from the entry, optional)</label><input type="number" id="fix-count" min="1" max="500">' +
+        '<label for="fix-orgs">Organisations</label><textarea id="fix-orgs" rows="8"></textarea>' +
+        '<label for="fix-new-orgs">New organisations (optional)</label><textarea id="fix-new-orgs" rows="3"></textarea>' +
+        '<div id="fix-preview" class="add-preview" role="status"></div>' +
+        '<div class="notes-row"><button type="button" class="ghost-btn" id="fix-save">Replace the organisations</button></div></details>' +
+        '<div class="notes-row"><button type="button" class="ghost-btn danger" id="delete-list">Delete this list</button></div>';
       body.innerHTML = html;
+      var readFix = function () { return SL.readPaste($('fix-orgs').value, $('fix-new-orgs').value, $('fix-count').value); };
+      ['fix-orgs', 'fix-new-orgs', 'fix-count'].forEach(function (k) {
+        $(k).addEventListener('input', function () { $('fix-preview').innerHTML = $('fix-orgs').value.trim() ? previewHtml(readFix(), idx) : ''; });
+      });
+      $('fix-save').addEventListener('click', function () {
+        var fx = readFix();
+        if (!fx.items.length) { $('fix-preview').innerHTML = '<p class="warn">Paste the organisations first.</p>'; return; }
+        if (fx.warnings.length && !window.confirm('This list has warnings (see above). Replace anyway?')) return;
+        db().from('scan_lists').update({ items: SL.withIds(idx, fx.items), new_organisations: fx.newOrgs || null }).eq('id', l.id).then(check)
+          .then(function () { return loadList(); }).then(function () { drawScanList(l.id); }).catch(fail);
+      });
+      $('delete-list').addEventListener('click', function () {
+        if (!window.confirm('Delete this list from ' + l.email + '? This can\'t be undone.')) return;
+        db().from('scan_lists').delete().eq('id', l.id).then(check)
+          .then(function () { return loadList(); }).then(function () { location.hash = ''; }).catch(fail);
+      });
+      body.querySelectorAll('select[data-who]').forEach(function (sel) {
+        sel.addEventListener('change', function () {
+          var all = (l.items || []).slice();
+          var n = Number(sel.getAttribute('data-who'));
+          var c = {}; Object.keys(all[n]).forEach(function (k) { c[k] = all[n][k]; });
+          c.who = sel.value;
+          all[n] = c;
+          db().from('scan_lists').update({ items: all }).eq('id', l.id).then(check).then(function () { l.items = all; sel.className = 'who-' + sel.value; $('who-counts').textContent = whoCounts(all, idx); }).catch(fail);
+        });
+      });
       $('save-list').addEventListener('click', function () {
         var handled = $('list-handled').checked;
         db().from('scan_lists').update({ admin_note: $('list-note').value, handled_at: handled ? (l.handled_at || new Date().toISOString()) : null })
@@ -149,22 +213,40 @@
     }).catch(fail);
   }
 
-  /* An old Netlify scan-results entry, copied in by hand. */
+  /* An old Netlify scan-results entry, copied in by hand. A preview shows what will be
+     saved, and warns when the paste looks cut short. */
+  function previewHtml(r, idx) {
+    var found = r.items.filter(function (it) { return SL.find(idx, it); }).length;
+    var newCount = r.newOrgs ? r.newOrgs.split('\n').length : 0;
+    return (r.items.length ? '<p><b>' + r.items.length + ' organisation' + (r.items.length === 1 ? '' : 's') + '</b> (' + found + ' in our database)' +
+      (newCount ? ', ' + newCount + ' new organisation' + (newCount === 1 ? '' : 's') : '') + ': ' +
+      esc(r.items.slice(0, 8).map(function (it) { return it.name; }).join(', ')) + (r.items.length > 8 ? '…' : '') + '</p>' : '') +
+      r.warnings.map(function (w) { return '<p class="warn">' + esc(w) + '</p>'; }).join('');
+  }
+  function readAdd() { return SL.readPaste($('add-orgs').value, $('add-new-orgs').value, $('add-count').value); }
+  function showAddPreview() {
+    if (!$('add-orgs').value.trim()) { $('add-preview').innerHTML = ''; return; }
+    loadInstructions().then(function (idx) { $('add-preview').innerHTML = previewHtml(readAdd(), idx); });
+  }
+  ['add-orgs', 'add-new-orgs', 'add-count'].forEach(function (k) { $(k).addEventListener('input', showAddPreview); });
+
   $('add-list').addEventListener('click', function () {
     var email = $('add-email').value.trim().toLowerCase();
-    var items = SL.parsePasted($('add-orgs').value);
+    var r = readAdd();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $('add-status').textContent = 'Add their email.'; return; }
-    if (!items.length) { $('add-status').textContent = 'Paste the organisations.'; return; }
+    if (!r.items.length) { $('add-status').textContent = 'Paste the organisations.'; return; }
+    if (r.warnings.length && !window.confirm('This list has warnings (see above). Add it anyway?')) return;
     var btn = $('add-list');
     btn.disabled = true;
     loadInstructions().then(function (idx) {
       var row = { email: email, old_surname: $('add-old').value.trim() || null, new_surname: $('add-new').value.trim() || null,
-        items: SL.withIds(idx, items), new_organisations: $('add-new-orgs').value.trim() || null, source: 'netlify' };
+        items: SL.withIds(idx, r.items), new_organisations: r.newOrgs || null, source: 'netlify' };
       if ($('add-date').value) row.created_at = new Date($('add-date').value + 'T12:00:00').toISOString();
       return db().from('scan_lists').insert(row).select('id').single().then(check);
     }).then(function (saved) {
       btn.disabled = false;
-      ['add-email', 'add-old', 'add-new', 'add-date', 'add-orgs', 'add-new-orgs'].forEach(function (k) { $(k).value = ''; });
+      ['add-email', 'add-old', 'add-new', 'add-date', 'add-count', 'add-orgs', 'add-new-orgs'].forEach(function (k) { $(k).value = ''; });
+      $('add-preview').innerHTML = '';
       $('add-status').textContent = 'Added.';
       return loadList().then(function () { location.hash = 'l=' + saved.id; });
     }).catch(function (err) { btn.disabled = false; fail(err); });
