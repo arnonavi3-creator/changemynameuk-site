@@ -45,6 +45,13 @@ Done means the customer says so. Confirmed means there's evidence (an email, the
 8. When steps 7 and 9 are done, set `publicSignIn: true` in `js/account-config.js` so customers on the live site see the sign-in box.
 9. **Paperwork:** sign Supabase's Data Processing Addendum (dashboard, **Organization settings > Legal documents**), and register with the ICO before real customers sign in.
 
+## Notes on steps and the "Your plan" panel
+
+Run `supabase/2026-12-step-notes.sql` once (SQL Editor > New query > paste > Run). It adds:
+
+- `progress_notes`: notes on a step of a customer's list (`item_key` as in `progress`). Customers add and delete their own (author `customer`) on /check/. We add them on /admin/ (author `staff`). Juliet, our assistant, will add them with the secret key (author `bot`). Until it's run, notes stay on the visitor's device and /admin/ shows a reminder.
+- `my_plan()`: tells a signed-in customer which plan they've paid for (products, status, date only), matched by account or by the email they signed in with. /check/ then shows "Your plan" and marks each step "We're doing this" or "You do this", using the "who does it" rule in `admin/tools/build_instructions.py` (copied into `public/check/guidance.json` as `w` by `build_checklist_guidance.py`).
+
 ## The inbox scanner
 
 `CMNAccount.syncScan(state, orgFor)` saves the scanner's tracker (one row per organisation; never email text). The scanner page (`/scan/`, PR #8) needs a few small changes to use it: load `/js/account-config.js` and `/js/account.js`, call `CMNAccount.syncScan(state, org)` in its `save()`, add a `<div id="acct-box" class="acct-box">` mounted with `CMNAccount.mount`, and add `https://*.supabase.co` to `connect-src` in its security policy.

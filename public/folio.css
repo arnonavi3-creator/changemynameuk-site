@@ -97,3 +97,12 @@ body.inner main > section:first-child, body.inner .page-head { border-top: 0; }
   body.inner main::before { width: 260px; height: 326px; opacity: .08; right: 0; }
 }
 @media print { .sketch, body.inner main::before { display: none; } }
+
+/* Checklist (Dec 2026 UX review): an empty progress bar shouldn't look full,
+   since --line is black ink in this design. */
+.quiz-progress, .result-meter { background: var(--tint); }
+.plan-panel { border: 1px solid var(--ink); border-radius: 0; background: #fff; outline: 1px solid var(--ink); outline-offset: -7px; }
+.who { border-radius: 0; border-color: var(--ink); }
+.who-us { background: #fff; }
+.who-you { background: var(--tint); }
+.note-form textarea { border-radius: 0; }

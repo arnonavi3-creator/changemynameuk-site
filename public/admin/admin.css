@@ -75,3 +75,4 @@
 .who-counts { font-weight: 600; font-size: 15px; margin: 4px 0 8px; }
 .ghost-btn.danger { color: var(--error); border-color: var(--error); }
 #fix-count, .add-list textarea { margin-bottom: 4px; }
+.step-note { border-left: 3px solid var(--line, #ccc); padding-left: 8px; margin-top: 4px; }

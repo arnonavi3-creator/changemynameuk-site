@@ -16,6 +16,11 @@
      CMNAccount.syncScan(state, orgFor) save the inbox scanner's tracker
      CMNAccount.loadScan()              -> the saved tracker, shaped like the
                                           scanner's own (for the checklist)
+     CMNAccount.myPlan()                -> { products, status, paid_at } of their
+                                          paid plan, or null (free, or SQL not run)
+     CMNAccount.loadNotes()             -> notes on their steps, or null
+     CMNAccount.addNote(key, body)      add the customer's own note to a step
+     CMNAccount.deleteNote(id)          delete one of their own notes
      CMNAccount.client()                the Supabase client (admin page) */
 (function () {
   'use strict';
@@ -94,12 +99,14 @@
 
   /* ---------- sign in / out ---------- */
 
-  function sendLink(email) {
+  /* redirect: where the emailed link opens (default: this page). It must
+     match the Redirect URLs set in Supabase (https://changemynameuk.com/**). */
+  function sendLink(email, redirect) {
     return ready.then(function () {
       if (!client) throw new Error('Sign-in isn\'t available right now.');
       return client.auth.signInWithOtp({
         email: email,
-        options: { emailRedirectTo: location.origin + location.pathname, shouldCreateUser: true }
+        options: { emailRedirectTo: redirect || (location.origin + location.pathname), shouldCreateUser: true }
       });
     }).then(check);
   }
@@ -185,6 +192,36 @@
   function setItem(key, fields) {
     return need().then(function () {
       return client.from('progress').update(fields).eq('user_id', user.id).eq('item_key', key);
+    }).then(check);
+  }
+
+  /* ---------- paid plan ----------
+     my_plan() (supabase/2026-12-step-notes.sql) returns only the products,
+     status and date of a paid order made while signed in or with the same
+     email they signed in with: never the payer's name, address or amount. */
+  function myPlan() {
+    return need().then(function () { return client.rpc('my_plan'); })
+      .then(check).then(function (rows) { return (rows && rows[0]) || null; })
+      .catch(function () { return null; });
+  }
+
+  /* ---------- notes on steps ----------
+     progress_notes: one row per note on a step (item_key), written by the
+     customer (author 'customer'), by Juliet, our assistant ('bot', server
+     only), or by us ('staff', admin page). */
+  function loadNotes() {
+    return need().then(function () {
+      return client.from('progress_notes').select('id, item_key, author, body, created_at').eq('user_id', user.id).order('created_at');
+    }).then(check).catch(function () { return null; });
+  }
+  function addNote(key, body) {
+    return need().then(function () {
+      return client.from('progress_notes').insert({ user_id: user.id, item_key: key, author: 'customer', body: body });
+    }).then(check);
+  }
+  function deleteNote(id) {
+    return need().then(function () {
+      return client.from('progress_notes').delete().eq('id', id).eq('user_id', user.id).eq('author', 'customer');
     }).then(check);
   }
 
@@ -307,7 +344,7 @@
       var btn = el.querySelector('button[type="submit"]');
       btn.disabled = true;
       btn.textContent = 'Sending…';
-      sendLink(email).then(function () { sent = email; draw(); }, function (err) {
+      sendLink(email, typeof opts.redirect === 'function' ? opts.redirect() : opts.redirect).then(function () { sent = email; draw(); }, function (err) {
         draw(/rate|seconds/i.test(err && err.message) ? 'Please wait a minute before asking for another link.' : 'Sorry, we couldn\'t send the link. Please try again.', true);
       });
     });
@@ -336,6 +373,12 @@
     setItem: setItem,
     syncScan: syncScan,
     loadScan: loadScan,
+    myPlan: myPlan,
+    loadNotes: loadNotes,
+    addNote: addNote,
+    deleteNote: deleteNote,
+    /* true when the sign-in box may show here (publicSignIn, or a test host) */
+    get signInShown() { return enabled && (cfg.publicSignIn !== false || /^deploy-preview-|^localhost$|^127\.0\.0\.1$/.test(location.hostname)); },
     client: function () { return client; }
   };
 

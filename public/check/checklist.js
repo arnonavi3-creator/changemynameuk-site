@@ -27,6 +27,12 @@
      organisation database). Loaded after the page, so lists still work without it. */
   var G = null;
   var state = load() || { answers: null, ticks: {} };
+  if (!state.notes) state.notes = {};
+  /* For signed-in customers: their paid plan (CMNAccount.myPlan) and the notes
+     on their steps from the database (null when signed out or not set up). */
+  var plan = null;
+  var serverNotes = null;
+  var openNotes = {};
 
   /* ---------- storage (optional, never required) ---------- */
   function load() {
@@ -295,7 +301,33 @@
     '<li>A bank statement</li>' +
     '</ul>';
 
-  /* Build the list of items. Each item: phase, id, title, text, tag, urgent. */
+  /* The channel tag of a step, in words. Tags that aren't a channel (Check,
+     Decide, Important) have no "How" line. */
+  var HOW_WORDS = {
+    'Online': 'Online', 'Post': 'By post', 'Email': 'By email', 'App': 'In their app, or by phone or in a branch',
+    'Branch': 'In a branch', 'Branch or post': 'In a branch or by post', 'Post or branch': 'By post or in a branch',
+    'Online or phone': 'Online or by phone', 'Online or post': 'Online or by post', 'Chat or phone': 'By chat or phone',
+    'Online + post': 'Apply online or by post. Your documents go by post either way.', 'Online or in person': 'Online or in person',
+    'Phone': 'By phone', 'Solicitor': 'Through a solicitor', 'Self-service': 'Yourself, in each account',
+    'Varies': 'It depends on the company'
+  };
+
+  /* Paid plans: who does each step. "us" = we contact the organisation for
+     the customer; "you" = only the customer can (original documents, their own
+     login, a branch visit, or security checks); "checking" = we don't know yet.
+     Named organisations use the rule in the guidance file (w); other steps use
+     these lists, then the channel. */
+  var WHO_YOU = ['order-check', 'dp-name', 'deedpoll', 'dp-witnesses', 'dp-copies', 'dp-use', 'copies', 'abroad', 'honeymoon', 'travel',
+    'divorce-use', 'birth-cert', 'passport', 'own-passport', 'hmrc', 'dvla', 'dva', 'v5c', 'vote', 'benefits', 'slc', 'ukvi',
+    'regulator', 'member', 'selfemp', 'will', 'airline', 'subs', 'online', 'gp', 'broadband', 'mobile', 'land'];
+  var WHO_US = ['inventory', 'landlord', 'school', 'employer'];
+  var WHO_NONE = ['double-note', 'no-passport'];
+  var WHO_LABEL = { us: 'We\'re doing this', you: 'You do this', checking: 'We\'re checking who does this' };
+  var WE_STATUS = { to_do: 'Not started yet', asked: 'We\'ve contacted them', done: 'Done', confirmed: 'Done and confirmed' };
+  var NOTE_BY = { customer: 'You', bot: 'Juliet, our assistant', staff: 'Change My Name UK' };
+
+  /* Build the list of items. Each item: phase, id, title, text, tag, urgent,
+     org, and (added at the end) how and need. */
   function buildItems(a) {
     var items = [];
     var dp = needsDeedPoll(a);
@@ -474,8 +506,10 @@
       appbank: ['Your app bank', 'Usually done in the in-app chat with a photo of your new ID or ' + proof + '.', 'App'],
       otherbank: ['Other banks and building societies', 'Ask each one how they want to be told. Most accept ' + proof + '. Keep one card in your old name until your passport matches.', 'Varies']
     };
+    /* Each named bank's own checked steps (guidance file), under the general advice. */
+    var BANK_ORG = { lloyds: 'lloyds', hsbc: 'hsbc', natwest: 'natwest', barclays: 'barclays', nationwide: 'nationwide', santander: 'santander' };
     Object.keys(banks).forEach(function (k) {
-      if (has(a.accts, k)) add(3, 'bank-' + k, banks[k][0], banks[k][1], banks[k][2]);
+      if (has(a.accts, k)) add(3, 'bank-' + k, banks[k][0], banks[k][1], banks[k][2], false, BANK_ORG[k]);
     });
     if (has(a.accts, 'cards')) add(3, 'cards', 'Credit cards and loans', 'Usually an online upload, a call or a letter with a copy of ' + proof + '. Car finance too.', 'Varies');
     if (has(a.accts, 'mortgage') || has(a.life, 'home')) add(3, 'mortgage', 'Your mortgage lender', 'Usually by post or in a branch with ' + proof + '. A joint mortgage may need both your signatures.', 'Post or branch');
@@ -504,7 +538,7 @@
       var cid = G && G.councils[councilKey(a.place.district)];
       var co = cid && G.orgs[cid];
       if (co && co.v) add(cPhase, 'council', 'Council tax: ' + co.n, 'Your council\'s own steps:' + scotWater, 'Online', false, cid);
-      else add(cPhase, 'council', 'Council tax: ' + cName, 'We haven\'t checked ' + esc(cName) + '\'s process yet. Most councils have a change of details or change of name form on their website, in the council tax section. Some ask for a copy of ' + proof + '.' + scotWater + (co && co.h ? ' ' + extLink(co.h, esc(cName) + ' website') : link('https://www.gov.uk/find-local-council', 'Find your council\'s website')), 'Online');
+      else add(cPhase, 'council', 'Council tax: ' + (co ? co.n : cName), 'We haven\'t checked ' + esc(cName) + '\'s process yet. Most councils have a change of details or change of name form on their website, in the council tax section. Some ask for a copy of ' + proof + '.' + scotWater + (co && co.h ? ' ' + extLink(co.h, esc(cName) + ' website') : link('https://www.gov.uk/find-local-council', 'Find your council\'s website')), 'Online');
     } else {
       add(cPhase, 'council', 'Council tax', 'Use the online form on your council\'s website. Some councils ask for a copy of ' + proof + '.' + scotWater + link('https://www.gov.uk/find-local-council', 'Find your council\'s website'), 'Online');
     }
@@ -540,6 +574,56 @@
       items = items.filter(function (i) { return i.id !== 'passport'; }).concat(pi);
     }
 
+    /* How each step is done and what you'll need, shown as two short lines
+       above the step's own explanation. */
+    var passNeed = a.reason === 'deedpoll'
+      ? 'Your original signed ' + (a.nation === 'scotland' ? 'deed of change of name or statutory declaration' : 'deed poll') + ', proof of any earlier name change, one document showing your new name in use, and a new photo'
+      : (a.reason === 'divorce' && !dp)
+        ? 'Your birth certificate, ' + (a.prev === 'earlier' ? 'your earlier and most recent marriage certificates' : 'your marriage certificate') + ', a signed statement that you\'ve gone back to your previous name, one document already in that name, and a new photo'
+        : 'Your current passport, ' + proof + ', and a new photo';
+    var NEED = {
+      copies: 'A debit or credit card to order them',
+      'divorce-use': 'Nothing to send. Keep the first letters that arrive in the name you\'re going back to.',
+      'dp-use': 'Nothing to send. Keep the first letters that arrive in your new name.',
+      'dp-witnesses': 'Two adult witnesses who aren\'t relatives, your partner or someone you live with',
+      'dp-copies': 'A printer, and your witnesses at the same time',
+      'birth-cert': a.prev === 'earlier' ? 'Your birth certificate and the certificate from your earlier marriage or civil partnership' : 'Your birth certificate',
+      inventory: 'Your bank statements and your email inbox',
+      passport: passNeed,
+      hmrc: 'Your Government Gateway login or the HMRC app. No documents.',
+      dvla: 'Form D1, your driving licence and your original ' + proofShort,
+      dva: 'Form DL1, your driving licence and ' + proof,
+      v5c: 'Your log book (V5C) and a short covering letter',
+      vote: 'Your National Insurance number',
+      slc: 'Your online account login. They may ask for a copy of ' + proof,
+      ukvi: 'Your UKVI account login and your new passport',
+      'bank-lloyds': 'Their change of name form, signed in your old and new names, and your original or certified ' + proofShort,
+      'bank-hsbc': 'Photo ID in your previous name and ' + proof,
+      'bank-natwest': 'A photo of ' + proof + (a.reason === 'divorce' && !dp ? ', and your birth certificate' : ''),
+      'bank-barclays': 'Their change of name form and ' + proof,
+      'bank-nationwide': 'Their form and a certified copy of ' + proof,
+      council: 'Your council tax account number. Some councils ask for a copy of ' + proof,
+      water: 'Your account number',
+      broadband: 'Your account details, to get through security checks',
+      mobile: 'Your account details. Some ask to see your new ID.',
+      tv: 'Your licence number, your old surname and your postcode. No documents.',
+      school: 'Nothing, just an email',
+      land: 'Form AP1, an identity form (ID1 or ID3), ' + proof + ' and a document in your former name',
+      airline: 'Your new passport',
+      will: 'Your current will',
+      selfemp: 'No documents', online: 'No documents', subs: 'No documents'
+    };
+    items.forEach(function (it) {
+      it.how = HOW_WORDS[it.tag] || '';
+      var need = NEED[it.id];
+      if (need === undefined) {
+        var plain = it.text.replace(/<[^>]+>/g, '');
+        if (/No documents/.test(plain)) need = 'No documents';
+        else if (plain.indexOf(proof) !== -1) need = (/certified copy of/.test(plain) ? 'A certified copy of ' : 'A copy of ') + proof;
+      }
+      it.need = need || '';
+    });
+
     return items;
   }
 
@@ -557,13 +641,12 @@
       resultList.innerHTML = '';
       document.getElementById('result-progress').textContent = '';
       document.querySelector('.result-meter').hidden = true;
-      emailForm.hidden = true;
+      saveBox.hidden = true;
       if (scroll) document.getElementById('result-title').focus();
       return;
     }
     document.querySelector('.result-meter').hidden = false;
-    emailForm.hidden = emailSent();
-    document.getElementById('email-list-done').hidden = !emailSent();
+    saveBox.hidden = false;
     document.getElementById('result-title').textContent = TITLE;
     var remText = document.getElementById('reminders-text');
     if (remText) remText.textContent = a.reason === 'marriage' && a.wedding
@@ -576,6 +659,10 @@
 
     var html = '';
     var shown = 0;
+    /* Paid plan: who does each step. */
+    var whoOf = {};
+    if (planOn()) items.forEach(function (it) { whoOf[it.id] = whoFor(it, a); });
+    if (plan) html += planPanel(items, whoOf);
     /* "Do soon" round-up at the top. Each item also stays in its own step below;
        both boxes share data-id, so ticking either one ticks both. */
     var soon = items.filter(function (i) { return i.urgent; });
@@ -601,22 +688,181 @@
       html += '<section class="phase"><h3><span class="phase-n">' + ('0' + shown).slice(-2) + '</span>' + p.title + '</h3><p class="phase-blurb">' + blurb + '</p><ul class="todo-list">';
       group.forEach(function (it) {
         var done = !!state.ticks[it.id];
-        html += '<li class="todo-item' + (done ? ' done' : '') + '" id="item-' + it.id + '">' +
+        var w = whoOf[it.id];
+        /* A named organisation with checked steps shows its own How and proof. */
+        var orgFacts = it.org && G && G.orgs[it.org] && G.orgs[it.org].m;
+        var facts = !orgFacts && (it.how || it.need)
+          ? '<dl class="step-facts">' + (it.how ? '<dt>How</dt><dd>' + esc(it.how) + '</dd>' : '') + (it.need ? '<dt>You\'ll need</dt><dd>' + esc(it.need) + '</dd>' : '') + '</dl>'
+          : '';
+        html += '<li class="todo-item' + (done ? ' done' : '') + (w ? ' who-' + w + '-item' : '') + '" id="item-' + it.id + '">' +
           '<input type="checkbox" id="t-' + it.id + '" data-id="' + it.id + '"' + (done ? ' checked' : '') + '>' +
           '<div><label for="t-' + it.id + '"><b>' + esc(it.title) + '</b></label>' +
           (it.tag ? ' <span class="tag">' + esc(it.tag) + '</span>' : '') +
           (it.urgent ? ' <span class="tag urgent">Do soon</span>' : '') +
-          '<p>' + it.text + '</p>' + (it.org ? orgBlock(it.org) : '') + pickerBlock(it.id, a) + '</div></li>';
+          whoLine(w, it.id) + facts +
+          '<p>' + it.text + '</p>' + (it.org ? orgBlock(it.org) : '') + pickerBlock(it.id, a) +
+          '<div class="step-notes" data-notes="' + it.id + '"></div></div></li>';
       });
       html += '</ul></section>';
     });
     resultList.innerHTML = html;
+    /* The save box goes after the "Do soon" round-up, before the steps. */
+    resultList.insertBefore(saveBox, resultList.querySelector('.phase:not(.soon-phase):not(.plan-panel)'));
+    applyAccountUI();
+    drawNotes();
+    if (showFilter !== 'all') filterSteps(showFilter);
     showInbox(items);
     showWebFinds(items);
     updateProgress();
     pushSoon();
     if (scroll) { document.getElementById('result-title').focus({ preventScroll: true }); result.scrollIntoView({ block: 'start' }); }
   }
+
+  /* ---------- paid plan: who does each step ---------- */
+  function planOn() {
+    return !!(plan && (has(plan.products, 'wedding') || has(plan.products, 'divorce')));
+  }
+  function whoFor(it, a) {
+    if (WHO_NONE.indexOf(it.id) !== -1 || /^(Skip|Covered|Good news)$/.test(it.tag)) return '';
+    if (WHO_US.indexOf(it.id) !== -1) return 'us';
+    if (WHO_YOU.indexOf(it.id) !== -1) return 'you';
+    var org = it.org || (a.picks || {})[it.id];
+    var o = org && G && G.orgs[org];
+    if (o && o.w) return o.w === 'customer' ? 'you' : o.w;
+    if (/^(Post|Email)$/.test(it.tag)) return 'us';
+    if (/^(Online|App|Branch|Chat or phone|Self-service|Online or in person)$/.test(it.tag)) return 'you';
+    return 'checking';
+  }
+  function whoLine(w, id) {
+    if (!w) return '';
+    var st = w === 'us' && state.status ? WE_STATUS[state.status[id]] : '';
+    return '<p class="who-line"><span class="who who-' + w + '">' + WHO_LABEL[w] + '</span>' + (st ? ' <span class="who-status">' + esc(st) + '</span>' : '') + '</p>';
+  }
+  function planPanel(items, whoOf) {
+    var p = plan.products || [];
+    var name = has(p, 'divorce') ? 'Going back to your name' : has(p, 'wedding') ? 'Your name change after your wedding' : 'Your Deed Poll';
+    var h = '<section class="phase plan-panel" aria-labelledby="plan-h"><p class="plan-eyebrow">Your plan</p><h3 id="plan-h">' + name +
+      (has(p, 'deed_poll') && planOn() ? ', with a Deed Poll' : '') + '</h3>';
+    if (!planOn()) {
+      return h + '<p>We\'re making your Deed Poll. We\'ll email you when it\'s checked and posted. The list below is free to use alongside it.</p></section>';
+    }
+    var n = { us: 0, you: 0, checking: 0 };
+    items.forEach(function (it) { if (whoOf[it.id]) n[whoOf[it.id]] += 1; });
+    h += '<ul class="plan-counts">' +
+      '<li><b>' + n.us + '</b> ' + (n.us === 1 ? 'step' : 'steps') + ' we\'re doing for you</li>' +
+      '<li><b>' + n.you + '</b> ' + (n.you === 1 ? 'step' : 'steps') + ' only you can do, each with how and what you\'ll need</li>' +
+      (n.checking ? '<li><b>' + n.checking + '</b> we\'re still checking</li>' : '') + '</ul>' +
+      '<p>Each step is marked <span class="who who-us">' + WHO_LABEL.us + '</span> or <span class="who who-you">' + WHO_LABEL.you + '</span>. We update ours as we go. To tell us something about a step, add a note on it. Questions? Email <a href="mailto:hello@changemynameuk.com">hello@changemynameuk.com</a>.</p>' +
+      (has(p, 'deed_poll') ? '<p>We\'re also making your Deed Poll, and we\'ll email you when it\'s posted.</p>' : '') +
+      '<p class="plan-filter" role="group" aria-label="Which steps to show">' +
+      ['all', 'you', 'us'].map(function (k) {
+        return '<button type="button" class="ghost-btn' + (showFilter === k ? ' is-on' : '') + '" data-show="' + k + '" aria-pressed="' + (showFilter === k) + '">' +
+          { all: 'All steps', you: 'Steps for me', us: 'Steps you\'re doing' }[k] + '</button>';
+      }).join('') + '</p></section>';
+    return h;
+  }
+  var showFilter = 'all';
+  function filterSteps(k) {
+    showFilter = k;
+    var rl = document.getElementById('result-list');
+    Array.prototype.forEach.call(rl.querySelectorAll('.phase:not(.soon-phase):not(.plan-panel):not(.web-finds):not(.inbox-rest)'), function (sec) {
+      var any = false;
+      Array.prototype.forEach.call(sec.querySelectorAll('.todo-item'), function (li) {
+        var show = k === 'all' || li.classList.contains('who-' + k + '-item') || (k === 'us' && li.classList.contains('who-checking-item'));
+        li.hidden = !show;
+        if (show) any = true;
+      });
+      sec.hidden = !any;
+    });
+    Array.prototype.forEach.call(rl.querySelectorAll('[data-show]'), function (b) {
+      var on = b.getAttribute('data-show') === k;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+  }
+
+  /* ---------- notes on each step ----------
+     Signed out: kept on this device (state.notes). Signed in: in the database
+     (progress_notes), where Juliet, our assistant, and our team can add notes too. */
+  function fmtShort(iso) {
+    var d = new Date(iso);
+    return isNaN(d) ? '' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  }
+  function notesFor(id) {
+    if (serverNotes) return serverNotes.filter(function (n) { return n.item_key === id; }).map(function (n) {
+      return { id: n.id, by: n.author, body: n.body, at: n.created_at };
+    });
+    return (state.notes[id] || []).map(function (n, i) { return { local: i, by: 'customer', body: n.body, at: n.at }; });
+  }
+  function drawNotes() {
+    var online = !!serverNotes;
+    Array.prototype.forEach.call(document.querySelectorAll('#result-list [data-notes]'), function (box) {
+      var id = box.getAttribute('data-notes');
+      var list = notesFor(id);
+      var typed = box.querySelector('textarea');
+      var draft = typed ? typed.value : '';
+      box.innerHTML = '<details class="notes"' + (openNotes[id] ? ' open' : '') + '><summary>' + (list.length ? 'Notes (' + list.length + ')' : 'Add a note') + '</summary>' +
+        (list.length ? '<ul class="note-list">' + list.map(function (n) {
+          return '<li class="note note-' + esc(n.by) + '"><p class="note-meta"><b>' + esc(NOTE_BY[n.by] || n.by) + '</b> <time>' + esc(fmtShort(n.at)) + '</time>' +
+            (n.by === 'customer' ? ' <button type="button" class="link-btn" data-note-del="' + (n.id !== undefined ? 'db:' + n.id : 'local:' + n.local) + '" data-note-step="' + esc(id) + '">Delete</button>' : '') + '</p>' +
+            '<p class="note-body">' + esc(n.body) + '</p></li>';
+        }).join('') + '</ul>' : '') +
+        '<form class="note-form" data-note-form="' + esc(id) + '"><label class="sr" for="note-' + esc(id) + '">Add a note</label>' +
+        '<textarea id="note-' + esc(id) + '" rows="2" maxlength="2000" placeholder="For example: phoned them on 3 January, they\'re posting a form"></textarea>' +
+        '<button type="submit" class="ghost-btn">Add note</button></form>' +
+        '<p class="fine">' + (online ? 'Saved to your account. Juliet, our assistant, and our team can read and add notes here too.' : 'Saved on this device. Save your list to keep your notes on any device.') + '</p></details>';
+      if (draft) box.querySelector('textarea').value = draft;
+    });
+  }
+  document.getElementById('result-list').addEventListener('toggle', function (e) {
+    var box = e.target.closest && e.target.closest('[data-notes]');
+    if (box && e.target.tagName === 'DETAILS') openNotes[box.getAttribute('data-notes')] = e.target.open;
+  }, true);
+  document.getElementById('result-list').addEventListener('submit', function (e) {
+    var id = e.target.getAttribute('data-note-form');
+    if (!id) return;
+    e.preventDefault();
+    var ta = e.target.querySelector('textarea');
+    var body = (ta.value || '').trim().slice(0, 2000);
+    if (!body) { ta.focus(); return; }
+    openNotes[id] = true;
+    var btn = e.target.querySelector('button');
+    btn.disabled = true;
+    if (serverNotes && signedIn()) {
+      acct.addNote(id, body).then(function () { return acct.loadNotes(); }).then(function (n) {
+        if (n) serverNotes = n;
+        ta.value = '';
+        drawNotes();
+      }, function () {
+        btn.disabled = false;
+        var err = e.target.querySelector('.error') || e.target.appendChild(document.createElement('p'));
+        err.className = 'error';
+        err.textContent = 'Sorry, that note didn\'t save. Please try again.';
+      });
+      return;
+    }
+    (state.notes[id] = state.notes[id] || []).push({ body: body, at: new Date().toISOString() });
+    save();
+    ta.value = '';
+    drawNotes();
+  });
+  document.getElementById('result-list').addEventListener('click', function (e) {
+    var del = e.target.getAttribute && e.target.getAttribute('data-note-del');
+    if (del) {
+      var step = e.target.getAttribute('data-note-step');
+      if (/^db:/.test(del)) {
+        e.target.disabled = true;
+        acct.deleteNote(del.slice(3)).then(function () { return acct.loadNotes(); }).then(function (n) { if (n) serverNotes = n; drawNotes(); }, function () { e.target.disabled = false; });
+      } else {
+        (state.notes[step] || []).splice(+del.slice(6), 1);
+        save();
+        drawNotes();
+      }
+      return;
+    }
+    var show = e.target.getAttribute && e.target.getAttribute('data-show');
+    if (show) filterSteps(show);
+  });
 
   /* ---------- organisations found by the inbox scanner ----------
      The scanner (/scan/) keeps its findings in this browser under cmn-scan-v1.
@@ -669,7 +915,7 @@
         var div = document.createElement('div');
         div.className = 'inbox-found';
         div.innerHTML = '<p class="inbox-label">From your inbox:</p>' + list(under[key]);
-        box.parentNode.querySelector('div').appendChild(div);
+        var host = box.parentNode.querySelector('div'); host.insertBefore(div, host.querySelector('.step-notes'));
       });
       if (rest.length) {
         var sec = document.createElement('section');
@@ -779,7 +1025,10 @@
       sec.className = 'phase web-finds';
       sec.id = 'web-finds';
       sec.innerHTML = html;
-      document.getElementById('result-list').appendChild(sec);
+      /* Near the top, after the "Do soon" round-up, so a paid customer sees
+         what we're doing about their old name online straight away. */
+      var rl = document.getElementById('result-list');
+      rl.insertBefore(sec, saveBox.parentNode === rl ? saveBox : rl.querySelector('.phase:not(.soon-phase):not(.plan-panel)'));
       /* On the checklist step: "Also found online". */
       var under = {};
       mine.forEach(function (r) { var k = r.org_id && stepOf[r.org_id]; if (k) (under[k] = under[k] || []).push(r.title); });
@@ -790,7 +1039,7 @@
         div.className = 'inbox-found web-also';
         div.innerHTML = '<p class="inbox-label">Also found online by your public scan:</p><ul class="inbox-orgs">' +
           under[k].map(function (t) { return '<li><a href="#web-finds">' + esc(t) + '</a></li>'; }).join('') + '</ul>';
-        box.parentNode.querySelector('div').appendChild(div);
+        var host = box.parentNode.querySelector('div'); host.insertBefore(div, host.querySelector('.step-notes'));
       });
     }).catch(function () { /* the checklist works without it */ });
   }
@@ -821,6 +1070,8 @@
       document.getElementById('pick-out-' + pick).innerHTML = e.target.value ? orgBlock(e.target.value) : '';
       save();
       pushSoon();
+      /* A paid plan's "who does it" depends on the company chosen. */
+      if (planOn()) { render(state.answers, false); var sel = document.getElementById('pick-' + pick); if (sel) sel.focus(); }
       return;
     }
     var id = e.target.getAttribute('data-id');
@@ -875,16 +1126,30 @@
     } else { prompt('Copy this link:', url); }
   });
 
+  /* Base64 that copes with names like "Ynys Môn" (plain btoa throws on them). */
+  function enc(o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)))); }
+  function dec(t) { return JSON.parse(decodeURIComponent(escape(atob(t)))); }
   function listLink() {
-    return location.origin + location.pathname + '#a=' + encodeURIComponent(btoa(JSON.stringify(state.answers)));
+    return location.origin + location.pathname + '#a=' + encodeURIComponent(enc(state.answers));
+  }
+  /* Where the emailed sign-in link opens: this page, carrying the list and
+     ticks, so a phone that has never seen the list can show it and save it. */
+  function signInLink() {
+    return location.origin + location.pathname + '?l=' + encodeURIComponent(enc({ a: state.answers, t: state.ticks }));
   }
 
-  /* "Email me my list": a Netlify form, sent without leaving the page. */
+  /* "Save your list": a Netlify form, sent without leaving the page. With
+     accounts on, it also emails a sign-in link (and tells the email function
+     not to send its own email, signin=yes), so ticks follow them. */
   var emailForm = document.getElementById('email-list');
+  var saveBox = document.getElementById('save-box');
   function emailSent() { return !!state.emailSent; }
   emailForm.addEventListener('submit', function (e) {
     e.preventDefault();
     var a = state.answers || readAnswers();
+    var email = (emailForm.email.value || '').trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { emailForm.email.focus(); return; }
+    var useSignIn = !!(acct && acct.signInShown && !signedIn());
     emailForm.checklist_answers.value = describe(a);
     emailForm.reason.value = a.reason || '';
     emailForm.stage.value = a.stage || '';
@@ -895,15 +1160,20 @@
     emailForm.list_link.value = listLink();
     var btn = emailForm.querySelector('button[type="submit"]');
     btn.disabled = true;
-    fetch('/', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams(new FormData(emailForm)).toString()
-    }).then(function (r) {
-      if (!r.ok) throw new Error('bad status');
-      state.emailSent = true; save();
+    var link = useSignIn ? acct.sendLink(email, signInLink()).then(function () { return true; }, function () { return false; }) : Promise.resolve(false);
+    link.then(function (sentLink) {
+      emailForm.signin.value = sentLink ? 'yes' : '';
+      return fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(new FormData(emailForm)).toString()
+      }).then(function (r) { if (!r.ok && !sentLink) throw new Error('bad status'); return sentLink; },
+        function (err) { if (sentLink) return true; throw err; });
+    }).then(function (sentLink) {
+      state.emailSent = sentLink ? 'signin' : true; save();
       emailForm.hidden = true;
       var done = document.getElementById('email-list-done');
+      if (sentLink) done.innerHTML = '<b>Check your email.</b> We\'ve sent a link to ' + esc(email) + '. Open it on any device to see your list with your ticks. No password needed. Until then, your ticks are saved on this device.';
       done.hidden = false;
       done.setAttribute('tabindex', '-1');
       done.focus();
@@ -918,7 +1188,7 @@
       p = document.createElement('p');
       p.className = 'error email-list-error';
       p.setAttribute('role', 'alert');
-      p.textContent = 'Sorry, that didn\'t send. Please try again, or use "Copy a link to this list" above.';
+      p.textContent = 'Sorry, that didn\'t send. Please try again, or use "Copy a link to this list" at the top.';
       emailForm.appendChild(p);
     }
   }
@@ -948,39 +1218,120 @@
       acct.saveChecklist(a, items, state.ticks).catch(function () { /* kept on this device; saved next time */ });
     }, 800);
   }
+
+  /* What the save box, the call and beta cards and the sign-in line show:
+     signed in, the list is already saved, so only a short "saved" line;
+     paying customers don't see the research and beta asks. */
+  function applyAccountUI() {
+    var u = signedIn();
+    var box = document.getElementById('acct-box');
+    var done = document.getElementById('email-list-done');
+    if (u) {
+      box.hidden = false;
+      box.innerHTML = '<p class="acct-in"><span class="acct-dot" aria-hidden="true"></span>Your list, ticks and notes are saved to your account (' + esc(u.email) + '). ' +
+        '<button type="button" class="link-btn" data-acct-out>Sign out</button></p>';
+      emailForm.hidden = true;
+      done.hidden = true;
+    } else {
+      box.hidden = true;
+      box.innerHTML = '';
+      emailForm.hidden = emailSent();
+      done.hidden = !emailSent();
+    }
+    var accounts = !!(acct && acct.signInShown);
+    var blurb = document.getElementById('save-blurb');
+    if (blurb) blurb.textContent = accounts ? 'and pick it up on your phone or laptop, ticks and all.' : 'so you can come back to it on any device.';
+    var fine = document.getElementById('save-fine');
+    if (fine && accounts) fine.innerHTML = 'We\'ll email you a link. Open it on any device to sign in and see your list. No password needed. Each box is optional and you can unsubscribe at any time. See our <a href="/privacy.html#accounts">privacy notice</a>.';
+    var cards = document.getElementById('help-cards');
+    if (cards) cards.hidden = !!plan;
+    var offers = document.getElementById('offers-consent');
+    if (offers) offers.hidden = !!plan;
+    var intro = document.getElementById('intro-signin');
+    if (intro) intro.hidden = !accounts || !!u;
+  }
+  document.getElementById('acct-box').addEventListener('click', function (e) {
+    if (e.target.hasAttribute && e.target.hasAttribute('data-acct-out')) acct.signOut();
+  });
+
+  /* "Already saved your list? Sign in" on the questions page. */
+  function openIntroSignIn() {
+    var p = document.getElementById('intro-signin');
+    var box = document.getElementById('intro-acct');
+    if (!p || !box || !acct) return;
+    p.hidden = true;
+    if (!box.getAttribute('data-mounted')) {
+      box.setAttribute('data-mounted', '1');
+      acct.mount(box, {
+        title: 'Sign in to your list',
+        blurb: 'We\'ll email you a link. Open it on this device.',
+        redirect: location.origin + location.pathname
+      });
+    }
+    acct.ready.then(function () { setTimeout(function () { var i = box.querySelector('input'); if (i) i.focus(); }, 50); });
+  }
+  var introBtn = document.getElementById('intro-signin-btn');
+  if (introBtn) introBtn.addEventListener('click', openIntroSignIn);
+
   /* First sign-in on this device: keep what's here and add anything saved
      in the account. After that the account is the source of truth. */
   function pull(user) {
-    if (!user) return;
+    if (!user) {
+      plan = null;
+      serverNotes = null;
+      state.status = {};
+      showFilter = 'all';
+      var box = document.getElementById('intro-acct');
+      if (box) box.hidden = true;
+      if (!result.hidden && state.answers && state.answers.reason) render(state.answers, false);
+      else applyAccountUI();
+      return;
+    }
     var showing = !result.hidden || !(state.answers && state.answers.reason);
-    acct.loadChecklist().then(function (server) {
+    Promise.all([acct.loadChecklist(), acct.myPlan(), acct.loadNotes()]).then(function (got) {
+      var server = got[0];
+      plan = got[1];
+      serverNotes = got[2];
       var first = state.syncedUser !== user.id;
+      state.status = {};
       if (server) {
         var hasLocal = state.answers && state.answers.reason;
         if (server.answers && server.answers.reason && (!hasLocal || !first)) state.answers = server.answers;
         var ticks = {};
-        server.rows.forEach(function (r) { if (r.status === 'done' || r.status === 'confirmed') ticks[r.item_key] = 1; });
+        server.rows.forEach(function (r) {
+          state.status[r.item_key] = r.status;
+          if (r.status === 'done' || r.status === 'confirmed') ticks[r.item_key] = 1;
+        });
         if (first) Object.keys(ticks).forEach(function (k) { state.ticks[k] = 1; });
         else state.ticks = ticks;
       }
       state.syncedUser = user.id;
       save();
+      /* Notes written on this device before signing in move to the account. */
+      var local = Object.keys(state.notes || {}).filter(function (k) { return (state.notes[k] || []).length; });
+      if (serverNotes && local.length) {
+        Promise.all(local.reduce(function (jobs, k) {
+          return jobs.concat(state.notes[k].map(function (n) { return acct.addNote(k, n.body); }));
+        }, [])).then(function () {
+          state.notes = {};
+          save();
+          return acct.loadNotes();
+        }).then(function (n) { if (n) { serverNotes = n; drawNotes(); } }).catch(function () { /* kept on this device */ });
+      }
       if (state.answers && state.answers.reason && showing) {
         fillForm(state.answers);
         applyConditions();
         render(state.answers, false);
       } else {
-        pushSoon();
+        applyAccountUI();
       }
-    }).catch(function () { /* offline: carry on with this device's copy */ });
+      /* Always save once signed in: a list carried by the sign-in link, or
+         made on this device, goes into the account. */
+      pushSoon();
+    }).catch(function () { /* offline: carry on with this device's copy */ applyAccountUI(); });
   }
   if (acct) {
-    acct.mount(document.getElementById('acct-box'), {
-      title: 'Save your checklist',
-      blurb: 'and pick it up on your phone or laptop. We\'ll email you a link to sign in.',
-      signedIn: function (email) { return 'Your checklist and ticks are saved to your account (' + email + ').'; }
-    });
-    acct.ready.then(pull);
+    acct.ready.then(function (u) { applyAccountUI(); pull(u); });
     acct.onChange(pull);
   }
 
@@ -994,7 +1345,7 @@
   /* ---------- start ---------- */
   var fromLink = null;
   var m = location.hash.match(/^#a=(.+)$/);
-  if (m) { try { fromLink = JSON.parse(atob(decodeURIComponent(m[1]))); } catch (e) { fromLink = null; } }
+  if (m) { try { fromLink = dec(decodeURIComponent(m[1])); } catch (e) { fromLink = null; } }
   if (fromLink && fromLink.reason && (fromLink.reason === 'deedpoll') !== DEEDPOLL) {
     /* A link to the other checklist: open it there. */
     location.replace((DEEDPOLL ? '/check/' : '/deed-poll/checklist/') + location.hash);
@@ -1004,6 +1355,21 @@
     state.answers = fromLink; save();
     history.replaceState(null, '', location.pathname);
   }
+  /* Opened from an emailed sign-in link: the list and ticks it carries. A
+     device that already has a list keeps it and adds the ticks. Keep the #
+     part of the address: it holds the sign-in. */
+  var lm = location.search.match(/[?&]l=([^&#]+)/);
+  if (lm) {
+    var carried = null;
+    try { carried = dec(decodeURIComponent(lm[1])); } catch (e) { carried = null; }
+    if (carried && carried.a && carried.a.reason && (carried.a.reason === 'deedpoll') === DEEDPOLL) {
+      if (!(state.answers && state.answers.reason)) state.answers = carried.a;
+      Object.keys(carried.t || {}).forEach(function (k) { state.ticks[k] = 1; });
+      save();
+    }
+    history.replaceState(null, '', location.pathname + location.hash);
+  }
+  var wantSignIn = /[?&]signin=1\b/.test(location.search);
   if (state.answers && state.answers.reason) {
     fillForm(state.answers);
     applyConditions();
@@ -1018,4 +1384,9 @@
     }
     show(0);
   }
+  if (wantSignIn && acct) acct.ready.then(function (u) {
+    if (u || !acct.signInShown) return;
+    if (!result.hidden && !emailForm.hidden) { emailForm.email.focus(); return; }
+    openIntroSignIn();
+  });
 })();
