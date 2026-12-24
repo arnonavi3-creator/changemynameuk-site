@@ -362,13 +362,38 @@
     helpSending = true;
     $('help-send').disabled = true;
     $('help-send').textContent = 'Sending…';
-    var body = ['form-name=scan-results', 'email=' + encodeURIComponent(email),
-      'old_surname=' + encodeURIComponent(oldNames().join(', ')), 'new_surname=' + encodeURIComponent(state.newSurname || ''),
-      'count=' + items.length, 'organisations=' + encodeURIComponent(items.map(helpLine).join('\n')),
-      'new_organisations=' + encodeURIComponent(newOrgLines(items))].join('&');
-    fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body })
-      .then(function (r) { if (!r.ok) throw new Error(); helpError(''); done(); })
-      .catch(function () { helpSending = false; renderHelp(); helpError('Sorry, that didn\'t send. Please try again.'); });
+    var newOrgs = newOrgLines(items);
+    var payload = {
+      email: email, old_surname: oldNames().join(', '), new_surname: state.newSurname || '',
+      new_organisations: newOrgs,
+      items: items.map(function (it) {
+        return { id: it.id, name: it.name, domain: it.domain, platform: it.platform, name_used: it.nameUsed, greeting: it.greeting };
+      })
+    };
+    var post = function (body) { return fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body }); };
+    /* The list goes to our own database (Netlify function scan-list). If that's down, it goes
+       to the old Netlify form instead, so it's never lost. */
+    var toNetlifyForm = function () {
+      return post(['form-name=scan-results', 'email=' + encodeURIComponent(email),
+        'old_surname=' + encodeURIComponent(payload.old_surname), 'new_surname=' + encodeURIComponent(payload.new_surname),
+        'count=' + items.length, 'organisations=' + encodeURIComponent(items.map(helpLine).join('\n')),
+        'new_organisations=' + encodeURIComponent(newOrgs)].join('&'))
+        .then(function (r) { if (!r.ok) throw new Error(); });
+    };
+    fetch('/.netlify/functions/scan-list', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+      .then(function (r) {
+        if (r.ok) {
+          /* Companies not on our list still go to the weekly organisation scan, with nothing personal. */
+          if (newOrgs) post('form-name=new-organisations&count=' + newOrgs.split('\n').length + '&new_organisations=' + encodeURIComponent(newOrgs)).catch(function () {});
+          return;
+        }
+        if (r.status === 400 || r.status === 429) {
+          return r.json().catch(function () { return {}; }).then(function (j) { var e = new Error(j.error || ''); e.shown = true; throw e; });
+        }
+        return toNetlifyForm();
+      }, toNetlifyForm)
+      .then(function () { helpError(''); done(); })
+      .catch(function (e) { helpSending = false; renderHelp(); helpError(e && e.shown && e.message ? e.message : 'Sorry, that didn\'t send. Please try again.'); });
   }
 
   function renderHelp() {
