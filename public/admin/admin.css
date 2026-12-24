@@ -69,7 +69,8 @@
 .list-table select { font-size: 14px; padding: 6px 8px; font-weight: 600; }
 .list-table select.who-us { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
 .list-table select.who-customer { color: var(--wax); border-color: var(--wax); }
-.list-table select.who-none { color: var(--muted); }
+.list-table select.who-checking { color: var(--muted); }
+.list-table td .sub { max-width: 220px; }
 .list-table td:last-child { max-width: 380px; }
 .who-counts { font-weight: 600; font-size: 15px; margin: 4px 0 8px; }
 .ghost-btn.danger { color: var(--error); border-color: var(--error); }

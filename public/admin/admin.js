@@ -108,14 +108,22 @@
   document.querySelectorAll('.back-link').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); location.hash = ''; }); });
 
   /* One organisation from a scanner list, with how to change the name there. */
-  /* Who makes the change with this organisation for this customer. Nothing is decided
-     for any organisation yet, so it starts as "Not decided yet" until we choose. */
-  var WHO_LIST = { '': 'Not decided yet', us: 'We do it', customer: 'Customer does it' };
-  function whoSelect(it, n) {
-    var who = WHO_LIST[it.who] ? it.who || '' : '';
-    return '<select class="who-' + (who || 'none') + '" data-who="' + n + '" aria-label="Who does it for ' + esc(it.name) + '">' + Object.keys(WHO_LIST).map(function (k) {
+  /* Who makes the change with this organisation for this customer. It starts from our
+     rule (admin/tools/build_instructions.py: original documents, in person, or an app or
+     account sign-in -> the customer; email or letter -> us; not checked -> we're
+     checking). A choice made here is saved on the list and wins over the rule. */
+  var WHO_LIST = { us: 'We do it', customer: 'Customer does it', checking: 'We\'re checking' };
+  function ruleFor(it, idx) {
+    var id = SL.find(idx, it);
+    var o = id ? idx.orgs[id] : null;
+    return o && WHO_LIST[o.w] ? { w: o.w, why: o.wr } : { w: 'checking', why: o ? 'we are still checking this organisation' : 'not in our database yet' };
+  }
+  function whoOf(it, idx) { return WHO_LIST[it.who] ? it.who : ruleFor(it, idx).w; }
+  function whoSelect(it, idx, n) {
+    var who = whoOf(it, idx), rule = ruleFor(it, idx);
+    return '<select class="who-' + who + '" data-who="' + n + '" aria-label="Who does it for ' + esc(it.name) + '">' + Object.keys(WHO_LIST).map(function (k) {
       return '<option value="' + k + '"' + (k === who ? ' selected' : '') + '>' + WHO_LIST[k] + '</option>';
-    }).join('') + '</select>';
+    }).join('') + '</select><span class="sub">' + (WHO_LIST[it.who] && it.who !== rule.w ? 'Changed by us. Rule says: ' + esc(WHO_LIST[rule.w].toLowerCase()) + ', ' + esc(rule.why) : esc(rule.why.charAt(0).toUpperCase() + rule.why.slice(1))) + '</span>';
   }
   /* One row per organisation: who it is, the name in its latest email, who does the
      change (a column of its own, so it reads at a glance), and what's needed. */
@@ -128,14 +136,14 @@
     return '<tr><td><b>' + esc(it.name) + '</b>' + (it.domain ? '<span class="sub">' + esc(it.domain) + (it.platform ? ' · via a shop platform' : '') + '</span>' : '') + '</td>' +
       '<td>' + (it.name_used === 'old name' ? '<span class="pill old">Old name</span>' : it.name_used === 'new name' ? '<span class="pill done">New name</span>' : '<span class="pill">Not sure</span>') +
       (it.greeting ? '<span class="sub">"' + esc(it.greeting) + '"</span>' : '') + '</td>' +
-      '<td>' + whoSelect(it, n) + '</td>' +
-      '<td>' + need + '<details class="howto-box"><summary>Full instructions</summary>' + SL.instructions(o) + '</details></td></tr>';
+      '<td>' + whoSelect(it, idx, n) + '</td>' +
+      '<td>' + need + (o ? '<details class="howto-box"><summary>Full instructions</summary>' + SL.instructions(o) + '</details>' : '') + '</td></tr>';
   }
 
-  function whoCounts(items) {
-    var c = { us: 0, customer: 0, '': 0 };
-    items.forEach(function (it) { c[WHO_LIST[it.who] ? it.who || '' : ''] += 1; });
-    return 'We do ' + c.us + ' · Customer does ' + c.customer + ' · Not decided ' + c[''];
+  function whoCounts(items, idx) {
+    var c = { us: 0, customer: 0, checking: 0 };
+    items.forEach(function (it) { c[whoOf(it, idx)] += 1; });
+    return 'We do ' + c.us + ' · Customer does ' + c.customer + ' · We\'re checking ' + c.checking;
   }
 
   function drawScanList(listId) {
@@ -157,13 +165,13 @@
         '<label for="list-note"><b>Notes</b></label><textarea id="list-note" placeholder="Only admins can see these notes">' + esc(l.admin_note || '') + '</textarea>' +
         '<div class="notes-row"><label class="inline-check"><input type="checkbox" id="list-handled"' + (l.handled_at ? ' checked' : '') + '> We\'ve dealt with this list</label>' +
         '<button type="button" class="ghost-btn" id="save-list">Save</button><span id="list-saved" class="fine" role="status"></span></div>' +
-        '<h2>Organisations</h2><p class="fine">Old name first. Choose who does each change in the "Who does it" column; it saves straight away. Instructions come from our name change database' + (idx.built ? ' (copy of ' + esc(day(idx.built)) + ')' : '') + '.</p>' +
-        '<p id="who-counts" class="who-counts">' + esc(whoCounts(l.items || [])) + '</p>' +
+        '<h2>Organisations</h2><p class="fine">Old name first. "Who does it" follows our rule (original documents, in person, or an app or account sign-in: the customer; email or letter: us). Change any row and it saves straight away. Instructions come from our name change database' + (idx.built ? ' (copy of ' + esc(day(idx.built)) + ')' : '') + '.</p>' +
+        '<p id="who-counts" class="who-counts">' + esc(whoCounts(l.items || [], idx)) + '</p>' +
         '<div class="tbl"><table class="admin-table list-table"><thead><tr><th>Organisation</th><th>Name in their latest email</th><th>Who does it</th><th>How, and what\'s needed</th></tr></thead><tbody>' +
         items.map(function (it) { return listItemHtml(it, idx, it._n); }).join('') + '</tbody></table></div>';
       if (l.new_organisations) html += '<h2>Not on our list yet</h2><pre class="new-orgs">' + esc(l.new_organisations) + '</pre>';
       html += '<h2>Fix this list</h2><details class="add-list"><summary>Replace the organisations</summary>' +
-        '<p class="fine">Paste the whole Organisations box from the Netlify entry (open the entry itself, not the list view). This replaces the organisations and new organisations above, and resets "Who does it".</p>' +
+        '<p class="fine">Paste the whole Organisations box from the Netlify entry (open the entry itself, not the list view). This replaces the organisations and new organisations above, and resets "Who does it" to our rule.</p>' +
         '<label for="fix-count">Count (from the entry, optional)</label><input type="number" id="fix-count" min="1" max="500">' +
         '<label for="fix-orgs">Organisations</label><textarea id="fix-orgs" rows="8"></textarea>' +
         '<label for="fix-new-orgs">New organisations (optional)</label><textarea id="fix-new-orgs" rows="3"></textarea>' +
@@ -192,9 +200,9 @@
           var all = (l.items || []).slice();
           var n = Number(sel.getAttribute('data-who'));
           var c = {}; Object.keys(all[n]).forEach(function (k) { c[k] = all[n][k]; });
-          if (sel.value) c.who = sel.value; else delete c.who;
+          c.who = sel.value;
           all[n] = c;
-          db().from('scan_lists').update({ items: all }).eq('id', l.id).then(check).then(function () { l.items = all; sel.className = 'who-' + (sel.value || 'none'); $('who-counts').textContent = whoCounts(all); }).catch(fail);
+          db().from('scan_lists').update({ items: all }).eq('id', l.id).then(check).then(function () { l.items = all; sel.className = 'who-' + sel.value; $('who-counts').textContent = whoCounts(all, idx); }).catch(fail);
         });
       });
       $('save-list').addEventListener('click', function () {

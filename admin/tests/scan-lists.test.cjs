@@ -68,3 +68,12 @@ test('readPaste copes with lost line breaks, the New Organisations label, and sp
   assert.equal(SL.readPaste('Barclays (barclays.co.uk): old name\nHMRC: not sure').warnings.length, 0);
   assert.match(SL.readPaste('Barclays (barclays.co.uk): old name, "Dear Mrs Sm…').warnings.join(' '), /cut short|not sure/);
 });
+
+test('instructions.json carries who does it, and the box shows it', () => {
+  const data = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'public', 'admin', 'instructions.json'), 'utf8'));
+  const orgs = Object.values(data.orgs);
+  assert.ok(orgs.every((o) => ['us', 'customer', 'checking'].includes(o.w) && o.wr));
+  assert.equal(data.orgs['hm-passport-office'].w, 'customer', 'passport needs the original certificate');
+  assert.ok(orgs.filter((o) => o.s !== 'checked').every((o) => o.w === 'checking'));
+  assert.match(SL.instructions({ n: 'x', s: 'checked', w: 'us', wr: 'by email', m: [{ c: ['email'] }] }), /We do it[\s\S]*by email/);
+});

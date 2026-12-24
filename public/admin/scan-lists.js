@@ -129,7 +129,8 @@
     if (!o) return '<div class="howto"><p class="fine">Not in our database yet. Find their name change page or ask them.</p></div>';
     var head = o.s === 'checked' ? 'Checked' + (o.d ? ' ' + esc(ukDate(o.d)) : '') : 'Not confirmed: ' + esc(o.s);
     var ms = o.m || [];
-    var html = '<div class="howto"><p class="fine">' + head + (o.h && !ms.length ? ' · ' + link(o.h, 'Website') : '') + (o.src ? ' · ' + link(o.src, 'Their page') : '') + '</p>';
+    var WHO = { us: 'We do it', customer: 'Customer does it', checking: 'We\'re checking' };
+    var html = '<div class="howto">' + (WHO[o.w] ? '<p><b>' + WHO[o.w] + '</b>' + (o.wr ? ' <span class="fine">(' + esc(o.wr) + ')</span>' : '') + '</p>' : '') + '<p class="fine">' + head + (o.h && !ms.length ? ' · ' + link(o.h, 'Website') : '') + (o.src ? ' · ' + link(o.src, 'Their page') : '') + '</p>';
     if (!ms.length && o.s !== 'checked') html += '<p class="fine">No instructions found yet. Ask them directly, or look on their website.</p>';
     html += ms.map(function (m, n) {
       var rows = [];

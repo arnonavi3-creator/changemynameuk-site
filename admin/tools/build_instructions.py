@@ -31,6 +31,53 @@ def host(url):
     return m.group(1).lower() if m else None
 
 
+# Who does the change (Avi's rule, 24 Dec 2026):
+#   original documents, being there in person, or signing in to an app or account
+#   -> the customer; an email or a letter -> us; not checked yet -> we're checking.
+# Each method is judged on its own. Any method we can do by email or letter without
+# originals makes it ours. A checked method where the details don't settle it (no
+# channel recorded) counts as checking. Phone and chat need the customer on the line.
+US_CHANNELS = {'email', 'post'}
+CUSTOMER_CHANNELS = {'online', 'online form', 'online upload', 'app', 'account settings', 'branch', 'in person', 'phone', 'chat'}
+ORIGINALS = re.compile(r'\boriginal (marriage |civil partnership |birth )?(certificate|document|deed|decree|final order)s?\b|\boriginals\b', re.I)
+
+
+def needs_originals(m):
+    # A certified copy or a scan instead of the original means we can send it.
+    if m.get('cert') or m.get('sc') == 'yes':
+        return False
+    if m.get('orig'):
+        return True
+    return bool(ORIGINALS.search(m.get('pr') or ''))
+
+
+def method_who(m):
+    ch = set(m.get('c') or [])
+    if not ch:
+        return 'checking', 'no way of contacting them recorded'
+    if needs_originals(m):
+        return 'customer', 'needs original documents'
+    if ch & US_CHANNELS:
+        return 'us', 'by ' + ' or '.join(sorted(ch & US_CHANNELS, key=['email', 'post'].index)).replace('post', 'letter')
+    reason = {'branch': 'in a branch', 'in person': 'in person', 'app': 'in their app', 'online': 'in their online account',
+              'account settings': 'in their online account', 'online form': 'through their online form',
+              'online upload': 'by uploading documents to their account', 'phone': 'by phone', 'chat': 'by chat'}
+    return 'customer', 'only ' + ' or '.join(reason.get(c, c) for c in sorted(ch & CUSTOMER_CHANNELS) or sorted(ch))
+
+
+def who_does_it(out):
+    if out['s'] != 'checked' or not out.get('m'):
+        return 'checking', 'we are still checking this organisation'
+    judged = [method_who(m) for m in out['m']]
+    for w, r in judged:
+        if w == 'us':
+            return w, r
+    for w, r in judged:
+        if w == 'customer':
+            return w, r
+    return judged[0]
+
+
 def org_out(o):
     v = o.get('verification') or {}
     status = v.get('status') or 'unconfirmed'
@@ -61,6 +108,7 @@ def org_out(o):
         ms.append(mm)
     if ms:
         out['m'] = ms
+    out['w'], out['wr'] = who_does_it(out)
     return out
 
 
@@ -76,6 +124,8 @@ def main(argv):
     dest.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')))
     checked = sum(1 for o in orgs.values() if o['s'] == 'checked')
     print('wrote', dest, dest.stat().st_size, 'bytes,', len(orgs), 'organisations,', checked, 'checked')
+    from collections import Counter
+    print('who does it:', dict(Counter(o['w'] for o in orgs.values())))
     return 0
 
 
