@@ -143,3 +143,13 @@ test('checklist email: Resend refusal sends an alert without the visitor email',
   assert.doesNotMatch(alert.text, /visitor@example\.com/);
   assert.deepStrictEqual(alert.to, ['hello@changemynameuk.com']);
 });
+
+test('checklist email: no second email when /check/ sent a sign-in link instead', async () => {
+  process.env.RESEND_API_KEY = 're_x';
+  const calls = [];
+  globalThis.fetch = async (url) => { calls.push(String(url)); return new Response('{}', { status: 200 }); };
+  const event = { body: JSON.stringify({ payload: { id: 'sub_10', form_name: 'checklist-email', data: { email: 'visitor@example.com', list_link: '', signin: 'yes' } } }) };
+  const r = await checklistEmail.handler(event);
+  assert.strictEqual(r.statusCode, 200);
+  assert.strictEqual(calls.length, 0);
+});

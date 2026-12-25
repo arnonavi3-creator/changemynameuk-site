@@ -13,6 +13,8 @@ import ChecklistLifeQuestions from '../../components/ChecklistLifeQuestions.astr
   <div class="page-head" id="intro">
     <h1>Your name change checklist</h1>
     <p class="lede">Answer a few questions, about three minutes, and get a step-by-step list of every place to update, in the right order, with what each one needs. For many banks, energy firms, phone networks and councils, you'll also see that company's own process: how to tell them and which proof they accept. It's free and you don't need to sign up. Your answers stay on your device unless you choose to send them to us.</p>
+    <p class="intro-signin" id="intro-signin" hidden>Already saved your list? <button type="button" class="link-btn" id="intro-signin-btn">Sign in to see it</button></p>
+    <div id="intro-acct" class="acct-box" hidden></div>
   </div>
 
   <form id="quiz" class="checker quiz" novalidate>
@@ -55,6 +57,13 @@ import ChecklistLifeQuestions from '../../components/ChecklistLifeQuestions.astr
       <label class="opt"><input type="radio" name="order" value="unsure"> I'm not sure</label>
     </fieldset>
 
+    <fieldset data-step="where" data-if="reason=marriage|divorce">
+      <legend><span data-if="reason=marriage">Where is your wedding or civil partnership, or where was it?</span><span data-if="reason=divorce">Where did you get married or form your civil partnership?</span></legend>
+      <label class="opt"><input type="radio" name="where" value="uk"> In the UK</label>
+      <label class="opt"><input type="radio" name="where" value="abroad-en"> Outside the UK, and the certificate is in English</label>
+      <label class="opt"><input type="radio" name="where" value="abroad-tr"> Outside the UK, and the certificate isn't in English</label>
+    </fieldset>
+
     <fieldset data-step="nation" data-if="noplace">
       <legend>Where in the UK do you live?</legend>
       <label class="opt"><input type="radio" name="nation" value="england"> England</label>
@@ -89,7 +98,6 @@ import ChecklistLifeQuestions from '../../components/ChecklistLifeQuestions.astr
       <label class="opt"><input type="checkbox" name="docs" value="licence"> A UK driving licence</label>
       <label class="opt" data-if="reason=marriage"><input type="checkbox" name="docs" value="copies"> More than one official copy of my marriage or civil partnership certificate</label>
       <label class="opt" data-if="reason=divorce"><input type="checkbox" name="docs" value="copies"> More than one official copy of my marriage or civil partnership certificate, and of my final order if I have it</label>
-      <label class="opt" data-if="reason=marriage"><input type="checkbox" name="docs" value="abroad"> A certificate from a marriage outside the UK</label>
       <label class="opt" data-if="needdp"><input type="checkbox" name="docs" value="deedpoll"> A signed deed poll already</label>
     </fieldset>
 

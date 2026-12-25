@@ -84,6 +84,8 @@ If you plan to use an email address on the domain (like hello@changemynameuk.com
 3. In Netlify, go to Site configuration > Environment variables and add `RESEND_API_KEY`. Optionally add `MAIL_FROM` (default `Avi at Change My Name UK <hello@changemynameuk.com>`) and `MAIL_REPLY_TO`.
 4. Redeploy, then test the box on /check/. Logs are in Netlify > Logs > Functions.
 
+On /check/, where customer accounts are on, the "Save your list" box also emails a Supabase sign-in link that opens the list (with its ticks, in `?l=`) on any device, and sends `signin=yes` with the form so this function doesn't send a second email. The sign-in email's wording is Supabase's Magic Link template (Authentication > Emails > Templates). The deed poll checklist has no accounts, so there this function still emails the list link.
+
 ## Alerts, tests and backups
 
 - **Alerts:** if a checklist email can't be sent, or a Stripe payment can't be saved in Supabase, `netlify/functions/lib/alert.mjs` emails `ALERT_EMAIL` (default hello@changemynameuk.com) through Resend. Alerts never contain customer details, only what failed and an id to look up.

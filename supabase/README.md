@@ -6,6 +6,10 @@ Customers can sign in with an emailed link (no password) to save their checklist
 |---|---|
 | `supabase/schema.sql` | Tables, security rules (row level security), triggers and the admin view. Run in the Supabase SQL editor; safe to run again |
 | `supabase/2026-12-security-fixes.sql` | One-off change for projects set up before Dec 2026: moves admin notes into `admin_notes` and hides email-matched payments from customers. Run once after `payments.sql`; safe to run again |
+| `supabase/2026-12-old-name-check.sql` | One-off change for projects set up before Dec 2026: new sources `public_scan` and `customer_message`, new status `held`, new `detail` column, and only admins can add public scan rows. Run once; safe to run again |
+| `supabase/2026-12-scan-lists.sql` | One-off change (Dec 2026): the `scan_lists` table for lists sent from the inbox scanner's "Send my list", and `submit_scan_list()`, the only way the website can add one. Run once; safe to run again |
+| `admin/scan-lists.js`, `admin/instructions.json` | The admin page's scanner lists and "How to change it" boxes. `instructions.json` is built from the private name change database by `admin/tools/build_instructions.py` (tests in `admin/tests/`) |
+| `admin/old-name-import.js` | Turns a public scan file into one row per confirmed organisation (tests in `admin/tests/`) |
 | `js/account-config.js` | Supabase project address and publishable key (both public by design), and `publicSignIn`: while `false`, the checklist's sign-in box only shows on deploy previews and localhost |
 | `js/account.js` | Sign-in box, and saving the checklist and scanner to the database |
 | `js/vendor/supabase-2.118.0.js` | Supabase's browser library (copied from npm so pages with a strict security policy can load it from this site) |
@@ -41,9 +45,42 @@ Done means the customer says so. Confirmed means there's evidence (an email, the
 8. When steps 7 and 9 are done, set `publicSignIn: true` in `js/account-config.js` so customers on the live site see the sign-in box.
 9. **Paperwork:** sign Supabase's Data Processing Addendum (dashboard, **Organization settings > Legal documents**), and register with the ICO before real customers sign in.
 
+## Notes on steps and the "Your plan" panel
+
+Run `supabase/2026-12-step-notes.sql` once (SQL Editor > New query > paste > Run). It adds:
+
+- `progress_notes`: notes on a step of a customer's list (`item_key` as in `progress`). Customers add and delete their own (author `customer`) on /check/. We add them on /admin/ (author `staff`). Juliet, our assistant, will add them with the secret key (author `bot`). Until it's run, notes stay on the visitor's device and /admin/ shows a reminder.
+- `my_plan()`: tells a signed-in customer which plan they've paid for (products, status, date only), matched by account or by the email they signed in with. /check/ then shows "Your plan" and marks each step "We're doing this" or "You do this", using the "who does it" rule in `admin/tools/build_instructions.py` (copied into `public/check/guidance.json` as `w` by `build_checklist_guidance.py`).
+
 ## The inbox scanner
 
 `CMNAccount.syncScan(state, orgFor)` saves the scanner's tracker (one row per organisation; never email text). The scanner page (`/scan/`, PR #8) needs a few small changes to use it: load `/js/account-config.js` and `/js/account.js`, call `CMNAccount.syncScan(state, org)` in its `save()`, add a `<div id="acct-box" class="acct-box">` mounted with `CMNAccount.mount`, and add `https://*.supabase.co` to `connect-src` in its security policy.
+
+## Lists sent from the inbox scanner
+
+When someone ticks the box on `/scan/` and presses **Send my list**, the page sends the list to the Netlify function `scan-list`, which saves it in `scan_lists` (through `submit_scan_list()`, using only the publishable key) and emails `NOTIFY_EMAIL` (default `ALERT_EMAIL`, else hello@changemynameuk.com) with a link to the list on `/admin/`. The email says who sent it and how many organisations; the list itself stays in the database. If the database can't be reached, the page sends the list to the old Netlify form `scan-results` instead, and we get an alert. Companies not on our list still go to the Netlify form `new-organisations` (names and web addresses only), which the Thursday scan reads.
+
+Each list is linked to the customer account with the same email, also if they sign up later. On `/admin/` the lists are at the top: open one to see each organisation, the name its latest email used, and how to change the name there (method, proof, documents, fee, link). Tick **We've dealt with this list** when done. Lists sent before 23 Dec 2026 are in Netlify (Forms > scan-results, including Spam submissions): copy them in with **Add a list from an old Netlify form entry**.
+
+To refresh the instructions after the database changes: `python3 admin/tools/build_instructions.py <project folder>/business-plans/name-change-db/organisations.json`, then commit `public/admin/instructions.json`.
+
+## Where each change comes from
+
+Every row in `progress` has a `source`: `checklist` (the /check/ questionnaire), `scanner` (inbox scan), `public_scan` (an organisation where the public scan found the old name), `customer_message` (a text or a photo of a letter the customer sent; the label is ready, the intake isn't built) or `admin` (we added it). The admin page shows it in the **From** column, and when the same organisation (`org_id`) was found more than one way, "Also: ...".
+
+## Public scan (Old Name Check) results
+
+The scan is run by hand from `business-plans/old-name-check/tooling/` and writes `reports/<id>/<date>.json` and `.html`. Those files hold Brave's search results, which Brave's API terms (3(b)) don't let us keep, so they only last for the review.
+
+1. Open the customer in `/admin/`, scroll to **Add public scan results** and choose the `.json` file. It's read in the browser and never uploaded.
+2. Results are grouped by organisation. Weak matches, anything about someone else, and for a common name anything short of a strong match are already left out. Open each page and tick **It's them** only for pages that really are them. If the page itself shows something private (religion, sexuality, health, a court case), also tick **Shows something private**.
+3. Press **Save to their list**. Each organisation with a ticked page becomes one row (`source` `public_scan`, `item_key` `web:<catalogue id or site>`), with `next_step` the action and `detail` = `{ site, category, who, pages: [{ url, shows, confirmed_on, sensitive? }], found_on, last_scan_on, scan_id }`. `who` is `we`, `you` or `cant`. `shows` is our own words, built from what matched ("old name, town and employer"), never the private detail itself. The page's title and text are never saved.
+4. Private pages go in a separate row (`web:<...>:held`) with status `held`. Nothing is sent until the customer says yes on /check/ (status goes to `to_do`) or no (`not_needed`).
+5. Delete the scan files: `python3 old_name_check.py --done <id>` (and `--purge` deletes anything older than a day).
+
+A later scan of the same customer keeps each organisation's status and earlier pages, adds new pages, and offers to mark organisations whose pages have all gone as confirmed.
+
+Signed-in customers see the results on `/check/` under **Your old name online**: pages waiting for their yes first, then grouped by who acts, each tagged "Public scan" and, where the organisation is also a checklist step, "Also on your checklist", with "Also found online" under that step. They can tick their own ones and press **Not me**. They can't add rows or change what a row says: the database refuses that (`progress_before` in `schema.sql`).
 
 ## Backups
 

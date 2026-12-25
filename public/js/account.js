@@ -10,9 +10,17 @@
      CMNAccount.onChange(fn)            fn(user) after sign-in or sign-out
      CMNAccount.mount(el, opts)         draws the sign-in box into el
      CMNAccount.loadChecklist()         -> { answers, rows } or null
+     CMNAccount.loadWebFinds()          -> public scan organisations on their list
      CMNAccount.saveChecklist(answers, items, ticks)
      CMNAccount.setItem(key, fields)    update one progress row
      CMNAccount.syncScan(state, orgFor) save the inbox scanner's tracker
+     CMNAccount.loadScan()              -> the saved tracker, shaped like the
+                                          scanner's own (for the checklist)
+     CMNAccount.myPlan()                -> { products, status, paid_at } of their
+                                          paid plan, or null (free, or SQL not run)
+     CMNAccount.loadNotes()             -> notes on their steps, or null
+     CMNAccount.addNote(key, body)      add the customer's own note to a step
+     CMNAccount.deleteNote(id)          delete one of their own notes
      CMNAccount.client()                the Supabase client (admin page) */
 (function () {
   'use strict';
@@ -91,12 +99,14 @@
 
   /* ---------- sign in / out ---------- */
 
-  function sendLink(email) {
+  /* redirect: where the emailed link opens (default: this page). It must
+     match the Redirect URLs set in Supabase (https://changemynameuk.com/**). */
+  function sendLink(email, redirect) {
     return ready.then(function () {
       if (!client) throw new Error('Sign-in isn\'t available right now.');
       return client.auth.signInWithOtp({
         email: email,
-        options: { emailRedirectTo: location.origin + location.pathname, shouldCreateUser: true }
+        options: { emailRedirectTo: redirect || (location.origin + location.pathname), shouldCreateUser: true }
       });
     }).then(check);
   }
@@ -168,13 +178,61 @@
     });
   }
 
+  /* ---------- public scan ----------
+     Places where the customer's old name shows up online. We add these from
+     the admin page after checking them (source 'public_scan', keys 'web:...');
+     the customer can only change their status. */
+  function loadWebFinds() {
+    return need().then(function () {
+      return client.from('progress').select('item_key, org_id, title, status, status_on, confirmed_how, next_step, detail')
+        .eq('user_id', user.id).eq('source', 'public_scan');
+    }).then(check).then(function (rows) { return rows || []; });
+  }
+
   function setItem(key, fields) {
     return need().then(function () {
       return client.from('progress').update(fields).eq('user_id', user.id).eq('item_key', key);
     }).then(check);
   }
 
+  /* ---------- paid plan ----------
+     my_plan() (supabase/2026-12-step-notes.sql) returns only the products,
+     status and date of a paid order made while signed in or with the same
+     email they signed in with: never the payer's name, address or amount. */
+  function myPlan() {
+    return need().then(function () { return client.rpc('my_plan'); })
+      .then(check).then(function (rows) { return (rows && rows[0]) || null; })
+      .catch(function () { return null; });
+  }
+
+  /* ---------- notes on steps ----------
+     progress_notes: one row per note on a step (item_key), written by the
+     customer (author 'customer'), by Juliet, our assistant ('bot', server
+     only), or by us ('staff', admin page). */
+  function loadNotes() {
+    return need().then(function () {
+      return client.from('progress_notes').select('id, item_key, author, body, created_at').eq('user_id', user.id).order('created_at');
+    }).then(check).catch(function () { return null; });
+  }
+  function addNote(key, body) {
+    return need().then(function () {
+      return client.from('progress_notes').insert({ user_id: user.id, item_key: key, author: 'customer', body: body });
+    }).then(check);
+  }
+  function deleteNote(id) {
+    return need().then(function () {
+      return client.from('progress_notes').delete().eq('id', id).eq('user_id', user.id).eq('author', 'customer');
+    }).then(check);
+  }
+
   /* ---------- inbox scanner ---------- */
+
+  /* Scanner rows are saved as 'scan:<organisation id>'. Checklist steps and
+     catalogue organisations share some ids (hmrc, slc, paypal,
+     companies-house), and both kinds of row live in one table with one row
+     per item_key, so without the prefix a scan would overwrite a checklist
+     tick. */
+  var SCAN = 'scan:';
 
   var scanTimer = null;
   /* Saves one row per organisation in the scanner's tracker. Called after
@@ -206,7 +264,7 @@
         } else if (s.askedOn) { status = 'asked'; on = iso(s.askedOn); }
         var used = s.body && s.body.status && s.body.status !== 'unknown' ? s.body.status : 'unknown';
         return {
-          user_id: user.id, item_key: id, org_id: /^x-/.test(id) ? null : id, title: o.name || id,
+          user_id: user.id, item_key: SCAN + id, org_id: /^x-/.test(id) ? null : id, title: o.name || id,
           source: 'scanner', phase: o.phase || null, status: status, status_on: on || new Date().toISOString(),
           asked_on: iso(s.askedOn), confirmed_how: how, name_in_use: used, remind_on: s.remindOn ? iso(s.remindOn).slice(0, 10) : null
         };
@@ -219,6 +277,28 @@
       if (names.old_surname || names.new_surname) jobs.push(client.from('profiles').update(names).eq('id', user.id).then(check));
       jobs.push(client.from('profiles').update({ stage: 'scanned' }).eq('id', user.id).in('stage', ['signed_up', 'checklist']).then(check));
       return Promise.all(jobs);
+    });
+  }
+
+  /* The tracker saved by syncScan, as { orgs, custom } in the scanner's own
+     shape, so the checklist can show inbox finds on a device that never ran
+     the scan. Organisations the customer hid are left out. Null if none. */
+  function loadScan() {
+    return need().then(function () {
+      return client.from('progress').select('item_key, org_id, title, status, confirmed_how, name_in_use')
+        .eq('user_id', user.id).eq('source', 'scanner');
+    }).then(check).then(function (rows) {
+      var orgs = {}, custom = {};
+      (rows || []).forEach(function (r) {
+        if (r.status === 'not_needed' || r.item_key.indexOf(SCAN) !== 0) return;
+        var id = r.item_key.slice(SCAN.length);
+        var s = { kept: true };
+        if (r.status === 'confirmed' || r.status === 'done') s.confirmed = { byName: r.confirmed_how === 'new_name_in_email' };
+        if (r.name_in_use && r.name_in_use !== 'unknown') s.body = { status: r.name_in_use };
+        orgs[id] = s;
+        if (!r.org_id) custom[id] = { id: id, name: r.title, item: [] };
+      });
+      return Object.keys(orgs).length ? { orgs: orgs, custom: custom } : null;
     });
   }
 
@@ -264,7 +344,7 @@
       var btn = el.querySelector('button[type="submit"]');
       btn.disabled = true;
       btn.textContent = 'Sending…';
-      sendLink(email).then(function () { sent = email; draw(); }, function (err) {
+      sendLink(email, typeof opts.redirect === 'function' ? opts.redirect() : opts.redirect).then(function () { sent = email; draw(); }, function (err) {
         draw(/rate|seconds/i.test(err && err.message) ? 'Please wait a minute before asking for another link.' : 'Sorry, we couldn\'t send the link. Please try again.', true);
       });
     });
@@ -288,9 +368,17 @@
     sendLink: sendLink,
     signOut: signOut,
     loadChecklist: loadChecklist,
+    loadWebFinds: loadWebFinds,
     saveChecklist: saveChecklist,
     setItem: setItem,
     syncScan: syncScan,
+    loadScan: loadScan,
+    myPlan: myPlan,
+    loadNotes: loadNotes,
+    addNote: addNote,
+    deleteNote: deleteNote,
+    /* true when the sign-in box may show here (publicSignIn, or a test host) */
+    get signInShown() { return enabled && (cfg.publicSignIn !== false || /^deploy-preview-|^localhost$|^127\.0\.0\.1$/.test(location.hostname)); },
     client: function () { return client; }
   };
 

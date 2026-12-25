@@ -30,6 +30,35 @@
   <p id="load-error" class="error" role="alert" hidden></p>
 
   <section id="list" hidden>
+    <h2>Lists sent from the inbox scanner</h2>
+    <p class="fine">Each time someone presses "Send my list" on the scanner, their list appears here and we get an email. Click a list to see how to change the name with each organisation.</p>
+    <div class="admin-tools">
+      <label class="inline-check"><input type="checkbox" id="show-handled"> Show lists we've dealt with</label>
+      <span id="scan-count" class="fine"></span>
+    </div>
+    <div class="tbl"><table class="admin-table">
+      <thead><tr><th>Sent</th><th>From</th><th>Organisations</th><th>Old name in latest email</th><th>Customer account</th><th>Dealt with</th></tr></thead>
+      <tbody id="scan-rows"></tbody>
+    </table></div>
+    <details class="add-list">
+      <summary>Add a list from an old Netlify form entry</summary>
+      <p class="fine">For lists sent before 23 Dec 2026, which went to Netlify (Forms &gt; scan-results, and its Spam submissions). Copy each box from the Netlify entry into the matching box here.</p>
+      <div class="add-grid">
+        <label>Email <input type="email" id="add-email" autocomplete="off"></label>
+        <label>Old surname <input type="text" id="add-old" autocomplete="off"></label>
+        <label>New surname <input type="text" id="add-new" autocomplete="off"></label>
+        <label>Sent on <input type="date" id="add-date"></label>
+        <label>Count (from the entry, optional) <input type="number" id="add-count" min="1" max="500"></label>
+      </div>
+      <label for="add-orgs">Organisations (open the entry in Netlify first: the list view cuts long entries short)</label>
+      <textarea id="add-orgs" rows="8" placeholder='Barclays (barclays.co.uk): old name, "Dear Mrs Smith"'></textarea>
+      <label for="add-new-orgs">New organisations (optional: "domain | name". Also found if pasted into the box above)</label>
+      <textarea id="add-new-orgs" rows="3"></textarea>
+      <div id="add-preview" class="add-preview" role="status"></div>
+      <div class="notes-row"><button type="button" class="ghost-btn" id="add-list">Add this list</button><span id="add-status" class="fine" role="status"></span></div>
+    </details>
+
+    <h2>Customers</h2>
     <div class="admin-tools">
       <label class="sr" for="q">Search customers</label>
       <input id="q" type="search" placeholder="Search by email or name">
@@ -50,6 +79,11 @@
     </table></div>
   </section>
 
+  <section id="scan-detail" hidden>
+    <p><a href="#" class="back-link">All lists and customers</a></p>
+    <div id="scan-detail-body"></div>
+  </section>
+
   <section id="detail" hidden>
     <p><a href="#" id="back">All customers</a></p>
     <div id="detail-body"></div>
@@ -57,6 +91,8 @@
 </main>
 <script src="/js/account-config.js"></script>
 <script src="/js/account.js"></script>
+<script src="/admin/old-name-import.js"></script>
+<script src="/admin/scan-lists.js"></script>
 <script src="/admin/admin.js"></script>
 </body>
 </html>

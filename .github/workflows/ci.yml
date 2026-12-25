@@ -26,5 +26,7 @@ jobs:
         run: node --test "netlify/tests/*.test.mjs"
       - name: Inbox scanner tests
         run: node --test "scan/tests/*.test.cjs"
+      - name: Old Name Check import tests
+        run: node --test "admin/tests/*.test.cjs"
       - name: Build the site
         run: npm run build

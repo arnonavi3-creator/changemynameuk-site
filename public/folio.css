@@ -1,0 +1,108 @@
+/* "First Folio" design (Dec 2026). Loaded after style.css by src/layouts/Base.astro.
+   Theme: "What's in a name? That which we call a rose / By any other name would smell as sweet."
+   Black ink on white, one crimson, square corners, and a faint rose sketch behind the page. */
+:root {
+  --bg: #fdfdfb; --surface: #fdfdfb; --ink: #1d1a1a; --muted: #4a4442; --accent: #1d1a1a; --accent-ink: #fdfdfb;
+  --cta: #9c1233; --wax: #9c1233; --line: #1d1a1a; --blush: #fdfdfb; --sage: #fdfdfb; --tint: #f8ecee;
+  --display: "EB Garamond", Georgia, serif; --body: "EB Garamond", Georgia, serif;
+  --mono: "IM Fell English SC", "EB Garamond", serif; --hand: "EB Garamond", Georgia, serif;
+  --radius: 0px; --radius-sm: 0px; --shadow: none; --shadow-lift: 6px 6px 0 #1d1a1a;
+}
+html { overflow-x: clip; }
+body { font-size: 20px; line-height: 1.55; }
+h1, h2 { font-weight: 500; letter-spacing: -0.01em; }
+section { border-top: 3px double var(--ink); }
+.button, button { border-radius: 0; font-size: 19px; }
+
+/* Header */
+.brand, .brand-name { font-family: "IM Fell English SC", serif; font-weight: 400; }
+header.site { border-bottom: 3px double var(--ink); }
+header.site-centered .main-nav { font-size: 19px; }
+header.site-centered .main-nav a { white-space: nowrap; }
+@media (max-width: 1100px) and (min-width: 761px) {
+  header.site-centered .wrap { display: flex; flex-direction: column; gap: 10px; }
+  header.site-centered .brand { margin: 0; }
+}
+@media (max-width: 760px) {
+  header.site { padding: 12px 0 10px; }
+  header.site-centered .main-nav { font-size: 15px; gap: 2px 14px; }
+}
+
+/* Cards and boxes: ruled, flat, square */
+.path-card, .process-card, .card, .story-card, .how-steps li, .icon-card, .tier, .price-card, .review, .trust-badge {
+  border: 1px solid var(--ink) !important; box-shadow: none; background: var(--bg) !important; }
+.free-box, .signup, .cta-box, .todo-item, .acct-box, .email-list, .help-links li { border: 1px solid var(--ink) !important; box-shadow: none !important; border-radius: 0 !important; }
+.free-box, .signup, .cta-box, .todo-item, .acct-box, .email-list { background: #fff !important; }
+.path-card { outline: 1px solid var(--ink); outline-offset: -7px; padding: 36px !important; }
+input[type="text"], input[type="email"], input[type="tel"], input[type="date"], input[type="search"], select, textarea {
+  border-radius: 0 !important; border-color: #6b6462 !important; font-family: var(--body) !important; }
+.soon-list { border-radius: 0; background: var(--tint); }
+.soon-item { border-radius: 0; }
+
+/* Headings, labels and lists */
+.eyebrow, .path-tag, .foot-h, .process-card dt { text-transform: none; letter-spacing: 0; }
+.eyebrow { font-family: var(--mono); font-size: 20px !important; color: var(--cta); text-align: center; margin-bottom: 4px; }
+.story .eyebrow, .hero2-copy .eyebrow { text-align: left; }
+.home section > .wrap > h2, .home .process h2 { text-align: center; margin-left: auto; margin-right: auto; }
+.process-lede { text-align: center; margin-left: auto; margin-right: auto; }
+.process-card dt { font-size: 16px; }
+.process-card dl { font-size: 18px; }
+.how-steps .num { background: none !important; color: var(--cta) !important; font: italic 44px/1 var(--display); border: 0; width: auto; }
+.faq summary { font-size: 21px; }
+.process, .faq { background: var(--tint); }
+.crumbs, .tbl th, .doc th { font-family: var(--mono); }
+.story-photo, .story-photo img { border-radius: 0 !important; }
+.story-photo img { border: 1px solid var(--ink); padding: 6px; }
+
+/* Homepage hero: the quote, the headline and the photo */
+.hero2, .cta-band { position: relative; overflow: hidden; }
+.hero2 { border-top: 0; padding-top: 28px; }
+.hero2 > .wrap, .cta-band > .wrap { position: relative; z-index: 1; }
+.epigraph { margin: 0 0 36px; padding: 14px 0 28px; text-align: center; border-bottom: 1px solid var(--ink); }
+.epigraph blockquote { margin: 0; }
+.epigraph blockquote p { margin: 0 0 8px; font-style: italic; font-size: clamp(27px, 3.9vw, 54px); line-height: 1.18; }
+.epigraph blockquote span { display: block; text-wrap: balance; }
+.epigraph figcaption { font-family: var(--mono); font-size: 19px; color: var(--cta); }
+.hero2-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 64px; align-items: center; }
+.hero2 h1 { margin-top: 0; font-size: clamp(36px, 4vw, 58px); }
+.hero2 .lede { font-size: 22px; }
+.hero2-photo { max-width: 440px; justify-self: end; }
+/* Homepage headline: three lines, its top level with the top of the photo */
+.hero2 h1 span { display: block; }
+.home:not(.back-page) .hero2-grid { align-items: start; }
+@media (min-width: 761px) { .home:not(.back-page) .hero2 h1 { margin-top: -0.21em; } }
+.hero2-photo img { border: 1px solid var(--ink); padding: 10px; background: #fff; border-radius: 0; box-shadow: none; height: auto; }
+.hero2-photo .hand-note { font-style: italic; font-size: 24px; transform: none; border-bottom: 1px solid var(--ink); padding-bottom: 8px; }
+
+/* Closing band */
+.cta-band { background: #9c1233 !important; color: #fdfdfb; text-align: center; }
+.cta-band h2, .cta-band p { color: #fdfdfb; }
+.cta-band .button.light { background: #fdfdfb; border-color: #fdfdfb; color: #1d1a1a; }
+
+/* The rose sketch */
+.sketch { position: absolute; pointer-events: none; height: auto; max-width: none; }
+.sketch-bg { z-index: 0; width: 860px; left: 50%; top: -20px; transform: translateX(-46%); opacity: .13; }
+.sketch-cta { width: 460px; right: -70px; top: -90px; opacity: .22; filter: invert(1); }
+body.inner main { position: relative; isolation: isolate; min-height: 60vh; }
+body.inner main::before { content: ""; position: absolute; z-index: -1; top: 0; right: max(-60px, calc(50% - 50vw)); width: 520px; height: 652px;
+  background: url(/img/rose-sketch.png) no-repeat top right / contain; opacity: .11; pointer-events: none; }
+body.inner section { border-top-width: 1px; border-top-style: solid; }
+body.inner main > section:first-child, body.inner .page-head { border-top: 0; }
+
+@media (max-width: 760px) {
+  .hero2-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .hero2-photo { max-width: none; justify-self: stretch; }
+  .sketch-bg { width: 620px; top: 30px; opacity: .11; }
+  .sketch-cta { width: 300px; right: -90px; }
+  body.inner main::before { width: 260px; height: 326px; opacity: .08; right: 0; }
+}
+@media print { .sketch, body.inner main::before { display: none; } }
+
+/* Checklist (Dec 2026 UX review): an empty progress bar shouldn't look full,
+   since --line is black ink in this design. */
+.quiz-progress, .result-meter { background: var(--tint); }
+.plan-panel { border: 1px solid var(--ink); border-radius: 0; background: #fff; outline: 1px solid var(--ink); outline-offset: -7px; }
+.who { border-radius: 0; border-color: var(--ink); }
+.who-us { background: #fff; }
+.who-you { background: var(--tint); }
+.note-form textarea { border-radius: 0; }
