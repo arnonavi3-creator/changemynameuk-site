@@ -755,3 +755,52 @@ a.tag.web-step { text-decoration: none; }
 .soon-jump { font-size: 14px; white-space: nowrap; }
 .todo-item { scroll-margin-top: 110px; }
 @media (max-width: 600px) { .soon-item { grid-template-columns: 22px minmax(0, 1fr); align-items: start; } .soon-jump { grid-column: 2; } }
+
+/* ---------- Checklist after the list is made (Dec 2026 UX review) ---------- */
+/* The heading isn't hidden under the sticky header after the last question. */
+#result, #result-title { scroll-margin-top: 120px; }
+.save-box { margin: 0 0 28px; }
+.save-box[hidden], .help-cards[hidden], .intro-signin[hidden], .consent[hidden] { display: none; }
+.save-box .acct-box, .save-box .email-list { margin-top: 0; }
+.intro-signin { margin: 12px 0 0; font-size: 16px; }
+.intro-signin .link-btn { font-size: 16px; color: var(--ink); }
+#intro-acct { margin: 12px 0 24px; }
+/* How it's done and what you'll need, above each step's explanation. */
+.step-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px 12px; margin: 8px 0 0; font-size: 15px; line-height: 1.5; }
+.step-facts dt { font-weight: 600; color: var(--ink); }
+.step-facts dd { margin: 0; color: var(--muted); }
+/* Paid plans: who does each step. */
+.who-line { margin: 8px 0 0 !important; }
+.who { display: inline-block; font-size: 13px; font-weight: 600; line-height: 1.6; padding: 1px 9px; border: 1px solid var(--line); border-radius: 99px; color: var(--ink); background: var(--bg); }
+.who-us { background: var(--sage); border-color: var(--accent); }
+.who-you { background: var(--blush); border-color: var(--wax); }
+.who-checking { border-style: dashed; }
+.who-status { font-size: 13px; color: var(--muted); margin-left: 6px; }
+.plan-panel { border: 1px solid var(--accent); border-radius: var(--radius); padding: 22px 24px; margin: 0 0 28px; background: var(--surface); }
+.plan-eyebrow { margin: 0; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--wax); }
+.plan-panel h3 { margin: 4px 0 10px; }
+.plan-panel p { margin: 10px 0 0; font-size: 16px; line-height: 1.6; }
+.plan-counts { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 16px; }
+.plan-counts b { font-size: 22px; margin-right: 4px; }
+.plan-filter { display: flex; flex-wrap: wrap; gap: 8px; }
+.plan-filter .ghost-btn { font-size: 15px; padding: 6px 12px; }
+.plan-filter .is-on { background: var(--accent); color: var(--accent-ink); }
+.todo-item[hidden], .phase[hidden] { display: none; }
+/* Notes on each step. */
+.step-notes { margin-top: 10px; }
+.notes summary { cursor: pointer; font-size: 15px; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; width: fit-content; }
+.note-list { list-style: none; padding: 0; margin: 10px 0 0; }
+.note { border-left: 3px solid var(--line); padding: 4px 0 4px 12px; margin: 0 0 8px; }
+.note-bot, .note-staff { border-left-color: var(--wax); }
+.todo-item .note p { margin: 0; font-size: 15px; }
+.note-meta time { color: var(--muted); font-size: 13px; margin-left: 4px; }
+.note-meta .link-btn { font-size: 13px; }
+.note-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; margin-top: 10px; }
+.note-form textarea { flex: 1 1 260px; min-width: 0; font: inherit; font-size: 15px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--bg); color: var(--ink); }
+.note-form .ghost-btn { font-size: 15px; padding: 8px 14px; }
+.notes .fine { margin: 6px 0 0; }
+@media print {
+  .save-box, .step-notes, .plan-filter, .intro-signin { display: none !important; }
+}
+.next-steps { padding-left: 22px; margin: 0 0 24px; }
+.next-steps li { margin: 0 0 12px; line-height: 1.6; }

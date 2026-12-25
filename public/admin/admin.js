@@ -311,9 +311,18 @@
       db().from('events').select('*').eq('user_id', id).order('created_at', { ascending: false }).limit(60),
       /* Notes live in admin_notes (admins only), not on the customer's own profile row. */
       db().from('admin_notes').select('note').eq('user_id', id).maybeSingle(),
-      loadInstructions()
+      loadInstructions(),
+      /* Notes on each step, by the customer, Juliet or us (supabase/2026-12-step-notes.sql). */
+      db().from('progress_notes').select('id, item_key, author, body, created_at').eq('user_id', id).order('created_at')
+        .then(function (res) { return res.error ? null : res.data; }, function () { return null; })
     ]).then(function (r) {
-      var p = check(r[0]), items = check(r[1]) || [], cl = check(r[2]), ev = check(r[3]) || [], note = check(r[4]), idx = r[5];
+      var p = check(r[0]), items = check(r[1]) || [], cl = check(r[2]), ev = check(r[3]) || [], note = check(r[4]), idx = r[5], stepNotes = r[6];
+      var NOTE_BY = { customer: 'Customer', bot: 'Juliet', staff: 'Us' };
+      var notesOf = function (key) {
+        return (stepNotes || []).filter(function (n) { return n.item_key === key; }).map(function (n) {
+          return '<span class="sub step-note"><b>' + esc(NOTE_BY[n.author] || n.author) + ', ' + esc(when(n.created_at)) + ':</b> ' + esc(n.body) + '</span>';
+        }).join('');
+      };
       var theirLists = lists.filter(function (l) { return l.user_id === id; });
       /* Steps that dropped off the customer's list go last. */
       items.sort(function (x, y) { return (x.status === 'not_needed') - (y.status === 'not_needed'); });
@@ -356,7 +365,7 @@
           return '<tr><td><b>' + esc(i.title) + '</b>' + (i.org_id && i.org_id !== i.item_key ? '<span class="sub">' + esc(i.org_id) + '</span>' : '') +
             (d ? '<span class="sub">' + esc(WHO[d.who] || '') + (i.next_step ? ' · ' + esc(i.next_step) : '') + '</span>' +
               (d.pages || []).map(function (pg) { return '<span class="sub">' + safeLink(pg.url, pg.url) + ' (shows ' + esc(pg.shows || 'old name') + ')</span>'; }).join('') : '') +
-            howTo(i, idx) + '</td>' +
+            notesOf(i.item_key) + howTo(i, idx) + '</td>' +
             '<td>' + esc(SOURCE[i.source] || i.source) + (also.length ? '<span class="sub">Also: ' + esc(also.map(function (s) { return SOURCE[s] || s; }).join(', ')) + '</span>' : '') + '</td>' +
             '<td><select data-key="' + esc(i.item_key) + '" aria-label="Status for ' + esc(i.title) + '">' + Object.keys(STATUS).map(function (k) {
               return '<option value="' + k + '"' + (i.status === k ? ' selected' : '') + '>' + STATUS[k] + '</option>';
@@ -365,6 +374,15 @@
             '<td>' + esc(HOW[i.confirmed_how] || '') + '</td>' +
             '<td>' + (i.name_in_use === 'old' ? '<span class="pill old">Old name</span>' : i.name_in_use === 'new' ? '<span class="pill done">New name</span>' : '') + '</td></tr>';
         }).join('') + '</tbody></table></div>';
+
+      html += '<h2>Add a note to a step</h2>' + (stepNotes === null
+        ? '<p class="fine">Run <code>supabase/2026-12-step-notes.sql</code> in Supabase to turn on notes on steps.</p>'
+        : '<p class="fine">The customer sees it on their list, from "Change My Name UK".</p>' +
+          '<div class="notes-row"><select id="step-note-key" aria-label="Step">' + live.map(function (i) {
+            return '<option value="' + esc(i.item_key) + '">' + esc(i.title) + '</option>';
+          }).join('') + '</select></div>' +
+          '<textarea id="step-note-body" maxlength="2000" placeholder="For example: emailed Octopus on 4 January with her marriage certificate"></textarea>' +
+          '<div class="notes-row"><button type="button" class="ghost-btn" id="add-step-note">Add note</button><span id="step-note-saved" class="fine" role="status"></span></div>');
 
       html += '<h2>Add public scan results</h2>' +
         '<p class="fine">Choose this customer\'s scan file: the <code>.json</code> in <code>business-plans/old-name-check/reports/&lt;id&gt;/</code>. It stays on this computer. ' +
@@ -393,6 +411,12 @@
           $('saved').textContent = 'Saved.';
           return loadList();
         }).catch(fail);
+      });
+      if ($('add-step-note')) $('add-step-note').addEventListener('click', function () {
+        var body = ($('step-note-body').value || '').trim();
+        if (!body) return;
+        db().from('progress_notes').insert({ user_id: id, item_key: $('step-note-key').value, author: 'staff', body: body }).then(check)
+          .then(function () { drawDetail(id); }).catch(fail);
       });
       $('onc-file').addEventListener('change', function (e) { previewScan(id, items, e.target.files && e.target.files[0]); });
       body.querySelectorAll('select[data-key]').forEach(function (sel) {

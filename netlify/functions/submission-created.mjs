@@ -67,6 +67,10 @@ export async function handler(event) {
   try { payload = JSON.parse(event.body).payload; } catch (e) { return { statusCode: 200, body: 'ignored' }; }
   if (!payload || payload.form_name !== 'checklist-email') return { statusCode: 200, body: 'not ours' };
   const data = payload.data || {};
+  // With accounts on, /check/ emails a sign-in link that opens the list instead
+  // (signin=yes), so we don't send a second email. The entry still records
+  // their reminder and offer choices.
+  if (data.signin === 'yes') return { statusCode: 200, body: 'sign-in link sent instead' };
   const to = String(data.email || '').trim();
   if (!/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(to) || to.length > 254) return { statusCode: 200, body: 'bad email' };
   const key = process.env.RESEND_API_KEY;

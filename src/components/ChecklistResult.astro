@@ -15,6 +15,15 @@ const { title = 'Your checklist' } = Astro.props;
         <button type="button" class="ghost-btn" id="link-btn">Copy a link to this list</button>
         <button type="button" class="ghost-btn" id="edit-btn">Change my answers</button>
       </p>
+      <p class="fine" id="link-note" hidden>Link copied. It holds your answers, not your name or email. Your ticks stay on this device unless you save your list below.</p>
+    </div>
+
+    <!-- One "Save your list" box. checklist.js moves it below the "Do soon"
+         round-up. With accounts on (/check/), saving also emails a sign-in link,
+         so ticks follow the visitor to any device; the Netlify form still records
+         their choices (signin=yes tells the email function not to send a second
+         email). On the deed poll checklist it just emails a link to the list. -->
+    <div id="save-box" class="save-box">
       <div id="acct-box" class="acct-box" hidden></div>
       <form id="email-list" class="email-list" name="checklist-email" method="POST" action="/check/" data-netlify="true" netlify-honeypot="company">
         <input type="hidden" name="form-name" value="checklist-email">
@@ -26,27 +35,26 @@ const { title = 'Your checklist' } = Astro.props;
         <input type="hidden" name="list_date" value="">
         <input type="hidden" name="item_count" value="">
         <input type="hidden" name="list_link" value="">
+        <input type="hidden" name="signin" value="">
         <p class="hidden"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
-        <p class="email-list-title"><b>Email me my list</b> so I can come back to it on any device.</p>
+        <p class="email-list-title"><b>Save your list</b> <span id="save-blurb">and pick it up on your phone or laptop, ticks and all.</span></p>
         <div class="email-list-row">
           <label class="sr" for="el-email">Email address</label>
           <input id="el-email" type="email" name="email" autocomplete="email" required placeholder="you@example.com">
-          <button type="submit">Email my list</button>
+          <button type="submit">Save my list</button>
         </div>
         <label class="consent"><input type="checkbox" name="reminders" value="yes"> <span id="reminders-text">Also send me a few reminders about the steps that are left.</span></label>
-        <label class="consent"><input type="checkbox" name="offers" value="yes"> Tell me about offers and our beta service.</label>
-        <p class="fine">We'll email you a link to your list. Each box is optional and you can unsubscribe at any time. See our <a href="/privacy.html">privacy notice</a>.</p>
+        <label class="consent" id="offers-consent"><input type="checkbox" name="offers" value="yes"> Tell me about offers and our beta service.</label>
+        <p class="fine" id="save-fine">We'll email you a link to your list. No password needed. Each box is optional and you can unsubscribe at any time. See our <a href="/privacy.html">privacy notice</a>.</p>
       </form>
       <p id="email-list-done" class="email-list-done" role="status" hidden>Thanks. We'll email you a link to your list. Your ticks are still saved on this device.</p>
-      <p class="voucher-strip"><b>Your checklist is ready.</b> Could you spare 15 minutes to tell us how your name change is going? We'll send you a £7 Amazon voucher as thanks. <a class="call-link" href="/call/">Find out more</a></p>
-      <p class="fine" id="link-note" hidden>Link copied. It holds your answers, not your name or email, and your ticks are saved on this device.</p>
     </div>
 
     <div id="result-list"></div>
 
     <p class="fine">This is general information about public procedures, checked against gov.uk and organisations' own websites in October 2026. Processes change and vary between providers, so check with each organisation. It isn't legal or immigration advice.</p>
 
-    <div class="help-cards">
+    <div class="help-cards" id="help-cards">
       <section class="help-card voucher-card" id="talk">
         <h2>Got 15 minutes? Get a £7 Amazon voucher</h2>
         <p>I'm researching how people in the UK change their name: what's easy, what's a pain, and where people get stuck. I'm not selling anything. If you'll do a 15 minute call about how it's going for you, I'll send you a £7 Amazon voucher as a thank you.</p>
