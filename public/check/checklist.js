@@ -53,7 +53,8 @@
   function readAnswers() {
     var reason = radio('reason');
     return {
-      reason: reason, name: reason === 'marriage' ? radio('name') : '', order: reason === 'divorce' ? radio('order') : '', prev: reason === 'divorce' ? radio('prev') : '', nation: radio('nation'),
+      reason: reason, name: reason === 'marriage' ? radio('name') : '', order: reason === 'divorce' ? radio('order') : '', prev: reason === 'divorce' ? radio('prev') : '',
+      where: reason === 'marriage' || reason === 'divorce' ? radio('where') : '', nation: radio('nation'),
       change: reason === 'deedpoll' ? radio('change') : '', dpstatus: reason === 'deedpoll' ? radio('dpstatus') : '',
       place: place, picks: (state.answers && state.answers.picks) || {},
       stage: radio('stage'), wedding: quiz.wedding ? quiz.wedding.value : '', trip: radio('trip'),
@@ -61,7 +62,7 @@
     };
   }
   function fillForm(a) {
-    ['reason', 'name', 'prev', 'order', 'change', 'dpstatus', 'nation', 'stage', 'trip'].forEach(function (n) {
+    ['reason', 'name', 'prev', 'order', 'where', 'change', 'dpstatus', 'nation', 'stage', 'trip'].forEach(function (n) {
       var el = a[n] && quiz.querySelector('input[name="' + n + '"][value="' + a[n] + '"]');
       if (el) el.checked = true;
     });
@@ -71,6 +72,8 @@
         if (el) el.checked = true;
       });
     });
+    /* Lists saved before the "where" question had an "abroad" tick under docs. */
+    if (!a.where && has(a.docs, 'abroad') && quiz.querySelector('input[name="where"]')) quiz.querySelector('input[name="where"][value="abroad-tr"]').checked = true;
     if (a.wedding && quiz.wedding) quiz.wedding.value = a.wedding;
     place = a.place || null;
     if (quiz.postcode) quiz.postcode.value = state.postcode || '';
@@ -334,11 +337,15 @@
     var hasPass = has(a.docs, 'passport');
     var hasLic = has(a.docs, 'licence');
     var ew = a.nation === 'england' || a.nation === 'wales';
+    /* Married or formed a civil partnership outside the UK. Older saved lists
+       used an "abroad" tick under docs, which we read as needing a translation. */
+    var abroad = a.where ? a.where !== 'uk' : has(a.docs, 'abroad');
+    var trans = a.where ? a.where === 'abroad-tr' : has(a.docs, 'abroad');
     var proof;
-    if (dp) proof = a.reason === 'marriage' ? 'your deed poll and marriage or civil partnership certificate' : 'your signed deed poll';
-    else if (a.reason === 'divorce') proof = 'your marriage or civil partnership certificate and your final order';
-    else proof = 'your marriage or civil partnership certificate';
-    var proofShort = dp ? 'deed poll' : (a.reason === 'divorce' ? 'marriage certificate and final order' : 'certificate');
+    if (dp) proof = a.reason === 'marriage' ? 'your deed poll and marriage or civil partnership certificate' + (trans ? ' (with its certified translation)' : '') : 'your signed deed poll';
+    else if (a.reason === 'divorce') proof = 'your marriage or civil partnership certificate' + (trans ? ', its certified translation,' : '') + ' and your final order';
+    else proof = 'your marriage or civil partnership certificate' + (trans ? ' and its certified translation' : '');
+    var proofShort = dp ? 'deed poll' : (a.reason === 'divorce' ? 'marriage certificate' + (trans ? ', its translation' : '') + ' and final order' : 'certificate' + (trans ? ' and its translation' : ''));
     function add(phase, id, title, text, tag, urgent, org) {
       items.push({ phase: phase, id: id, title: title, text: text, tag: tag || '', urgent: !!urgent, org: org || '' });
     }
@@ -396,15 +403,28 @@
       add(0, 'double-note', 'You don\'t need a deed poll',
         'Your certificate is enough for a double-barrelled name made from both your surnames as they appear on it.' + link('/guides/double-barrelled-surnames/', 'Read more'), 'Good news');
     }
-    if ((a.reason === 'marriage' || a.reason === 'divorce') && !has(a.docs, 'copies')) {
+    if (abroad && a.reason !== 'deedpoll') {
+      var future = a.stage === 'future';
+      add(0, 'abroad', future ? 'Make sure you\'ll get an official certificate' : 'Check your certificate from abroad',
+        'Organisations here need the civil marriage or civil partnership certificate issued by the authorities in the country where you ' + (future ? 'marry' : 'married') + '. A certificate from a religious ceremony counts only if that ceremony is legal in that country, and a souvenir certificate from a wedding planner or tour operator won\'t be accepted. Check your names are spelt the same as on your passport, as differences cause delays.</p><p>' +
+        'The UK doesn\'t register marriages that take place abroad, so you can\'t swap it for a UK certificate, but it\'s just as valid here. Most organisations won\'t ask for an apostille (a stamp from the issuing country that confirms the certificate is genuine), but now and then one does. It can only come from the country that issued the certificate, so if you\'re ordering copies from there anyway, ask about one at the same time.' +
+        (a.reason === 'divorce' ? ' If your divorce was also granted outside the UK, use that document as your final order, with a certified translation if it isn\'t in English. If you\'re unsure whether a divorce from abroad is recognised here, ask a solicitor.' : '') +
+        (dp ? '' : ' If an organisation won\'t accept your certificate, a deed poll is a simple backup that you can use alongside it.') +
+        link('/guides/married-abroad/', 'Married abroad guide'), 'Check');
+      if (trans) {
+        add(0, 'translation', 'Get a certified English translation',
+          'HM Passport Office and most other organisations ask for a certified translation alongside the original certificate. Any professional translator can do it. The translation must say it\'s a true and accurate translation of the original, and show the date and the translator\'s full name and contact details. Ask for a few signed copies, so you can send one with each original.' + link('https://www.gov.uk/certifying-a-document/certifying-a-translation', 'GOV.UK: certifying a translation'), 'First');
+      }
+    }
+    if ((a.reason === 'marriage' || a.reason === 'divorce') && !has(a.docs, 'copies') && abroad) {
+      add(0, 'copies', a.reason === 'divorce' ? 'Order extra copies of your marriage certificate and final order' : 'Order extra copies of your certificate',
+        (a.reason === 'divorce' ? 'Ask the court for an extra copy of your final order. ' : '') +
+        'Order 2 or 3 extra official copies of your marriage or civil partnership certificate from the civil registry in the country where you ' + (a.stage === 'future' ? 'marry' : 'married') + ', so you can post to several places at once and never risk your only one. You can\'t order copies from the General Register Office here, because marriages abroad aren\'t registered in the UK. Photocopies aren\'t accepted by DVLA or the passport office.', 'Varies');
+    } else if ((a.reason === 'marriage' || a.reason === 'divorce') && !has(a.docs, 'copies')) {
       var copyText = a.reason === 'marriage'
         ? 'Order 2 or 3 extra official copies of your certificate, so you can post to several places at once and never risk your only one. ' + (a.nation === 'scotland' ? 'Order them from National Records of Scotland or your local registrar.' : a.nation === 'ni' ? 'Order them from the General Register Office for Northern Ireland.' : 'Order them from the register office where you married, or' + link('https://www.gov.uk/order-copy-birth-death-marriage-certificate', 'from the General Register Office') + ' (£12.50 each).') + ' Photocopies aren\'t accepted by DVLA or the passport office.'
         : 'Ask the court for an extra copy of your final order, and order an extra copy of your marriage certificate' + link('https://www.gov.uk/order-copy-birth-death-marriage-certificate', 'from the General Register Office') + ', so you can post to several places at once.';
       add(0, 'copies', a.reason === 'divorce' ? 'Order extra copies of your marriage certificate and final order' : 'Order extra copies of your certificate', copyText, 'Online');
-    }
-    if (has(a.docs, 'abroad')) {
-      add(0, 'abroad', 'Check your certificate from abroad',
-        'If your certificate isn\'t in English, most organisations will want a certified translation. Some may ask for an apostille. We don\'t give immigration advice.' + link('/guides/married-abroad/', 'Read more'), 'Check');
     }
     var today = new Date(); today.setHours(0, 0, 0, 0);
     if (a.stage === 'future' && hasPass && a.trip !== 'no') {
@@ -448,8 +468,10 @@
         if (has(a.life, 'visa')) pText += ' A visa in your old passport may stop being valid, so check with whoever issued it first.';
       } else if (a.reason === 'divorce' && !dp) {
         pText = 'Do this once a few of the steps above are done. Going back to a previous surname, HM Passport Office wants a document showing you already use the name, such as a payslip, a letter from HMRC, your employer or your council, or your updated driving licence (see the proof list in step 1). Apply online (£102) or by post (£115.50) and send your birth certificate, ' + (a.prev === 'earlier' ? 'the certificate from your earlier marriage (it links your birth surname to the name you\'re going back to), your most recent marriage certificate showing both names,' : 'your marriage certificate showing both names,') + ' a signed statement that you\'ve gone back to your previous name for all purposes, and that document.';
+        if (trans) pText += ' Include the certified translation of your marriage certificate from abroad.';
       } else {
         pText = 'Apply online (£102) or by post (£115.50) with ' + proof + ' and your current passport. Either way, your documents go by post and are sent back to you.';
+        if (abroad) pText += ' Send the original certificate from abroad, not a copy. Once your new passport arrives, use it as your proof of name wherever it\'s accepted, so your certificate spends less time in the post.';
       }
       if (a.stage === 'future') pText += ' If you\'re keeping your current passport for the honeymoon, apply when you\'re back.';
       add(passPhase, 'passport', 'Update your passport', pText + link('https://www.gov.uk/changing-passport-information', 'GOV.UK: passport name change'), 'Online + post');
@@ -1099,6 +1121,7 @@
     if (a.name) parts.push('name: ' + a.name);
     if (a.prev) parts.push('going back to: ' + a.prev);
     if (a.order) parts.push('final order: ' + a.order);
+    if (a.where) parts.push('married: ' + a.where);
     if (a.change) parts.push('changing: ' + a.change);
     if (a.dpstatus) parts.push('deed poll: ' + a.dpstatus);
     parts.push('nation: ' + a.nation, 'stage: ' + a.stage, 'trip: ' + a.trip);

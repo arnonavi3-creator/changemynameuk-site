@@ -57,6 +57,13 @@ import ChecklistLifeQuestions from '../../components/ChecklistLifeQuestions.astr
       <label class="opt"><input type="radio" name="order" value="unsure"> I'm not sure</label>
     </fieldset>
 
+    <fieldset data-step="where" data-if="reason=marriage|divorce">
+      <legend><span data-if="reason=marriage">Where is your wedding or civil partnership, or where was it?</span><span data-if="reason=divorce">Where did you get married or form your civil partnership?</span></legend>
+      <label class="opt"><input type="radio" name="where" value="uk"> In the UK</label>
+      <label class="opt"><input type="radio" name="where" value="abroad-en"> Outside the UK, and the certificate is in English</label>
+      <label class="opt"><input type="radio" name="where" value="abroad-tr"> Outside the UK, and the certificate isn't in English</label>
+    </fieldset>
+
     <fieldset data-step="nation" data-if="noplace">
       <legend>Where in the UK do you live?</legend>
       <label class="opt"><input type="radio" name="nation" value="england"> England</label>
@@ -91,7 +98,6 @@ import ChecklistLifeQuestions from '../../components/ChecklistLifeQuestions.astr
       <label class="opt"><input type="checkbox" name="docs" value="licence"> A UK driving licence</label>
       <label class="opt" data-if="reason=marriage"><input type="checkbox" name="docs" value="copies"> More than one official copy of my marriage or civil partnership certificate</label>
       <label class="opt" data-if="reason=divorce"><input type="checkbox" name="docs" value="copies"> More than one official copy of my marriage or civil partnership certificate, and of my final order if I have it</label>
-      <label class="opt" data-if="reason=marriage"><input type="checkbox" name="docs" value="abroad"> A certificate from a marriage outside the UK</label>
       <label class="opt" data-if="needdp"><input type="checkbox" name="docs" value="deedpoll"> A signed deed poll already</label>
     </fieldset>
 
