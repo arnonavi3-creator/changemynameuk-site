@@ -1,0 +1,71 @@
+# Daily: organisations that customers' inbox scans found but our catalogue doesn't know yet.
+#
+# Reads public.scan_lists (lists sent with "Send my list") from the last 35 days and keeps only
+# "domain | name" pairs for organisations without a catalogue id. Customer emails, surnames and
+# greetings are not selected. The result is encrypted with age for the name change database's
+# key (public key below; the private key is kept with the database tooling, not in GitHub),
+# because this repository and its artifacts are public.
+#
+# The database's daily run downloads the newest artifact (tooling/scan_submissions.py --github),
+# adds the new organisations as top priority, researches them and emails them.
+# Uses the SUPABASE_DB_URL secret that the Backup workflow already has.
+name: Scan organisations
+
+on:
+  schedule:
+    - cron: "17 7 * * *" # every day, 07:17 UTC, before the database's 09:33 UK run
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  AGE_RECIPIENT: age1m8g5s47836a25t74ca3a9j0m98nz8eft54ahgn78n56xgrmpf9zqy32tvu
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the secret is set
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ]; then
+            echo "::error::Add the SUPABASE_DB_URL repository secret (see .github/workflows/backup.yml)"
+            exit 1
+          fi
+
+      - name: Install psql and age
+        run: sudo apt-get install -y -qq postgresql-client age >/dev/null
+
+      - name: Export new organisations
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          set -euo pipefail
+          psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 -At -c "
+            select coalesce(json_agg(json_build_object(
+              'list_id', l.id,
+              'date', l.created_at::date,
+              'new_organisations', l.new_organisations,
+              'items', (select coalesce(json_agg(json_build_object(
+                          'id', i->>'id', 'name', i->>'name', 'domain', i->>'domain', 'platform', i->'platform')), '[]'::json)
+                        from jsonb_array_elements(l.items) i)
+            ) order by l.id), '[]'::json)
+            from public.scan_lists l
+            where l.created_at > now() - interval '35 days'" > rows.json
+          python3 scripts/export-scan-organisations.py < rows.json > queue.json
+          rm rows.json
+          age -r "$AGE_RECIPIENT" -o scan-organisations.json.age queue.json
+          rm queue.json
+          ls -l scan-organisations.json.age
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scan-organisations
+          path: scan-organisations.json.age
+          retention-days: 7
+          if-no-files-found: error
