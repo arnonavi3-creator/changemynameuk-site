@@ -77,6 +77,7 @@
     if (a.wedding && quiz.wedding) quiz.wedding.value = a.wedding;
     place = a.place || null;
     if (quiz.postcode) quiz.postcode.value = state.postcode || '';
+    if (quiz.employer) quiz.employer.value = state.employer || '';
   }
 
   function needsDeedPoll(a) {
@@ -91,6 +92,7 @@
     if (!cond) return true;
     if (cond === 'needdp') return needsDeedPoll(a);
     if (cond === 'noplace') return !a.place;
+    if (cond === 'employed') return has(a.life, 'employed');
     var parts = cond.split('=');
     return parts[1].split('|').indexOf(a[parts[0]]) !== -1;
   }
@@ -145,6 +147,10 @@
     }
     if (current < list.length - 1 && !isKeep()) { show(current + 1); focusStep(); return; }
     state.answers = readAnswers();
+    /* The employer's name stays on this device only, like the postcode: it is
+       kept out of the answers, so it never goes into list links, the
+       "Save your list" form or a signed-in customer's saved answers. */
+    state.employer = quiz.employer && has(state.answers.life, 'employed') ? quiz.employer.value.trim().slice(0, 120) : '';
     save();
     render(state.answers, true);
   });
@@ -334,6 +340,74 @@
   var WHO_LABEL = { us: 'We\'re doing this', you: 'You do this', checking: 'We\'re checking who does this' };
   var WE_STATUS = { to_do: 'Not started yet', asked: 'We\'ve contacted them', done: 'Done', confirmed: 'Done and confirmed' };
   var NOTE_BY = { customer: 'You', bot: 'Juliet, our assistant', staff: 'Change My Name UK' };
+
+  /* ---------- free letter to HR ---------- */
+  /* The email to the customer's employer. Square brackets are the parts only
+     the customer can fill in; we don't ask for their names. */
+  function hrLetter(a, proof, dp) {
+    var who = state.employer ? 'HR team at ' + state.employer : 'HR team';
+    var why;
+    if (a.reason === 'divorce' && !dp) why = 'I\'ve gone back to my previous surname after my divorce or the end of my civil partnership';
+    else if (dp) why = 'I\'ve changed my name by deed poll';
+    else why = 'I\'ve married or formed a civil partnership and changed my surname';
+    return [
+      'Subject: Change of name: please update my records',
+      '',
+      'Dear ' + who + ',',
+      '',
+      'I\'m writing to let you know that my name has changed. ' + why + '.',
+      '',
+      'My old name: [your old full name]',
+      'My new name: [your new full name]',
+      'Employee or payroll number: [if you know it]',
+      '',
+      'I\'ve attached a copy of ' + proof.replace(/\byour\b/g, 'my') + '. I can bring the originals in if you need to see them.',
+      '',
+      'I\'ve already told HMRC, so my tax record should match what payroll sends them. Please could you update my name on:',
+      '- payroll and my payslips',
+      '- my workplace pension',
+      '- my employee record and right to work record',
+      '- my work email, ID badge and any systems I sign in to',
+      '- workplace benefits, such as health cover, life cover or share schemes',
+      '',
+      'If you use a self-service HR system where I should make the change myself, please let me know.',
+      '',
+      'Kind regards,',
+      '[your new full name]'
+    ].join('\n');
+  }
+  function letterBlock(it) {
+    if (!it.letter) return '';
+    return '<details class="hr-letter"><summary>Your email to HR, ready to send (free)</summary>' +
+      '<p class="hr-letter-hint">Fill in the parts in square brackets, then copy it into an email to your HR or payroll team. Attach a scan or photo of your document. If your employer has a self-service HR system, you may be able to make the change there instead.</p>' +
+      '<label class="sr" for="hr-letter-text">Email to HR</label>' +
+      '<textarea id="hr-letter-text" class="hr-letter-text" rows="18" spellcheck="true">' + esc(it.letter) + '</textarea>' +
+      '<p class="hr-letter-tools"><button type="button" class="ghost-btn" data-letter="copy">Copy the email</button> ' +
+      '<button type="button" class="ghost-btn" data-letter="mail">Open in my email app</button> ' +
+      '<span class="fine hr-letter-done" role="status"></span></p></details>';
+  }
+  function letterParts(text) {
+    var lines = text.split('\n');
+    var subject = '';
+    if (/^Subject:/i.test(lines[0] || '')) { subject = lines.shift().replace(/^Subject:\s*/i, ''); while (lines.length && !lines[0].trim()) lines.shift(); }
+    return { subject: subject, body: lines.join('\n') };
+  }
+  document.getElementById('result-list').addEventListener('click', function (e) {
+    var btn = e.target.closest && e.target.closest('[data-letter]');
+    if (!btn) return;
+    var box = btn.closest('.hr-letter');
+    var ta = box.querySelector('textarea');
+    var note = box.querySelector('.hr-letter-done');
+    if (btn.getAttribute('data-letter') === 'mail') {
+      var p = letterParts(ta.value);
+      location.href = 'mailto:?subject=' + encodeURIComponent(p.subject) + '&body=' + encodeURIComponent(p.body);
+      return;
+    }
+    function done() { note.textContent = 'Copied.'; }
+    function fallback() { ta.focus(); ta.select(); try { document.execCommand('copy'); done(); } catch (err) { note.textContent = 'Select the text and copy it.'; } }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(done, fallback);
+    else fallback();
+  });
 
   /* Build the list of items. Each item: phase, id, title, text, tag, urgent,
      org, and (added at the end) how and need. */
@@ -541,7 +615,10 @@
     });
     if (has(a.accts, 'cards')) add(3, 'cards', 'Credit cards and loans', 'Usually an online upload, a call or a letter with a copy of ' + proof + '. Car finance too.', 'Varies');
     if (has(a.accts, 'mortgage') || has(a.life, 'home')) add(3, 'mortgage', 'Your mortgage lender', 'Usually by post or in a branch with ' + proof + '. A joint mortgage may need both your signatures.', 'Post or branch');
-    if (has(a.life, 'employed')) add(3, 'employer', 'Your employer and payroll', 'Email HR with a copy of ' + proof + ', after you\'ve told HMRC. Ask them to update workplace benefits like health and life cover too.', 'Email');
+    if (has(a.life, 'employed')) {
+      add(3, 'employer', 'Your employer and payroll', 'Email ' + (state.employer ? 'HR or payroll at ' + esc(state.employer) : 'your HR or payroll team') + ' with a copy of ' + proof + ', after you\'ve told HMRC. Ask them to update workplace benefits like health and life cover too. We\'ve written the email for you below.', 'Email');
+      items[items.length - 1].letter = hrLetter(a, proof, dp);
+    }
     if (has(a.life, 'director')) add(3, 'companies-house', 'Tell Companies House', 'Directors must report a name change within 14 days. It\'s free online, or by post with form CH01. Update the company\'s own records too.' + link('https://www.gov.uk/file-changes-to-a-company-with-companies-house', 'GOV.UK: Companies House'), 'Online', true, checked('companies-house'));
     if (has(a.accts, 'wpension')) add(3, 'wpension', 'Your workplace pension', 'Often updated through payroll. If not, use the provider\'s online account, which may ask for a certified copy of ' + proof + '.', 'Online');
     if (has(a.accts, 'ppension')) add(3, 'ppension', 'Personal and old workplace pensions', 'Mostly by post, with a signed letter or form and a certified copy of ' + proof + '. Old pensions are easy to forget, so check old payslips. To find the contact details of a pension from an old job, use the free government Pension Tracing Service.' + link('https://www.gov.uk/find-pension-contact-details', 'GOV.UK: find pension contact details'), 'Post');
@@ -728,7 +805,7 @@
           (it.tag ? ' <span class="tag">' + esc(it.tag) + '</span>' : '') +
           (it.urgent ? ' <span class="tag urgent">Do soon</span>' : '') +
           whoLine(w, it.id) + facts +
-          '<p>' + it.text + '</p>' + (it.org ? orgBlock(it.org) : '') + pickerBlock(it.id, a) +
+          '<p>' + it.text + '</p>' + (it.org ? orgBlock(it.org) : '') + pickerBlock(it.id, a) + letterBlock(it) +
           '<div class="step-notes" data-notes="' + it.id + '"></div></div></li>';
       });
       html += '</ul></section>';

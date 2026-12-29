@@ -804,3 +804,13 @@ a.tag.web-step { text-decoration: none; }
 }
 .next-steps { padding-left: 22px; margin: 0 0 24px; }
 .next-steps li { margin: 0 0 12px; line-height: 1.6; }
+
+/* Checklist: employer question and free email to HR (Dec 2026) */
+.quiz .text-input { display: block; width: 100%; max-width: 420px; margin-top: 12px; padding: 12px 14px; font: inherit; font-size: 17px; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.quiz .text-input::placeholder { color: var(--muted); }
+.todo-item .hr-letter { margin-top: 12px; padding: 12px 16px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.todo-item .hr-letter summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+.todo-item .hr-letter-hint { margin: 10px 0 8px; font-size: 14px; color: var(--muted); }
+.todo-item .hr-letter-text { display: block; width: 100%; box-sizing: border-box; padding: 12px; font: inherit; font-size: 15px; line-height: 1.5; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-sm); resize: vertical; }
+.todo-item .hr-letter-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0 0; }
+.todo-item .hr-letter-tools .ghost-btn { font-size: 15px; padding: 8px 14px; }

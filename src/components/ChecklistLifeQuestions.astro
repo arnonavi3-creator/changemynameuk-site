@@ -22,6 +22,13 @@
       </div>
     </fieldset>
 
+    <fieldset data-step="employer" data-if="employed">
+      <legend>Who do you work for?</legend>
+      <p class="hint">We'll write the email to your HR or payroll team for you, free, with your employer's name in it. Your employer's name stays on this device. We don't receive or keep it. Leave it blank to skip.</p>
+      <label class="sr" for="employer">Employer name</label>
+      <input id="employer" name="employer" type="text" class="text-input" autocomplete="organization" maxlength="120" placeholder="For example Acme Ltd or Leeds City Council">
+    </fieldset>
+
     <fieldset data-step="accts">
       <legend>Which accounts and services do you have?</legend>
       <p class="hint">Tick all that apply. Not sure? Look through a recent bank statement.</p>
