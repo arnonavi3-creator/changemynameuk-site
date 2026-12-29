@@ -17,7 +17,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write # to update the scan-queue branch (encrypted file only)
 
 env:
   AGE_RECIPIENT: age1m8g5s47836a25t74ca3a9j0m98nz8eft54ahgn78n56xgrmpf9zqy32tvu
@@ -69,3 +69,18 @@ jobs:
           path: scan-organisations.json.age
           retention-days: 7
           if-no-files-found: error
+
+      # The database's daily run can't download artifacts (their storage host is blocked in its
+      # sandbox), so the same encrypted file is also kept on its own branch, readable through the
+      # GitHub contents API. The branch holds only this one encrypted file and is replaced each run.
+      - name: Publish the encrypted file to the scan-queue branch
+        run: |
+          set -euo pipefail
+          mkdir /tmp/q && cp scan-organisations.json.age /tmp/q/
+          cd /tmp/q
+          git init -q -b scan-queue
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scan-organisations.json.age
+          git commit -q -m "Encrypted scan organisations export $(date -u +%F)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" scan-queue
