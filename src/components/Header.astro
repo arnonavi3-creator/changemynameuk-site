@@ -1,27 +1,25 @@
 ---
-// Site header. `current` is the page's own nav link (gets aria-current).
+// Site header, matching the home page. `current` is the page's own nav link (gets aria-current).
 interface Props { current?: string }
 const { current } = Astro.props;
-const left = [
+const links = [
   { href: '/getting-married/', label: 'Engaged / Wedding' },
   { href: '/going-back-to-your-name/', label: 'Divorce / Revert' },
   { href: '/deed-poll/', label: 'Deed poll' },
-];
-const right = [
   { href: '/#how', label: 'How it works' },
   { href: '/guides/', label: 'Guides' },
   { href: '/about/', label: 'About' },
   { href: '/help/', label: 'Help' },
 ];
 ---
-<header class="site site-centered">
-  <div class="wrap">
-    <nav class="main-nav nav-left" aria-label="Main">
-      {left.map((l) => <a href={l.href} aria-current={l.href === current ? 'page' : undefined}>{l.label}</a>)}
-    </nav>
+<header class="top">
+  <div class="wrap bar">
     <a class="brand" href="/" aria-label="Change My Name UK, home"><span class="brand-name">Change<span class="brand-my">My</span>Name</span></a>
-    <nav class="main-nav nav-right" aria-label="More">
-      {right.map((l) => <a href={l.href} aria-current={l.href === current ? 'page' : undefined}>{l.label}</a>)}
+    <button type="button" class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      {links.map((l) => <a href={l.href} aria-current={l.href === current ? 'page' : undefined}>{l.label}</a>)}
+      <a class="button" href="/check/">Start free checklist</a>
     </nav>
   </div>
 </header>
+<script is:inline defer src="/js/menu.js"></script>

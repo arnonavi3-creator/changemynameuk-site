@@ -1,0 +1,70 @@
+/* "Planner" design (Dec 2026), matching the home page (public/home.css).
+   Loaded after style.css by src/layouts/Base.astro. Rose on warm white, soft corners. */
+:root {
+  --bg: #fffdfc; --surface: #ffffff; --ink: #2a2125; --muted: #655a5e;
+  --accent: #9c1233; --accent-ink: #ffffff; --cta: #9c1233; --cta-ink: #ffffff; --wax: #9c1233;
+  --wax-soft: rgba(156, 18, 51, .07); --line: #eadfe1; --blush: #fbf0f1; --sage: #f2f4f1;
+  --display: "Cormorant Garamond", Georgia, serif; --body: "Source Sans 3", system-ui, sans-serif;
+  --mono: var(--body); --hand: "Cormorant Garamond", Georgia, serif;
+  --radius: 14px; --radius-sm: 10px; --shadow: none; --shadow-lift: 0 12px 32px #5a1a2a14;
+}
+body { font-size: 18px; line-height: 1.55; }
+.wrap { max-width: 1120px; padding: 0 24px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.1; letter-spacing: 0; }
+h1 { font-size: clamp(2.3rem, 4.6vw, 3.6rem); }
+h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); }
+h3 { font-size: 1.45rem; }
+a:hover { color: var(--accent); }
+
+/* Header */
+.top { border-bottom: 1px solid var(--line); background: var(--bg); }
+.top .bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0 16px; min-height: 72px; max-width: 1200px; }
+.brand, .brand-name { font-family: var(--display); font-weight: 600; letter-spacing: 0; }
+.top .brand { font-size: 1.75rem; }
+.top nav { display: flex; gap: 20px; align-items: center; font-size: .98rem; }
+.top nav a { color: var(--ink); text-decoration: none; }
+.top nav a:hover, .top nav a[aria-current="page"] { color: var(--accent); text-decoration: underline; text-underline-offset: 5px; }
+.top nav a.button { color: #fff; padding: 8px 18px; font-size: 1rem; text-decoration: none; }
+.top .menu { display: none; }
+@media (max-width: 960px) {
+  .top .menu { display: block; font-size: 1rem; border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 7px 14px; color: var(--ink); }
+  .top nav { display: none; width: 100%; flex-direction: column; align-items: flex-start; padding-bottom: 16px; }
+  .top nav.open { display: flex; }
+}
+
+/* Buttons */
+button, .button { border-radius: 999px; font-weight: 700; }
+button:hover, .button:hover { background: var(--cta); border-color: var(--cta); color: var(--cta-ink); filter: brightness(.9); }
+.button.ghost, .ghost-btn { border-width: 1.5px; }
+.button.ghost:hover, .ghost-btn:hover { background: var(--blush); border-color: var(--accent); color: var(--accent); filter: none; }
+button.link-btn:hover { background: none; border: 0; color: var(--ink); }
+.plan-filter .is-on:hover { background: var(--accent); color: var(--accent-ink); }
+.cta-band .button.light { background: #fff; border-color: #fff; color: var(--accent); }
+.cta-band .button.light:hover { background: var(--blush); border-color: var(--blush); color: var(--accent); }
+.cta-band h2, .cta-band p, .cta-band a:not(.button) { color: #fff; }
+
+/* Cards: thin warm border, soft lift on hover */
+.card, .path-card, .process-card, .story-card, .how-steps li, .icon-card, .tier, .price-card, .review, .signup, .todo-item, .help-card, .route-card {
+  border: 1px solid var(--line); box-shadow: none; }
+.tool-card:hover, .link-card:hover, .path-card:hover { border-color: var(--accent); box-shadow: var(--shadow-lift); }
+.how-steps .num { background: var(--accent); }
+.faq:not(.flush), .process, .how { background: var(--blush); }
+input[type="text"], input[type="email"], input[type="tel"], input[type="date"], input[type="search"], select, textarea {
+  border-color: #bfaeb2 !important; }
+.eyebrow, .path-tag { text-transform: none; letter-spacing: 0; font-size: 16px; font-weight: 700; }
+
+/* Footer, as on the home page */
+footer { background: #2a2125; color: #e9dfe1; padding: 56px 0 32px; font-size: 15px; border: 0; }
+footer a, .foot-cols a, .foot-cols a:hover { color: #fff; }
+.foot-h { color: #e9dfe1; font-weight: 700; font-size: 15px; text-transform: none; letter-spacing: 0; }
+footer .brand { color: #fff; }
+footer .brand-my { color: #f0a5b5; }
+.seals li { border-color: #54474b; color: #e9dfe1; }
+
+/* A faint rose behind inner pages */
+body.inner main { position: relative; isolation: isolate; min-height: 60vh; }
+body.inner main::before { content: ""; position: absolute; z-index: -1; top: 0; right: 0; width: 420px; height: 526px;
+  background: url(/img/rose-sketch.png) no-repeat top right / contain; opacity: .09; pointer-events: none; }
+body.inner main > section:first-child, body.inner .page-head { border-top: 0; }
+@media (max-width: 760px) { body.inner main::before { width: 240px; height: 300px; opacity: .07; } }
+@media print { .top, body.inner main::before { display: none !important; } }
